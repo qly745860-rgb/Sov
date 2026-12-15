@@ -2,57 +2,1000 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة SOV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>منصة SOV — المحفظة والأصول</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body {
-      background: #0f172a;
+    :root {
+      --bg-deep: #11061e;
+      --bg-mid: #1c0b30;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --accent-purple: #a855f7;
+      --accent-pink: #ec4899;
+      --accent-green: #34d399;
+      --accent-red: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-deep);
       color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.34), transparent 42%),
+        radial-gradient(circle at 15% 32%, rgba(236, 72, 153, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(126, 34, 206, 0.28), transparent 48%),
+        linear-gradient(180deg, #150726 0%, #0e041a 55%, #160729 100%);
+    }
+
+    .ambient-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 460px;
+      margin: 0 auto;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      padding: 16px 16px 104px;
     }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 36px 28px;
-      max-width: 480px;
-      width: 100%;
-      text-align: center;
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
-    .badge {
-      display: inline-block;
-      background: #0ea5e922;
-      color: #38bdf8;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      margin-bottom: 16px;
+
+    .wallet-gradient-card {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(232, 121, 249, 0.45), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(109, 40, 217, 0.7), transparent 60%),
+        linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(59, 7, 100, 0.85));
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      box-shadow: 0 14px 34px rgba(147, 51, 234, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
-    h1 { font-size: 32px; margin-bottom: 12px; }
-    p { color: #cbd5e1; line-height: 1.7; margin-bottom: 24px; }
-    button {
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
+
+    .deposit-btn-gradient {
+      background: linear-gradient(135deg, #c056f7 0%, #e554c6 55%, #b24bf3 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(217, 70, 239, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .sov-logo-box {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.3), rgba(30, 10, 56, 0.9));
+      border: 1.5px solid rgba(216, 180, 254, 0.5);
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.45), inset 0 0 12px rgba(236, 72, 153, 0.25);
+    }
+
+    .action-icon-tile {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pressable {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, box-shadow 0.2s ease;
       cursor: pointer;
     }
+
+    .pressable:active {
+      transform: scale(0.95);
+    }
+
+    .pressable:hover .action-icon-tile {
+      background: linear-gradient(145deg, rgba(192, 132, 252, 0.25), rgba(236, 72, 153, 0.15));
+      border-color: rgba(232, 121, 249, 0.45);
+    }
+
+    .tab-view {
+      display: none;
+      animation: viewFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 436px;
+      z-index: 40;
+    }
+
+    .bottom-nav {
+      background: linear-gradient(180deg, rgba(36, 15, 62, 0.88), rgba(20, 8, 36, 0.94));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(232, 121, 249, 0.25);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .nav-item {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      color: rgba(226, 214, 245, 0.72);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(145deg, rgba(192, 132, 252, 0.3), rgba(236, 72, 153, 0.25));
+      border: 1px solid rgba(232, 121, 249, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.35);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 2, 18, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeOverlay 0.2s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 448px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #240f3e 0%, #160828 100%);
+      border: 1px solid rgba(216, 180, 254, 0.24);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 -10px 45px rgba(0, 0, 0, 0.6);
+      animation: slideUpSheet 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUpSheet {
+      from { transform: translateY(28px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .toast-box {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(135deg, rgba(38, 16, 68, 0.96), rgba(88, 28, 135, 0.94));
+      border: 1px solid rgba(232, 121, 249, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .custom-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .custom-input:focus {
+      outline: none;
+      border-color: #d946ef;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(216, 180, 254, 0.25); border-radius: 99px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">النسخة الأولى قيد البناء</span>
-    <h1>مرحباً بك في SOV</h1>
-    <p>منصتك الخاصة جاهزة للانطلاق. الخطوة القادمة هي ربط قاعدة البيانات وبناء المميزات التي تريدها.</p>
-    <button onclick="alert('أهلاً بك في منصة SOV!')">ابدأ الآن</button>
+  <div class="ambient-bg"></div>
+  <svg class="ambient-lines" viewBox="0 0 460 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40,120 Q180,260 500,90" fill="none" stroke="url(#lineGrad)" stroke-width="1.2" />
+    <path d="M-20,520 Q240,360 500,620" fill="none" stroke="url(#lineGrad)" stroke-width="1" />
+    <circle cx="380" cy="180" r="140" fill="none" stroke="rgba(216,180,254,0.18)" stroke-width="0.8" />
+    <defs>
+      <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#c084fc" stop-opacity="0" />
+        <stop offset="50%" stop-color="#e879f9" stop-opacity="0.8" />
+        <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="toast" class="toast-box px-4 py-2.5 rounded-full text-sm font-medium text-white flex items-center gap-2 whitespace-nowrap">
+    <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+    <span id="toastText">تم التنفيذ بنجاح</span>
   </div>
-</body>
-</html>
+
+  <div class="app-shell">
+    <header class="flex items-center justify-between gap-2 mb-5">
+      <div class="flex items-center gap-2.5">
+        <div class="sov-logo-box w-14 h-14 rounded-2xl flex flex-col items-center justify-center shrink-0">
+          <span class="text-lg font-black tracking-wider bg-gradient-to-b from-white to-fuchsia-200 bg-clip-text text-transparent leading-none">SOV</span>
+          <span class="text-[9px] tracking-[0.22em] text-fuchsia-300/90 mt-0.5 font-semibold">WALLET</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <button id="copyUsrBtn" type="button" class="pressable glass-card rounded-xl px-2.5 py-1 flex items-center gap-2 text-xs text-purple-100/90">
+            <span class="font-mono tracking-tight" dir="ltr">USR: <strong id="headerUsr" class="text-white">sov.user</strong></span>
+            <svg class="w-3.5 h-3.5 text-fuchsia-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="copyUidBtn" type="button" class="pressable glass-card rounded-xl px-2.5 py-1 flex items-center gap-2 text-xs text-purple-100/90">
+            <span class="font-mono tracking-tight" dir="ltr">UID: <strong id="headerUid" class="text-white">3264205157</strong></span>
+            <svg class="w-3.5 h-3.5 text-fuchsia-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="notifBtn" type="button" aria-label="الإشعارات" class="pressable glass-card w-11 h-11 rounded-full flex items-center justify-center relative shrink-0">
+        <svg class="w-5 h-5 text-purple-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span id="notifDot" class="w-2.5 h-2.5 rounded-full bg-fuchsia-500 ring-2 ring-[#160729] absolute top-2 right-2"></span>
+      </button>
+    </header>
+
+    <section id="view-home" class="tab-view active">
+      <div class="mb-5">
+        <div class="flex items-center gap-2 text-sm text-purple-200/80 mb-1">
+          <span>إجمالي الأصول (USDT)</span>
+          <button id="togglePrivacyBtn" type="button" aria-label="إخفاء أو إظهار الرصيد" class="pressable w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-purple-200">
+            <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <div id="heroTotalBalance" class="text-4xl font-extrabold tracking-tight text-white mb-2.5 font-mono text-right" dir="ltr">$165.44</div>
+
+        <div class="inline-flex items-center gap-2.5 glass-card rounded-full px-3.5 py-1.5 text-xs">
+          <span class="text-purple-200/85">أرباح اليوم</span>
+          <span id="dailyProfitVal" class="font-bold text-emerald-400 font-mono" dir="ltr">+$0.82</span>
+          <span class="text-white/25">|</span>
+          <span id="dailyProfitPct" class="font-mono text-purple-100">0.5%</span>
+          <span class="w-5 h-5 rounded-full bg-emerald-400/15 text-emerald-400 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <button id="walletCardBtn" type="button" class="pressable wallet-gradient-card rounded-3xl p-4 text-right flex flex-col justify-between min-h-[148px]">
+          <div class="flex justify-end">
+            <span class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h2"/></svg>
+            </span>
+          </div>
+          <div>
+            <div class="text-xs text-purple-100/80 mb-0.5">الرصيد المتاح</div>
+            <div id="availableBalanceCard" class="text-2xl font-extrabold text-white font-mono" dir="ltr">$165.44</div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-purple-100/85 pt-2 border-t border-white/15">
+            <span>محفظة المنصة</span>
+            <span class="flex items-center gap-1 text-emerald-300 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              نشطة
+            </span>
+          </div>
+        </button>
+
+        <div class="flex flex-col gap-3">
+          <button id="topWalletBtn" type="button" class="pressable glass-card rounded-2xl px-3.5 py-4 flex items-center justify-between flex-1">
+            <span class="text-sm font-bold text-white">عرض المحفظة</span>
+            <span class="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-purple-100">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h4"/><path d="M6 6V4a2 2 0 0 1 2-2h8"/></svg>
+            </span>
+          </button>
+
+          <button id="topDepositBtn" type="button" class="pressable deposit-btn-gradient rounded-2xl px-3.5 py-4 flex items-center justify-between flex-1">
+            <span class="text-sm font-extrabold text-white">إيداع</span>
+            <span class="w-9 h-9 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="m8.5 12.5 3.5 3.5 3.5-3.5"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 mb-5">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-sm font-bold text-white">إجراءات سريعة</h2>
+          <span class="text-[11px] text-purple-200/60">كل الأزرار تفاعلية</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+          <button type="button" data-action="history" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">السجل</span>
+          </button>
+
+          <button type="button" data-action="deposit" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">إيداع</span>
+          </button>
+
+          <button type="button" data-action="withdraw" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">سحب</span>
+          </button>
+
+          <button type="button" data-action="wallet" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h2"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">عرض المحفظة</span>
+          </button>
+
+          <button type="button" data-action="invite" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">دعوة الأصدقاء</span>
+          </button>
+
+          <button type="button" data-action="markets" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">الأسواق</span>
+          </button>
+
+          <button type="button" data-action="kyc" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">التحقق من الهوية</span>
+          </button>
+
+          <button type="button" data-action="devices" class="pressable flex flex-col items-center gap-1.5">
+            <span class="action-icon-tile w-12 h-12 rounded-2xl flex items-center justify-center text-purple-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+            </span>
+            <span class="text-[11px] text-purple-100/90 font-medium">الأجهزة النشطة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold text-white">آخر المعاملات</h2>
+        <button id="viewAllTxBtn" type="button" class="pressable glass-card px-3 py-1 rounded-xl text-xs text-fuchsia-200 flex items-center gap-1">
+          <span>عرض الكل</span>
+          <span>↗</span>
+        </button>
+      </div>
+
+      <div id="recentTxList" class="space-y-2.5"></div>
+    </section>
+
+    <section id="view-markets" class="tab-view">
+      <div class="flex items-center justify-between mb-3">
+        <h1 class="text-xl font-extrabold text-white">الأسواق المباشرة</h1>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">تحديث لحظي</span>
+      </div>
+
+      <div class="mb-3">
+        <input id="marketSearch" type="text" placeholder="ابحث عن عملة مثل BTC أو ETH أو SOL..." class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm" />
+      </div>
+
+      <div class="flex gap-2 mb-4 overflow-x-auto pb-1">
+        <button type="button" data-market-filter="all" class="market-filter-btn pressable px-3.5 py-1.5 rounded-xl text-xs font-bold bg-fuchsia-500/30 border border-fuchsia-400/50 text-white">الكل</button>
+        <button type="button" data-market-filter="favorites" class="market-filter-btn pressable px-3.5 py-1.5 rounded-xl text-xs font-medium glass-card text-purple-200">المفضلة ★</button>
+        <button type="button" data-market-filter="gainers" class="market-filter-btn pressable px-3.5 py-1.5 rounded-xl text-xs font-medium glass-card text-purple-200">الرابحة ↑</button>
+      </div>
+
+      <div id="marketsList" class="space-y-2.5"></div>
+    </section>
+
+    <section id="view-sync" class="tab-view">
+      <h1 class="text-xl font-extrabold text-white mb-1">تزامن وتحويل فوري</h1>
+      <p class="text-xs text-purple-200/75 mb-4">حوّل بين عملات محفظتك فوراً بدون رسوم إضافية مع تحديث مباشر للرصيد.</p>
+
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="rounded-2xl bg-black/25 border border-white/10 p-3.5">
+          <div class="flex items-center justify-between text-xs text-purple-200/75 mb-2">
+            <span>من</span>
+            <span>المتاح: <strong id="convertAvailText" class="text-white font-mono" dir="ltr">0</strong></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <select id="convertFrom" class="custom-input rounded-xl px-3 py-2 text-sm font-bold shrink-0">
+              <option value="USDT">USDT</option>
+              <option value="BTC">BTC</option>
+              <option value="ETH">ETH</option>
+              <option value="SOL">SOL</option>
+            </select>
+            <input id="convertAmount" type="number" min="0" step="any" placeholder="0.00" class="custom-input flex-1 rounded-xl px-3 py-2 text-left font-mono text-base font-bold" dir="ltr" />
+          </div>
+          <div class="grid grid-cols-4 gap-2 mt-2.5">
+            <button type="button" data-pct="0.25" class="pct-btn pressable py-1 rounded-lg bg-white/10 text-xs text-purple-100 font-semibold">25%</button>
+            <button type="button" data-pct="0.5" class="pct-btn pressable py-1 rounded-lg bg-white/10 text-xs text-purple-100 font-semibold">50%</button>
+            <button type="button" data-pct="0.75" class="pct-btn pressable py-1 rounded-lg bg-white/10 text-xs text-purple-100 font-semibold">75%</button>
+            <button type="button" data-pct="1" class="pct-btn pressable py-1 rounded-lg bg-white/10 text-xs text-purple-100 font-semibold">الكل</button>
+          </div>
+        </div>
+
+        <div class="flex justify-center -my-1">
+          <button id="swapAssetsBtn" type="button" aria-label="تبديل العملتين" class="pressable w-10 h-10 rounded-full deposit-btn-gradient flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M7 16V4m0 0-3 3m3-3 3 3"/><path d="M17 8v12m0 0 3-3m-3 3-3-3"/></svg>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-black/25 border border-white/10 p-3.5">
+          <div class="flex items-center justify-between text-xs text-purple-200/75 mb-2">
+            <span>إلى (تقديري)</span>
+            <span id="convertRateLabel" class="font-mono text-fuchsia-300" dir="ltr">1 USDT</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <select id="convertTo" class="custom-input rounded-xl px-3 py-2 text-sm font-bold shrink-0">
+              <option value="SOL" selected>SOL</option>
+              <option value="BTC">BTC</option>
+              <option value="ETH">ETH</option>
+              <option value="USDT">USDT</option>
+            </select>
+            <div id="convertOutput" class="flex-1 rounded-xl px-3 py-2 bg-white/5 border border-white/10 text-left font-mono text-base font-bold text-emerald-300" dir="ltr">0.0000</div>
+          </div>
+        </div>
+
+        <button id="executeConvertBtn" type="button" class="pressable deposit-btn-gradient w-full py-3.5 rounded-2xl text-sm font-extrabold text-white mt-2">
+          تأكيد التحويل الفوري
+        </button>
+      </div>
+    </section>
+
+    <section id="view-assets" class="tab-view">
+      <div class="wallet-gradient-card rounded-3xl p-5 mb-4">
+        <div class="text-xs text-purple-100/80 mb-1">القيمة التقديرية الكاملة للمحفظة</div>
+        <div id="assetsTotalVal" class="text-3xl font-extrabold text-white font-mono mb-4" dir="ltr">$165.44</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-action="deposit" class="pressable bg-white text-[#240a42] py-2.5 rounded-xl text-xs font-extrabold">إيداع رصيد</button>
+          <button type="button" data-action="withdraw" class="pressable bg-white/15 border border-white/25 text-white py-2.5 rounded-xl text-xs font-bold">سحب رصيد</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-white">توزيع الأصول</h2>
+        <label class="flex items-center gap-2 text-xs text-purple-200/85 cursor-pointer">
+          <input id="hideZeroToggle" type="checkbox" class="accent-fuchsia-500 w-4 h-4 rounded" />
+          <span>إخفاء الأرصدة الصفرية</span>
+        </label>
+      </div>
+
+      <div id="assetsList" class="space-y-2.5"></div>
+    </section>
+
+    <section id="view-account" class="tab-view">
+      <div class="glass-card rounded-3xl p-5 mb-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="sov-logo-box w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-black text-white">SOV</div>
+          <div>
+            <div id="accountUsrName" class="text-base font-bold text-white">sov.user</div>
+            <div class="text-xs text-purple-200/75 font-mono" dir="ltr">UID: 3264205157</div>
+            <span id="accountKycBadge" class="inline-block mt-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">بانتظار التوثيق</span>
+          </div>
+        </div>
+        <button id="editNameBtn" type="button" class="pressable glass-card px-3 py-1.5 rounded-xl text-xs text-fuchsia-200 font-semibold">تعديل</button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 mb-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">إعدادات المنصة والأمان</h2>
+
+        <div class="flex items-center justify-between py-2 border-b border-white/10">
+          <div>
+            <div class="text-sm text-white font-medium">إخفاء الرصيد</div>
+            <div class="text-xs text-purple-200/65">حماية أرقام المحفظة عند فتح المنصة</div>
+          </div>
+          <input id="accPrivacySwitch" type="checkbox" class="accent-fuchsia-500 w-5 h-5 cursor-pointer" />
+        </div>
+
+        <button type="button" data-action="kyc" class="pressable w-full flex items-center justify-between py-2 border-b border-white/10 text-right">
+          <div>
+            <div class="text-sm text-white font-medium">التحقق من الهوية (KYC)</div>
+            <div class="text-xs text-purple-200/65">رفع مستوى الأمان وحدود الحساب</div>
+          </div>
+          <span class="text-fuchsia-300 text-sm">←</span>
+        </button>
+
+        <button type="button" data-action="devices" class="pressable w-full flex items-center justify-between py-2 border-b border-white/10 text-right">
+          <div>
+            <div class="text-sm text-white font-medium">الأجهزة النشطة</div>
+            <div class="text-xs text-purple-200/65">مراقبة الجلسات المتصلة بحسابك</div>
+          </div>
+          <span class="text-fuchsia-300 text-sm">←</span>
+        </button>
+
+        <button type="button" data-action="invite" class="pressable w-full flex items-center justify-between py-2 text-right">
+          <div>
+            <div class="text-sm text-white font-medium">دعوة الأصدقاء</div>
+            <div class="text-xs text-purple-200/65">شارك رابط الإحالة الخاص بك</div>
+          </div>
+          <span class="text-fuchsia-300 text-sm">←</span>
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 mb-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-sm font-bold text-white">حالة قاعدة البيانات</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-500/25 text-fuchsia-200 border border-fuchsia-400/30">حفظ محلي تجريبي</span>
+        </div>
+        <p class="text-xs text-purple-200/75 leading-relaxed mb-3">بياناتك الحالية محفوظة تلقائياً في متصفحك، والكود مجهز للربط المباشر مع <strong>Supabase</strong> في الخطوة القادمة.</p>
+        <button id="resetDemoBtn" type="button" class="pressable w-full py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 text-xs font-bold">
+          إعادة تعيين البيانات التجريبية
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav-wrap" aria-label="التنقل الرئيسي">
+    <div class="bottom-nav rounded-[28px] p-1.5 grid grid-cols-5 gap-1">
+      <button type="button" data-tab="home" class="nav-item active pressable rounded-2xl py-2 flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="text-[11px] font-bold">الرئيسية</span>
+      </button>
+
+      <button type="button" data-tab="markets" class="nav-item pressable rounded-2xl py-2 flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span class="text-[11px] font-medium">الأسواق</span>
+      </button>
+
+      <button type="button" data-tab="sync" class="nav-item pressable rounded-2xl py-2 flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span class="text-[11px] font-medium">تزامن</span>
+      </button>
+
+      <button type="button" data-tab="assets" class="nav-item pressable rounded-2xl py-2 flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="text-[11px] font-medium">الأصول</span>
+      </button>
+
+      <button type="button" data-tab="account" class="nav-item pressable rounded-2xl py-2 flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="text-[11px] font-medium">الحساب</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTitle" class="text-base font-extrabold text-white">العنوان</h3>
+        <button id="closeModalBtn" type="button" aria-label="إغلاق" class="pressable w-8 h-8 rounded-full bg-white/10 text-purple-100 flex items-center justify-center text-lg">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sov_platform_state_v1';
+
+      const DEFAULT_STATE = {
+        username: 'sov.user',
+        uid: '3264205157',
+        hideBalance: false,
+        kycStatus: 'pending',
+        unreadNotifs: 2,
+        balances: {
+          USDT: 165.44,
+          BTC: 0.0,
+          ETH: 0.0,
+          SOL: 0.0
+        },
+        favorites: ['BTC', 'ETH', 'SOL'],
+        transactions: [
+          {
+            id: 'tx-101',
+            type: 'deposit',
+            title: 'إيداع',
+            asset: 'USDT',
+            amount: 150,
+            status: 'مكتمل',
+            date: '2026-12-15 16:15',
+            note: 'شبكة TRC20'
+          },
+          {
+            id: 'tx-100',
+            type: 'deposit',
+            title: 'مكافأة افتتاح الحساب',
+            asset: 'USDT',
+            amount: 15.44,
+            status: 'مكتمل',
+            date: '2026-12-14 11:30',
+            note: 'رصيد تجريبي'
+          }
+        ],
+        notifications: [
+          { id: 'n1', title: 'تم تفعيل محفظة SOV بنجاح', time: 'اليوم 10:16 م', read: false },
+          { id: 'n2', title: 'إيداع بقيمة 150 USDT مكتمل', time: 'اليوم 04:15 م', read: false }
+        ],
+        sessions: [
+          { id: 's1', name: 'الجهاز الحالي (المتصفح النشط)', location: 'متصل الآن', current: true },
+          { id: 's2', name: 'Chrome — Android Mobile', location: 'نشط منذ ساعتين', current: false }
+        ]
+      };
+
+      const MARKETS = [
+        { symbol: 'BTC', name: 'Bitcoin', price: 94250.0, change: 2.45, history: [91800, 92400, 92100, 93500, 93900, 94250] },
+        { symbol: 'ETH', name: 'Ethereum', price: 3420.5, change: 1.82, history: [3310, 3340, 3365, 3390, 3405, 3420.5] },
+        { symbol: 'SOL', name: 'Solana', price: 218.4, change: 4.15, history: [204, 207, 211, 214, 216, 218.4] },
+        { symbol: 'BNB', name: 'BNB', price: 685.2, change: -0.64, history: [695, 692, 689, 688, 687, 685.2] },
+        { symbol: 'XRP', name: 'Ripple', price: 2.38, change: 3.12, history: [2.25, 2.28, 2.31, 2.34, 2.35, 2.38] },
+        { symbol: 'TON', name: 'Toncoin', price: 6.14, change: -1.18, history: [6.28, 6.24, 6.21, 6.19, 6.16, 6.14] }
+      ];
+
+      let state = loadState();
+      let currentTab = 'home';
+      let currentMarketFilter = 'all';
+      let activeChart = null;
+      let marketInterval = null;
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            return Object.assign({}, DEFAULT_STATE, parsed, {
+              balances: Object.assign({}, DEFAULT_STATE.balances, parsed.balances || {})
+            });
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getPrice(symbol) {
+        if (symbol === 'USDT') return 1;
+        const m = MARKETS.find((item) => item.symbol === symbol);
+        return m ? m.price : 1;
+      }
+
+      function getTotalPortfolioUSD() {
+        return Object.keys(state.balances).reduce((sum, sym) => {
+          return sum + (Number(state.balances[sym]) || 0) * getPrice(sym);
+        }, 0);
+      }
+
+      function formatUSD(val) {
+        return '$' + Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        box.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('show'), 2300);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('تم نسخ ' + label)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ ' + label);
+        } catch (e) {
+          showToast('تعذر النسخ التلقائي');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function nowStamp() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function renderAll() {
+        const total = getTotalPortfolioUSD();
+        const masked = '••••••';
+
+        document.getElementById('headerUsr').textContent = state.username;
+        document.getElementById('headerUid').textContent = state.uid;
+        document.getElementById('accountUsrName').textContent = state.username;
+
+        document.getElementById('heroTotalBalance').textContent = state.hideBalance ? masked : formatUSD(total);
+        document.getElementById('availableBalanceCard').textContent = state.hideBalance ? masked : formatUSD(state.balances.USDT || 0);
+        document.getElementById('assetsTotalVal').textContent = state.hideBalance ? masked : formatUSD(total);
+
+        const profit = total * 0.005;
+        document.getElementById('dailyProfitVal').textContent = state.hideBalance ? '••••' : '+' + formatUSD(profit);
+        document.getElementById('dailyProfitPct').textContent = '0.5%';
+
+        document.getElementById('accPrivacySwitch').checked = state.hideBalance;
+        document.getElementById('notifDot').style.display = state.unreadNotifs > 0 ? 'block' : 'none';
+
+        const kycBadge = document.getElementById('accountKycBadge');
+        if (state.kycStatus === 'verified') {
+          kycBadge.textContent = 'حساب موثّق ✓';
+          kycBadge.className = 'inline-block mt-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/35';
+        } else {
+          kycBadge.textContent = 'بانتظار التوثيق';
+          kycBadge.className = 'inline-block mt-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30';
+        }
+
+        renderRecentTransactions();
+        renderMarkets();
+        renderAssets();
+        updateConvertPreview();
+      }
+
+      function renderRecentTransactions() {
+        const container = document.getElementById('recentTxList');
+        const list = state.transactions.slice(0, 4);
+        if (!list.length) {
+          container.innerHTML = '<div class="glass-card rounded-2xl p-5 text-center text-xs text-purple-200/70">لا توجد معاملات بعد. جرّب الضغط على إيداع!</div>';
+          return;
+        }
+        container.innerHTML = list.map((tx) => {
+          const isPositive = tx.type === 'deposit';
+          const isWithdraw = tx.type === 'withdraw';
+          const sign = isPositive ? '+' : isWithdraw ? '-' : '⇄ ';
+          const amtColor = isPositive ? 'text-emerald-300' : isWithdraw ? 'text-rose-300' : 'text-fuchsia-300';
+          return `
+            <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-white">${tx.title}</div>
+                <div class="text-[11px] text-purple-200/65 mt-0.5 font-mono" dir="ltr">${tx.date}</div>
+                <div class="text-[11px] text-emerald-300/90 mt-1">${tx.status} ${tx.note ? '• ' + tx.note : ''}</div>
+              </div>
+              <div class="text-left font-mono font-extrabold text-sm ${amtColor}" dir="ltr">
+                ${sign}${Number(tx.amount).toLocaleString('en-US', { maximumFractionDigits: 4 })} ${tx.asset}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderMarkets() {
+        const container = document.getElementById('marketsList');
+        const query = (document.getElementById('marketSearch').value || '').trim().toLowerCase();
+        const filtered = MARKETS.filter((m) => {
+          const matchText = !query || m.symbol.toLowerCase().includes(query) || m.name.toLowerCase().includes(query);
+          if (!matchText) return false;
+          if (currentMarketFilter === 'favorites') return state.favorites.includes(m.symbol);
+          if (currentMarketFilter === 'gainers') return m.change > 0;
+          return true;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="glass-card rounded-2xl p-6 text-center text-xs text-purple-200/70">لا توجد عملات مطابقة للبحث.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map((m) => {
+          const isFav = state.favorites.includes(m.symbol);
+          const up = m.change >= 0;
+          return `
+            <div class="glass-card rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <button type="button" data-fav="${m.symbol}" class="pressable text-base ${isFav ? 'text-amber-300' : 'text-white/25'}" aria-label="تفضيل ${m.symbol}">★</button>
+                <button type="button" data-coin-detail="${m.symbol}" class="pressable text-right">
+                  <div class="text-sm font-extrabold text-white">${m.symbol} <span class="text-[11px] font-normal text-purple-200/60">/ USDT</span></div>
+                  <div class="text-[11px] text-purple-200/65">${m.name}</div>
+                </button>
+              </div>
+              <button type="button" data-coin-detail="${m.symbol}" class="pressable flex items-center gap-3">
+                <div class="text-left font-mono" dir="ltr">
+                  <div class="text-sm font-bold text-white">$${m.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                </div>
+                <span class="min-w-[66px] text-center py-1 px-2 rounded-xl text-xs font-bold font-mono ${up ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}" dir="ltr">
+                  ${up ? '+' : ''}${m.change.toFixed(2)}%
+                </span>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAssets() {
+        const container = document.getElementById('assetsList');
+        const hideZero = document.getElementById('hideZeroToggle').checked;
+        const coins = [
+          { symbol: 'USDT', name: 'Tether USD' },
+          { symbol: 'BTC', name: 'Bitcoin' },
+          { symbol: 'ETH', name: 'Ethereum' },
+          { symbol: 'SOL', name: 'Solana' }
+        ];
+
+        const visible = coins.filter((c) => !hideZero || (state.balances[c.symbol] || 0) > 0);
+        container.innerHTML = visible.map((c) => {
+          const qty = Number(state.balances[c.symbol] || 0);
+          const usdVal = qty * getPrice(c.symbol);
+          return `
+            <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/30 flex items-center justify-center font-extrabold text-xs text-fuchsia-200">${c.symbol}</div>
+                <div>
+                  <div class="text-sm font-bold text-white">${c.symbol}</div>
+                  <div class="text-[11px] text-purple-200/65">${c.name}</div>
+                </div>
+              </div>
+              <div class="text-left font-mono" dir="ltr">
+                <div class="text-sm font-bold text-white">${state.hideBalance ? '••••' : qty.toLocaleString('en-US', { maximumFractionDigits: 6 })}</div>
+                <div class="text-[11px] text-purple-200/70">${state.hideBalance ? '••••' : formatUSD(usdVal)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function updateConvertPreview() {
+        const from = document.getElementById('convertFrom').value;
+        const to = document.getElementById('convertTo').value;
+        const avail = Number(state.balances[from] || 0);
+        document.getElementById('convertAvailText').textContent = `${avail.toLocaleString('en-US', { maximumFractionDigits: 6 })} ${from}`;
+
+        const rate = getPrice(from) / getPrice(to);
+        document.getElementById('convertRateLabel').textContent = `1 ${from} ≈ ${rate.toLocaleString('en-US', { maximumFractionDigits: 6 })} ${to}`;
+
+        const amt = parseFloat(document.getElementById('convertAmount').value) || 0;
+        const out = amt * rate;
+        document.getElementById('convertOutput').textContent = `${out.toLocaleString('en-US', { maximumFractionDigits: 6 })} ${to}`;
+      }
+
+      function openModal(title, html) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = html;
+        document.getElementById('modalBackdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+        if (activeChart) {
+          activeChart.destroy();
+          activeChart = null;
+        }
+      }
+
+      function openDepositModal() {
+        openModal('إيداع رصيد في المحفظة', `
+          <div class="space-y-3.5">
+            <div>
+              <label class="block text-xs text-purple-200/80 mb-1.5">العملة</label>
+              <select id="depAsset" class="custom-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold">
+                <option value="USDT">USDT (Tether)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-purple-200/80 mb-1.5">الشبكة</label>
+              <select id="depNetwork" class="custom-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                <option value="TRC20">Tron (TRC20)</option>
+                <option value="BEP20">BNB Smart Chain (BEP20)</option>
+                <option value="ERC20">Ethereum (ERC20)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-purple-200/80 mb-1.5">المبلغ</label>
+              <input id="depAmount" type="number" min="1" step="any" placeholder="مثلاً 50" class="custom-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono" dir="ltr" />
+              <div class="grid grid-cols-4 gap-2 mt-2">
+                <button type="button" data-quick-dep="25" class="pressable py-1.5 rounded-lg bg-white/10 text-xs font-mono">+25</button>
+                <button type="button" data-quick-dep="50" class="pressable py-1.5 rounded-lg bg-white/10 text-xs font-mono">+50</button>
+                <button type="button" data-quick-dep="100" class="pressable py-1.5 rounded-lg bg-white/10 text-xs font-mono">+100</button>
+                <button type="button" data-quick-dep="500" class="pressable py-1.5 rounded-lg bg-white/10 text-xs font-mono">+500</button>
+              </div>
+            </div>
+            <button id="confirmDepositBtn" type="button" class="pressable deposit-btn-gradient w-full py-3 rounded-2xl text-sm font-extrabold text-white">تأكيد الإيداع الآن</button>
+          </div>
+        `);
+
+        document.querySelectorAll('[data-quick-dep]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('depAmount').value = btn.getAttribute('data-quick-dep');
+          });
+        });
+
+        document.getElementById('confirmDepositBtn').addEventListener('click', () => {
+          const asset = document.getElementById('depAsset').value;
+          const net = document.getElementById('depNetwork').value;
+          const amt = parseFloat(document.getElementById('depAmount').value);
+          if (!amt || amt <= 0) {
+            showToast('أدخل مبلغاً صحيحاً أولاً');
+            return;
+          }
+          state.balances[asset] = (state.balances[asset] || 0) + amt;
+          state.transactions.unshift({
+            id: 'tx-' + Date.now(),
+            type: 'deposit',
+            title: 'إيداع',
+            asset,
+            amount: amt,
+            status: 'مكتمل',
+            date: nowStamp(),
+            note: 'شبكة ' + net
+          });
+          state.notifications.unshift({ id: 'n-' + Date.now(), title: `تم إيداع ${amt} ${asset} بنجاح`, time: 'الآن', read: false });
+          state.unreadNotifs += 1;
+          saveState();
+          renderAll();
+          closeModal();
+          showToast(`تم إيداع ${amt} ${asset} بنجاح`);
+        });
+      }
+
+      function openWithdrawModal() {
+        openModal('سحب رصيد من المحفظة', `
+          <div class="space-y-3.5">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3 flex justify-between text-xs">
+              <span class="text-purple-200/80">الرصيد المتاح (USDT)</span>
+              <strong class="font-mono text-white" dir="ltr">${formatUSD(state.balances.USDT || 0)}</strong>
+            </div>
+            <div>
+              <label class="block text-xs text-purple-200/80 mb-1.5">عنوان المحفظة المستلمة</label>
+              <input id="wdAddress" type="text" placeholder="T... عنوان محفظة TRC20" class="custom-input w-full rounded-xl px-3.5 py-2.5 text-xs font-mono" dir="ltr" />
+            </div>
+            <div>
+              <label class="block text-xs text-purple-200/80 mb-1.5">المبلغ (USDT)</label>
+              <input id="wdAmount" type="number" min="1" step="any" placeholder="0.00" class="custom-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono" dir="ltr" />
+            </div>
+            <button id="confirmWithdrawBtn" type="bu
