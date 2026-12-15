@@ -9,11 +9,7 @@
     :root {
       --bg-dark: #070b18;
       --bg-card: #0e162b;
-      --bg-card-2: #121d38;
       --border-soft: rgba(148, 163, 184, 0.14);
-      --blue-main: #2563eb;
-      --blue-glow: #3b82f6;
-      --violet-glow: #6366f1;
     }
 
     * {
@@ -67,11 +63,6 @@
       background: linear-gradient(135deg, #2563eb 0%, #3b82f6 60%, #4f46e5 100%);
       border: 1px solid rgba(147, 197, 253, 0.35);
       box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
-    }
-
-    .btn-outline {
-      background: rgba(37, 99, 235, 0.08);
-      border: 1px solid rgba(59, 130, 246, 0.45);
     }
 
     .pressable {
@@ -190,92 +181,7 @@
   </div>
 
   <div class="app-wrap">
-
-    <!-- ==================== AUTH: LOGIN ==================== -->
-    <section id="screen-login" class="screen active min-h-screen flex flex-col justify-between px-5 py-10">
-      <div class="text-center mt-4">
-        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-700 flex items-center justify-center shadow-2xl shadow-blue-600/40 border border-blue-300/30 mb-4">
-          <span class="text-3xl font-black tracking-wider text-white">SOV</span>
-        </div>
-        <h1 class="text-2xl font-black tracking-widest text-white">SOV</h1>
-        <p class="text-xs text-blue-200/75 mt-1 tracking-wide">منصتك الرقمية المتكاملة لإدارة حسابك ومحفظتك</p>
-      </div>
-
-      <form id="loginForm" class="space-y-3.5 my-8">
-        <div>
-          <label class="block text-xs text-slate-300 mb-1.5">رقم الهاتف</label>
-          <input id="loginPhone" type="tel" required placeholder="مثال: 07701234567" class="input-field w-full rounded-2xl px-4 py-3.5 text-sm font-mono" dir="ltr" />
-        </div>
-
-        <div>
-          <label class="block text-xs text-slate-300 mb-1.5">كلمة المرور</label>
-          <div class="relative">
-            <input id="loginPass" type="password" required placeholder="••••••••" class="input-field w-full rounded-2xl px-4 py-3.5 text-sm font-mono pl-12" dir="ltr" />
-            <button type="button" data-toggle-pass="loginPass" class="pressable absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 px-1.5 py-1">إظهار</button>
-          </div>
-        </div>
-
-        <div class="flex justify-end">
-          <button id="forgotPassBtn" type="button" class="pressable text-xs text-blue-400 hover:text-blue-300">نسيت كلمة المرور؟</button>
-        </div>
-
-        <button type="submit" class="pressable btn-primary w-full py-3.5 rounded-2xl text-sm font-extrabold text-white">تسجيل الدخول</button>
-        <button id="goRegisterBtn" type="button" class="pressable btn-outline w-full py-3.5 rounded-2xl text-sm font-bold text-blue-200">إنشاء حساب جديد</button>
-
-        <button id="demoLoginBtn" type="button" class="pressable w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
-          دخول سريع بحساب تجريبي جاهز (07701234567)
-        </button>
-      </form>
-
-      <div class="flex items-center justify-center gap-6 text-[11px] text-slate-400">
-        <span class="flex items-center gap-1.5">🔒 آمن ومشفّر</span>
-        <span class="flex items-center gap-1.5">🛡️ حسابات مستقلة</span>
-      </div>
-    </section>
-
-    <!-- ==================== AUTH: REGISTER ==================== -->
-    <section id="screen-register" class="screen min-h-screen flex flex-col justify-between px-5 py-8">
-      <div>
-        <button id="backToLoginBtn" type="button" class="pressable w-10 h-10 rounded-xl card-dark flex items-center justify-center text-slate-200 mb-5">→</button>
-        <div class="text-center mb-6">
-          <div class="inline-flex items-center gap-2 mb-2">
-            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-black text-sm">SOV</span>
-            <span class="text-lg font-black tracking-wider">SOV</span>
-          </div>
-          <h2 class="text-xl font-extrabold text-white">إنشاء حساب جديد</h2>
-          <p class="text-xs text-slate-400 mt-1">كل رقم هاتف يحصل على حساب مستقل ومحفظة وسجل خاص به</p>
-        </div>
-
-        <form id="registerForm" class="space-y-3.5">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1.5">الاسم الكامل</label>
-            <input id="regName" type="text" required placeholder="مثال: أحمد محمد" class="input-field w-full rounded-2xl px-4 py-3 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1.5">رقم الهاتف</label>
-            <input id="regPhone" type="tel" required placeholder="07701234567" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1.5">كلمة المرور (6 أحرف فأكثر)</label>
-            <input id="regPass" type="password" required minlength="6" placeholder="••••••••" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1.5">تأكيد كلمة المرور</label>
-            <input id="regPass2" type="password" required minlength="6" placeholder="••••••••" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
-          </div>
-
-          <button type="submit" class="pressable btn-primary w-full py-3.5 rounded-2xl text-sm font-extrabold text-white mt-2">إنشاء الحساب الآن</button>
-        </form>
-      </div>
-
-      <div class="text-center text-xs text-slate-400 mt-6">
-        لديك حساب بالفعل؟
-        <button id="goLoginLink" type="button" class="pressable text-blue-400 font-bold">تسجيل الدخول</button>
-      </div>
-    </section>
-
-    <!-- ==================== AUTHENTICATED SHELL ==================== -->
-    <div id="appShell" class="hidden pb-24">
+    <div id="appShell" class="pb-24">
 
       <!-- TOP APP BAR -->
       <header id="mainHeader" class="sticky top-0 z-30 px-4 py-3.5 bg-[#070b18]/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between">
@@ -295,24 +201,24 @@
       </header>
 
       <!-- ==================== TAB: HOME ==================== -->
-      <section id="screen-home" class="screen px-4 pt-4">
+      <section id="screen-home" class="screen active px-4 pt-4">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-3">
             <button type="button" data-go="account" class="pressable w-11 h-11 rounded-full bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-300 font-extrabold text-base" id="homeAvatar">أ</button>
             <div>
               <div class="text-xs text-slate-400">مرحباً بك</div>
-              <div id="homeUserName" class="text-base font-extrabold text-white">المستخدم</div>
+              <div id="homeUserName" class="text-base font-extrabold text-white">أحمد محمد</div>
             </div>
           </div>
-          <span id="homePlanPill" class="text-[11px] px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30 font-bold">الحساب الأساسي</span>
+          <span id="homePlanPill" class="text-[11px] px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30 font-bold">الباقة الأساسية</span>
         </div>
 
         <!-- Balance Card -->
         <div class="balance-card rounded-3xl p-5 mb-4 flex items-center justify-between">
           <div>
             <div class="text-xs text-blue-100/85 mb-1">الرصيد الحالي</div>
-            <div id="homeBalance" class="text-3xl font-black text-white font-mono" dir="ltr">$0.00</div>
-            <div class="text-[11px] text-blue-100/75 mt-1.5 font-mono" dir="ltr">UID: <span id="homeUid">00000000</span></div>
+            <div id="homeBalance" class="text-3xl font-black text-white font-mono" dir="ltr">$1,250.00</div>
+            <div class="text-[11px] text-blue-100/75 mt-1.5 font-mono" dir="ltr">UID: <span id="homeUid">32642051</span></div>
           </div>
           <button id="toggleHideBalBtn" type="button" aria-label="إخفاء الرصيد" class="pressable w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -427,7 +333,7 @@
 
       <!-- ==================== TAB: PLANS ==================== -->
       <section id="screen-plans" class="screen px-4 pt-4 space-y-3.5">
-        <p class="text-xs text-slate-400">اختر باقة العضوية المناسبة لاستخدامك على منصة SOV (تُفعّل مباشرة على حسابك الحالي):</p>
+        <p class="text-xs text-slate-400">اختر باقة العضوية المناسبة لاستخدامك على منصة SOV:</p>
 
         <div class="card-dark rounded-3xl p-4 border-cyan-400/25">
           <div class="flex items-center justify-between mb-3">
@@ -512,11 +418,11 @@
       <section id="screen-account" class="screen px-4 pt-4">
         <div class="text-center mb-5">
           <div id="accAvatar" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-500/30 to-indigo-600/40 border-2 border-blue-400/40 flex items-center justify-center text-3xl font-black text-white mb-2.5">أ</div>
-          <h3 id="accName" class="text-lg font-extrabold text-white">المستخدم</h3>
-          <div id="accPhone" class="text-xs text-slate-400 font-mono mt-0.5" dir="ltr">+964 770 000 0000</div>
+          <h3 id="accName" class="text-lg font-extrabold text-white">أحمد محمد</h3>
+          <div id="accPhone" class="text-xs text-slate-400 font-mono mt-0.5" dir="ltr">07701234567</div>
           <div class="mt-2 flex items-center justify-center gap-2">
-            <span id="accPlanBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">الحساب الأساسي</span>
-            <span id="accUidBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-white/5 text-slate-300 font-mono" dir="ltr">UID: 000000</span>
+            <span id="accPlanBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">الباقة الأساسية</span>
+            <span id="accUidBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-white/5 text-slate-300 font-mono" dir="ltr">UID: 32642051</span>
           </div>
         </div>
 
@@ -532,7 +438,7 @@
           <button type="button" data-subpage="security" class="pressable w-full px-4 py-4 flex items-center justify-between text-right">
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center">🛡️</span>
-              <span class="text-sm font-bold text-white">الأمان وكلمة المرور</span>
+              <span class="text-sm font-bold text-white">الأمان والحماية</span>
             </div>
             <span class="text-slate-400">←</span>
           </button>
@@ -562,8 +468,8 @@
           </button>
         </div>
 
-        <button id="logoutBtn" type="button" class="pressable w-full py-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-extrabold">
-          تسجيل الخروج
+        <button id="resetDataBtn" type="button" class="pressable w-full py-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-extrabold">
+          إعادة تعيين بيانات الحساب التجريبي
         </button>
       </section>
 
@@ -575,8 +481,8 @@
             <input id="editProfileName" type="text" class="input-field w-full rounded-2xl px-4 py-3 text-sm" />
           </div>
           <div>
-            <label class="block text-xs text-slate-400 mb-1.5">رقم الهاتف (معرّف الدخول)</label>
-            <input id="editProfilePhone" type="text" disabled class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono opacity-60" dir="ltr" />
+            <label class="block text-xs text-slate-400 mb-1.5">رقم الهاتف</label>
+            <input id="editProfilePhone" type="tel" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1.5">المعرّف الرقمي UID</label>
@@ -586,20 +492,21 @@
         </div>
       </section>
 
-      <section id="screen-sub-security" class="screen px-4 pt-4 space-y-4">
-        <div class="card-dark rounded-3xl p-4 space-y-3.5">
-          <h3 class="text-sm font-extrabold text-white">تغيير كلمة المرور</h3>
-          <input id="oldPassInput" type="password" placeholder="كلمة المرور الحالية" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
-          <input id="newPassInput" type="password" placeholder="كلمة المرور الجديدة (6 أحرف فأكثر)" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
-          <button id="changePassBtn" type="button" class="pressable btn-primary w-full py-3 rounded-2xl text-sm font-extrabold text-white">تحديث كلمة المرور</button>
+      <section id="screen-sub-security" class="screen px-4 pt-4 space-y-3">
+        <div class="card-dark rounded-3xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-bold text-white">تنبيهات العمليات الفورية</div>
+            <div class="text-xs text-slate-400">إشعار فوري عند كل إيداع أو سحب</div>
+          </div>
+          <input id="secAlertsToggle" type="checkbox" class="accent-blue-500 w-5 h-5 cursor-pointer" />
         </div>
 
         <div class="card-dark rounded-3xl p-4 flex items-center justify-between">
           <div>
-            <div class="text-sm font-bold text-white">تنبيهات تسجيل الدخول</div>
-            <div class="text-xs text-slate-400">إشعار فوري عند الدخول للحساب</div>
+            <div class="text-sm font-bold text-white">حماية عرض الرصيد</div>
+            <div class="text-xs text-slate-400">إخفاء الأرقام المالية في الشاشة الرئيسية</div>
           </div>
-          <input id="secAlertsToggle" type="checkbox" class="accent-blue-500 w-5 h-5 cursor-pointer" />
+          <input id="secHideBalToggle" type="checkbox" class="accent-blue-500 w-5 h-5 cursor-pointer" />
         </div>
       </section>
 
@@ -624,7 +531,7 @@
           <h3 class="text-base font-extrabold text-white">شارك منصة SOV مع أصدقائك</h3>
           <div class="rounded-2xl bg-black/30 border border-white/10 p-3.5">
             <div class="text-[11px] text-slate-400 mb-1">كود الدعوة الخاص بحسابك</div>
-            <div id="inviteCodeBox" class="text-xl font-mono font-black text-blue-300 tracking-widest">SOV-0000</div>
+            <div id="inviteCodeBox" class="text-xl font-mono font-black text-blue-300 tracking-widest">SOV-2051</div>
           </div>
           <div id="inviteLinkBox" class="rounded-xl bg-white/5 p-3 text-xs font-mono text-slate-300 break-all" dir="ltr"></div>
           <button id="copyInviteLinkBtn" type="button" class="pressable btn-primary w-full py-3 rounded-2xl text-sm font-extrabold text-white">نسخ رابط الدعوة</button>
@@ -641,8 +548,8 @@
         </div>
 
         <div class="card-dark rounded-3xl p-4">
-          <div class="text-sm font-bold text-white mb-1">حالة الحسابات المتعددة</div>
-          <p class="text-xs text-slate-400 leading-relaxed">عدد الحسابات المسجلة على هذا الجهاز حالياً: <strong id="registeredCountLabel" class="text-blue-300">1</strong>. كل حساب يحتفظ برصيده وسجله بشكل مستقل تماماً، وجاهز للربط السحابي بقاعدة بيانات Supabase.</p>
+          <div class="text-sm font-bold text-white mb-1">حالة التخزين</div>
+          <p class="text-xs text-slate-400 leading-relaxed">جميع تعديلاتك وعمليات الإيداع والسحب محفوظة تلقائياً على جهازك، والمنصة جاهزة للربط بقاعدة بيانات Supabase في أي وقت.</p>
         </div>
       </section>
 
@@ -684,8 +591,7 @@
 
   <script>
     (function () {
-      const DB_KEY = 'sov_multiuser_db_v2';
-      const SESSION_KEY = 'sov_active_phone_v2';
+      const STORAGE_KEY = 'sov_direct_state_v3';
 
       const PAYMENT_METHODS = [
         { id: 'usdt_trc20', label: 'USDT - TRC20', badge: 'T', color: 'bg-emerald-500/20 text-emerald-300' },
@@ -694,8 +600,31 @@
         { id: 'payeer', label: 'Payeer', badge: 'P', color: 'bg-sky-500/20 text-sky-300' }
       ];
 
-      let db = loadDB();
-      let activePhone = loadSession();
+      function createDefaultUser() {
+        return {
+          name: 'أحمد محمد',
+          phone: '07701234567',
+          uid: '32642051',
+          plan: 'الباقة الأساسية',
+          balance: 1250.0,
+          hideBalance: false,
+          securityAlerts: true,
+          savedTrc20: '',
+          savedAltPay: '',
+          unreadNotifs: 2,
+          notifications: [
+            { id: 'n1', title: 'مرحباً بك في منصة SOV', time: 'اليوم 10:00 م' },
+            { id: 'n2', title: 'تم تأكيد إيداع بقيمة $200.00 بنجاح', time: 'اليوم 06:30 م' }
+          ],
+          transactions: [
+            { id: 'tx1', type: 'deposit', title: 'إيداع', method: 'USDT - TRC20', amount: 200, status: 'مكتمل', date: '2026-12-15 18:30', dest: '' },
+            { id: 'tx2', type: 'withdraw', title: 'سحب', method: 'USDT - TRC20', amount: 100, status: 'مكتمل', date: '2026-12-14 16:20', dest: 'TX9k...48mP' },
+            { id: 'tx3', type: 'deposit', title: 'إيداع', method: 'Payeer', amount: 1150, status: 'مكتمل', date: '2026-12-12 11:10', dest: '' }
+          ]
+        };
+      }
+
+      let user = loadUser();
       let walletMode = 'deposit';
       let selectedMethod = 'usdt_trc20';
       let historyFilter = 'all';
@@ -708,81 +637,23 @@
         return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
       }
 
-      function simpleHash(str) {
-        let h = 2166136261;
-        for (let i = 0; i < str.length; i++) {
-          h ^= str.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        return 'h_' + (h >>> 0).toString(16);
-      }
-
-      function createDefaultDB() {
-        return {
-          users: {
-            '07701234567': {
-              name: 'أحمد محمد',
-              phone: '07701234567',
-              passHash: simpleHash('123456'),
-              uid: '32642051',
-              plan: 'الباقة الأساسية',
-              balance: 1250.0,
-              hideBalance: false,
-              securityAlerts: true,
-              savedTrc20: '',
-              savedAltPay: '',
-              unreadNotifs: 2,
-              notifications: [
-                { id: 'n1', title: 'مرحباً بك في منصة SOV', time: 'اليوم 10:00 م' },
-                { id: 'n2', title: 'تم تأكيد إيداع بقيمة $200.00 بنجاح', time: 'اليوم 06:30 م' }
-              ],
-              transactions: [
-                { id: 'tx1', type: 'deposit', title: 'إيداع', method: 'USDT - TRC20', amount: 200, status: 'مكتمل', date: '2026-12-15 18:30', dest: '' },
-                { id: 'tx2', type: 'withdraw', title: 'سحب', method: 'USDT - TRC20', amount: 100, status: 'مكتمل', date: '2026-12-14 16:20', dest: 'TX9k...48mP' },
-                { id: 'tx3', type: 'deposit', title: 'إيداع', method: 'Payeer', amount: 1150, status: 'مكتمل', date: '2026-12-12 11:10', dest: '' }
-              ]
-            }
-          }
-        };
-      }
-
-      function loadDB() {
+      function loadUser() {
         try {
-          const raw = localStorage.getItem(DB_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.users) return parsed;
+            if (parsed && parsed.uid) return parsed;
           }
         } catch (e) {}
-        const init = createDefaultDB();
-        saveDB(init);
+        const init = createDefaultUser();
+        saveUser(init);
         return init;
       }
 
-      function saveDB(target) {
+      function saveUser(target) {
         try {
-          localStorage.setItem(DB_KEY, JSON.stringify(target || db));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(target || user));
         } catch (e) {}
-      }
-
-      function loadSession() {
-        try {
-          return localStorage.getItem(SESSION_KEY) || '';
-        } catch (e) {
-          return '';
-        }
-      }
-
-      function saveSession(phone) {
-        activePhone = phone;
-        try {
-          if (phone) localStorage.setItem(SESSION_KEY, phone);
-          else localStorage.removeItem(SESSION_KEY);
-        } catch (e) {}
-      }
-
-      function getUser() {
-        return activePhone && db.users[activePhone] ? db.users[activePhone] : null;
       }
 
       function formatUSD(n) {
@@ -826,14 +697,6 @@
         document.body.removeChild(ta);
       }
 
-      // ==================== NAVIGATION ====================
-      function showAuthScreen(id) {
-        document.getElementById('appShell').classList.add('hidden');
-        document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
-        document.getElementById('screen-' + id).classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
       const SCREEN_TITLES = {
         home: '',
         wallet: 'الإيداع والسحب',
@@ -841,23 +704,14 @@
         history: 'سجل العمليات',
         account: 'الحساب',
         'sub-profile': 'معلومات الحساب',
-        'sub-security': 'الأمان وكلمة المرور',
+        'sub-security': 'الأمان والحماية',
         'sub-payment': 'معلومات الدفع',
         'sub-invite': 'دعوة الأصدقاء',
         'sub-settings': 'الإعدادات'
       };
 
       function showAppScreen(name) {
-        const user = getUser();
-        if (!user) {
-          showAuthScreen('login');
-          return;
-        }
         currentScreen = name;
-        document.getElementById('screen-login').classList.remove('active');
-        document.getElementById('screen-register').classList.remove('active');
-        document.getElementById('appShell').classList.remove('hidden');
-
         document.querySelectorAll('#appShell .screen').forEach((s) => s.classList.remove('active'));
         const el = document.getElementById('screen-' + name);
         if (el) el.classList.add('active');
@@ -889,50 +743,46 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // ==================== RENDER USER DATA ====================
       function renderUserUI() {
-        const u = getUser();
-        if (!u) return;
-
         const masked = '••••••';
-        const totalDep = u.transactions.filter((t) => t.type === 'deposit').reduce((s, t) => s + Number(t.amount), 0);
-        const totalWd = u.transactions.filter((t) => t.type === 'withdraw').reduce((s, t) => s + Number(t.amount), 0);
-        const firstChar = (u.name || 'S').trim().charAt(0);
+        const totalDep = user.transactions.filter((t) => t.type === 'deposit').reduce((s, t) => s + Number(t.amount), 0);
+        const totalWd = user.transactions.filter((t) => t.type === 'withdraw').reduce((s, t) => s + Number(t.amount), 0);
+        const firstChar = (user.name || 'S').trim().charAt(0);
 
         document.getElementById('homeAvatar').textContent = firstChar;
         document.getElementById('accAvatar').textContent = firstChar;
-        document.getElementById('homeUserName').textContent = u.name;
-        document.getElementById('homeUid').textContent = u.uid;
-        document.getElementById('homePlanPill').textContent = u.plan;
-        document.getElementById('homeBalance').textContent = u.hideBalance ? masked : formatUSD(u.balance);
+        document.getElementById('homeUserName').textContent = user.name;
+        document.getElementById('homeUid').textContent = user.uid;
+        document.getElementById('homePlanPill').textContent = user.plan;
+        document.getElementById('homeBalance').textContent = user.hideBalance ? masked : formatUSD(user.balance);
 
-        document.getElementById('statDeposits').textContent = u.hideBalance ? '••••' : formatUSD(totalDep);
-        document.getElementById('statWithdraws').textContent = u.hideBalance ? '••••' : formatUSD(totalWd);
-        document.getElementById('statTxCount').textContent = String(u.transactions.length);
+        document.getElementById('statDeposits').textContent = user.hideBalance ? '••••' : formatUSD(totalDep);
+        document.getElementById('statWithdraws').textContent = user.hideBalance ? '••••' : formatUSD(totalWd);
+        document.getElementById('statTxCount').textContent = String(user.transactions.length);
 
-        document.getElementById('walletAvailLabel').textContent = formatUSD(u.balance);
-        document.getElementById('notifBadge').style.display = u.unreadNotifs > 0 ? 'block' : 'none';
+        document.getElementById('walletAvailLabel').textContent = formatUSD(user.balance);
+        document.getElementById('notifBadge').style.display = user.unreadNotifs > 0 ? 'block' : 'none';
 
-        document.getElementById('accName').textContent = u.name;
-        document.getElementById('accPhone').textContent = u.phone;
-        document.getElementById('accPlanBadge').textContent = u.plan;
-        document.getElementById('accUidBadge').textContent = 'UID: ' + u.uid;
+        document.getElementById('accName').textContent = user.name;
+        document.getElementById('accPhone').textContent = user.phone;
+        document.getElementById('accPlanBadge').textContent = user.plan;
+        document.getElementById('accUidBadge').textContent = 'UID: ' + user.uid;
 
-        document.getElementById('editProfileName').value = u.name;
-        document.getElementById('editProfilePhone').value = u.phone;
-        document.getElementById('editProfileUid').value = u.uid;
-        document.getElementById('secAlertsToggle').checked = !!u.securityAlerts;
-        document.getElementById('savedTrc20Input').value = u.savedTrc20 || '';
-        document.getElementById('savedAltPayInput').value = u.savedAltPay || '';
-        document.getElementById('setHideBalToggle').checked = !!u.hideBalance;
-        document.getElementById('registeredCountLabel').textContent = String(Object.keys(db.users).length);
+        document.getElementById('editProfileName').value = user.name;
+        document.getElementById('editProfilePhone').value = user.phone;
+        document.getElementById('editProfileUid').value = user.uid;
+        document.getElementById('secAlertsToggle').checked = !!user.securityAlerts;
+        document.getElementById('secHideBalToggle').checked = !!user.hideBalance;
+        document.getElementById('savedTrc20Input').value = user.savedTrc20 || '';
+        document.getElementById('savedAltPayInput').value = user.savedAltPay || '';
+        document.getElementById('setHideBalToggle').checked = !!user.hideBalance;
 
-        const inviteCode = 'SOV-' + u.uid.slice(-4);
+        const inviteCode = 'SOV-' + user.uid.slice(-4);
         const inviteUrl = `https://qly745860-rgb.github.io/Sov/?ref=${inviteCode}`;
         document.getElementById('inviteCodeBox').textContent = inviteCode;
         document.getElementById('inviteLinkBox').textContent = inviteUrl;
 
-        renderTxList('homeRecentTx', u.transactions.slice(0, 3));
+        renderTxList('homeRecentTx', user.transactions.slice(0, 3));
         renderFullHistory();
         renderPaymentMethods();
       }
@@ -969,11 +819,9 @@
       }
 
       function renderFullHistory() {
-        const u = getUser();
-        if (!u) return;
         const filtered = historyFilter === 'all'
-          ? u.transactions
-          : u.transactions.filter((t) => t.type === historyFilter);
+          ? user.transactions
+          : user.transactions.filter((t) => t.type === historyFilter);
         renderTxList('fullHistoryList', filtered);
       }
 
@@ -987,3 +835,185 @@
                 <span class="w-9 h-9 rounded-xl ${m.color} flex items-center justify-center font-black text-sm">${m.badge}</span>
                 <span class="text-sm font-bold text-white">${m.label}</span>
               </div>
+              <span class="w-5 h-5 rounded-full border ${active ? 'border-blue-400 bg-blue-500' : 'border-slate-500'} flex items-center justify-center text-[10px] text-white">${active ? '✓' : ''}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function setWalletMode(mode) {
+        walletMode = mode;
+        const depBtn = document.getElementById('tabModeDeposit');
+        const wdBtn = document.getElementById('tabModeWithdraw');
+        const destWrap = document.getElementById('withdrawAddressWrap');
+        const submitBtn = document.getElementById('submitWalletActionBtn');
+
+        if (mode === 'deposit') {
+          depBtn.className = 'pressable py-2.5 rounded-xl text-sm font-extrabold bg-blue-600 text-white';
+          wdBtn.className = 'pressable py-2.5 rounded-xl text-sm font-bold text-slate-300';
+          destWrap.classList.add('hidden');
+          submitBtn.textContent = 'متابعة الإيداع';
+        } else {
+          wdBtn.className = 'pressable py-2.5 rounded-xl text-sm font-extrabold bg-blue-600 text-white';
+          depBtn.className = 'pressable py-2.5 rounded-xl text-sm font-bold text-slate-300';
+          destWrap.classList.remove('hidden');
+          submitBtn.textContent = 'تأكيد طلب السحب';
+          if (user.savedTrc20 && !document.getElementById('withdrawDestInput').value) {
+            document.getElementById('withdrawDestInput').value = user.savedTrc20;
+          }
+        }
+      }
+
+      function setHistoryFilter(filter) {
+        historyFilter = filter;
+        document.querySelectorAll('.hist-filter-btn').forEach((b) => {
+          const on = b.getAttribute('data-hist-filter') === filter;
+          b.className = on
+            ? 'hist-filter-btn pressable py-2 rounded-xl text-xs font-bold bg-blue-600 text-white'
+            : 'hist-filter-btn pressable py-2 rounded-xl text-xs font-medium text-slate-300';
+        });
+        renderFullHistory();
+      }
+
+      document.getElementById('headerBackBtn').addEventListener('click', () => {
+        if (currentScreen.startsWith('sub-')) showAppScreen('account');
+        else showAppScreen('home');
+      });
+
+      document.querySelectorAll('[data-nav]').forEach((b) => {
+        b.addEventListener('click', () => showAppScreen(b.getAttribute('data-nav')));
+      });
+
+      document.querySelectorAll('[data-go]').forEach((b) => {
+        b.addEventListener('click', () => showAppScreen(b.getAttribute('data-go')));
+      });
+
+      document.querySelectorAll('[data-subpage]').forEach((b) => {
+        b.addEventListener('click', () => showAppScreen('sub-' + b.getAttribute('data-subpage')));
+      });
+
+      document.querySelectorAll('[data-open-wallet]').forEach((b) => {
+        b.addEventListener('click', () => {
+          setWalletMode(b.getAttribute('data-open-wallet'));
+          showAppScreen('wallet');
+        });
+      });
+
+      document.querySelectorAll('[data-open-history]').forEach((b) => {
+        b.addEventListener('click', () => {
+          setHistoryFilter(b.getAttribute('data-open-history'));
+          showAppScreen('history');
+        });
+      });
+
+      document.getElementById('tabModeDeposit').addEventListener('click', () => setWalletMode('deposit'));
+      document.getElementById('tabModeWithdraw').addEventListener('click', () => setWalletMode('withdraw'));
+
+      document.querySelectorAll('[data-quick-amt]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('walletAmountInput').value = b.getAttribute('data-quick-amt');
+        });
+      });
+
+      document.getElementById('paymentMethodsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-method]');
+        if (!btn) return;
+        selectedMethod = btn.getAttribute('data-method');
+        renderPaymentMethods();
+      });
+
+      document.getElementById('submitWalletActionBtn').addEventListener('click', () => {
+        const amt = parseFloat(document.getElementById('walletAmountInput').value);
+        const methodObj = PAYMENT_METHODS.find((m) => m.id === selectedMethod) || PAYMENT_METHODS[0];
+
+        if (!amt || amt < 10) {
+          showToast('الحد الأدنى للعملية هو 10 دولار');
+          return;
+        }
+
+        if (walletMode === 'deposit') {
+          user.balance += amt;
+          user.transactions.unshift({
+            id: 'tx-' + Date.now(),
+            type: 'deposit',
+            title: 'إيداع',
+            method: methodObj.label,
+            amount: amt,
+            status: 'مكتمل',
+            date: nowDate(),
+            dest: ''
+          });
+          user.notifications.unshift({ id: 'n-' + Date.now(), title: `تم إيداع ${formatUSD(amt)} عبر ${methodObj.label}`, time: 'الآن' });
+          user.unreadNotifs += 1;
+          saveUser();
+          document.getElementById('walletAmountInput').value = '';
+          showToast(`تم إيداع ${formatUSD(amt)} بنجاح`);
+          setHistoryFilter('deposit');
+          showAppScreen('history');
+        } else {
+          const dest = (document.getElementById('withdrawDestInput').value || '').trim();
+          if (amt > user.balance) { showToast('رصيدك الحالي غير كافٍ'); return; }
+          if (dest.length < 5) { showToast('أدخل عنوان المحفظة أو الحساب المستلم'); return; }
+          user.balance -= amt;
+          user.transactions.unshift({
+            id: 'tx-' + Date.now(),
+            type: 'withdraw',
+            title: 'سحب',
+            method: methodObj.label,
+            amount: amt,
+            status: 'مكتمل',
+            date: nowDate(),
+            dest
+          });
+          user.notifications.unshift({ id: 'n-' + Date.now(), title: `تم تسجيل سحب ${formatUSD(amt)} إلى ${dest.slice(0, 8)}...`, time: 'الآن' });
+          user.unreadNotifs += 1;
+          saveUser();
+          document.getElementById('walletAmountInput').value = '';
+          showToast(`تم سحب ${formatUSD(amt)} بنجاح`);
+          setHistoryFilter('withdraw');
+          showAppScreen('history');
+        }
+      });
+
+      document.querySelectorAll('[data-buy-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const planName = btn.getAttribute('data-buy-plan');
+          const price = Number(btn.getAttribute('data-plan-price'));
+          if (user.balance < price) {
+            showToast(`تحتاج إلى ${formatUSD(price)} لتفعيل ${planName}`);
+            setWalletMode('deposit');
+            showAppScreen('wallet');
+            return;
+          }
+          user.balance -= price;
+          user.plan = planName;
+          user.transactions.unshift({
+            id: 'tx-' + Date.now(),
+            type: 'plan',
+            title: 'تفعيل ' + planName,
+            method: 'رصيد المحفظة',
+            amount: price,
+            status: 'مفعّلة',
+            date: nowDate(),
+            dest: ''
+          });
+          user.notifications.unshift({ id: 'n-' + Date.now(), title: `تم تفعيل ${planName} على حسابك بنجاح`, time: 'الآن' });
+          user.unreadNotifs += 1;
+          saveUser();
+          renderUserUI();
+          showToast(`تم تفعيل ${planName} بنجاح`);
+          showAppScreen('home');
+        });
+      });
+
+      document.querySelectorAll('.hist-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setHistoryFilter(btn.getAttribute('data-hist-filter')));
+      });
+
+      function handleTxClick(e) {
+        const btn = e.target.closest('[data-tx-id]');
+        if (!btn) return;
+        const tx = user.transactions.find((t) => t.id === btn.getAttribute('data-tx-id'));
+        if (!tx) return;
+        openModal('تفاصيل العملية', `
+          <di
