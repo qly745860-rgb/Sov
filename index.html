@@ -8,7 +8,6 @@
   <style>
     :root {
       --bg-dark: #070b18;
-      --bg-card: #0e162b;
       --border-soft: rgba(148, 163, 184, 0.14);
     }
 
@@ -184,7 +183,7 @@
     <div id="appShell" class="pb-24">
 
       <!-- TOP APP BAR -->
-      <header id="mainHeader" class="sticky top-0 z-30 px-4 py-3.5 bg-[#070b18]/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between">
+      <header class="sticky top-0 z-30 px-4 py-3.5 bg-[#070b18]/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <button id="headerBackBtn" type="button" class="hidden pressable w-9 h-9 rounded-xl card-dark items-center justify-center text-white text-base">→</button>
           <div id="headerBrand" class="flex items-center gap-2">
@@ -200,25 +199,28 @@
         </button>
       </header>
 
-      <!-- ==================== TAB: HOME ==================== -->
+      <!-- ==================== TAB 1: HOME ==================== -->
       <section id="screen-home" class="screen active px-4 pt-4">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-3">
-            <button type="button" data-go="account" class="pressable w-11 h-11 rounded-full bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-300 font-extrabold text-base" id="homeAvatar">أ</button>
+            <button type="button" data-go="account" class="pressable w-11 h-11 rounded-full bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-300 font-extrabold text-base" id="homeAvatar">م</button>
             <div>
               <div class="text-xs text-slate-400">مرحباً بك</div>
-              <div id="homeUserName" class="text-base font-extrabold text-white">أحمد محمد</div>
+              <div id="homeUserName" class="text-base font-extrabold text-white">مستخدم جديد</div>
             </div>
           </div>
-          <span id="homePlanPill" class="text-[11px] px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30 font-bold">الباقة الأساسية</span>
+          <span id="homePlanPill" class="text-[11px] px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30 font-bold">الحساب الأساسي</span>
         </div>
 
         <!-- Balance Card -->
         <div class="balance-card rounded-3xl p-5 mb-4 flex items-center justify-between">
           <div>
             <div class="text-xs text-blue-100/85 mb-1">الرصيد الحالي</div>
-            <div id="homeBalance" class="text-3xl font-black text-white font-mono" dir="ltr">$1,250.00</div>
-            <div class="text-[11px] text-blue-100/75 mt-1.5 font-mono" dir="ltr">UID: <span id="homeUid">32642051</span></div>
+            <div id="homeBalance" class="text-3xl font-black text-white font-mono" dir="ltr">$0.00</div>
+            <button id="copyHomeUidBtn" type="button" class="pressable mt-2 inline-flex items-center gap-1.5 text-[11px] text-blue-100/90 bg-white/10 px-2.5 py-1 rounded-lg font-mono" dir="ltr">
+              <span>UID: <strong id="homeUid">00000000</strong></span>
+              <span>⧉</span>
+            </button>
           </div>
           <button id="toggleHideBalBtn" type="button" aria-label="إخفاء الرصيد" class="pressable w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -241,35 +243,66 @@
           </button>
         </div>
 
-        <!-- 4 Main Quick Actions -->
-        <div class="grid grid-cols-4 gap-2.5 mb-5">
-          <button type="button" data-open-wallet="deposit" class="pressable card-dark rounded-2xl py-3.5 px-2 flex flex-col items-center gap-2">
-            <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-            </span>
-            <span class="text-xs font-bold text-slate-100">إيداع</span>
-          </button>
+        <!-- Organized 8 Quick Actions Grid -->
+        <div class="card-dark rounded-3xl p-4 mb-5">
+          <div class="text-xs font-extrabold text-slate-200 mb-3.5">الأقسام والإجراءات السريعة</div>
+          <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+            <button type="button" data-open-wallet="deposit" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">إيداع</span>
+            </button>
 
-          <button type="button" data-open-wallet="withdraw" class="pressable card-dark rounded-2xl py-3.5 px-2 flex flex-col items-center gap-2">
-            <span class="w-10 h-10 rounded-xl bg-violet-500/20 text-violet-300 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-            </span>
-            <span class="text-xs font-bold text-slate-100">سحب</span>
-          </button>
+            <button type="button" data-open-wallet="withdraw" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-violet-500/20 text-violet-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">سحب</span>
+            </button>
 
-          <button type="button" data-go="plans" class="pressable card-dark rounded-2xl py-3.5 px-2 flex flex-col items-center gap-2">
-            <span class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-            </span>
-            <span class="text-xs font-bold text-slate-100">الباقات</span>
-          </button>
+            <button type="button" data-go="plans" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">الباقات</span>
+            </button>
 
-          <button type="button" data-open-history="all" class="pressable card-dark rounded-2xl py-3.5 px-2 flex flex-col items-center gap-2">
-            <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <span class="text-xs font-bold text-slate-100">العمليات</span>
-          </button>
+            <button type="button" data-open-history="all" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">السجل</span>
+            </button>
+
+            <button type="button" data-open-history="withdraw" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10"/><path d="M7 14h6"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">تاريخ السحب</span>
+            </button>
+
+            <button type="button" data-subpage="payment" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">طرق الدفع</span>
+            </button>
+
+            <button type="button" data-subpage="invite" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">دعوة صديق</span>
+            </button>
+
+            <button type="button" data-subpage="support" class="pressable flex flex-col items-center gap-1.5">
+              <span class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="text-[11px] font-bold text-slate-200">الدعم الفني</span>
+            </button>
+          </div>
         </div>
 
         <!-- Promo Banner -->
@@ -289,7 +322,7 @@
         <div id="homeRecentTx" class="space-y-2.5"></div>
       </section>
 
-      <!-- ==================== TAB: WALLET (DEPOSIT / WITHDRAW) ==================== -->
+      <!-- ==================== TAB 2: WALLET (DEPOSIT / WITHDRAW) ==================== -->
       <section id="screen-wallet" class="screen px-4 pt-4">
         <div class="card-dark rounded-2xl p-1.5 grid grid-cols-2 gap-1.5 mb-5">
           <button id="tabModeDeposit" type="button" class="pressable py-2.5 rounded-xl text-sm font-extrabold bg-blue-600 text-white">إيداع</button>
@@ -327,11 +360,11 @@
 
         <div class="card-dark rounded-2xl p-3.5 text-xs text-slate-300 leading-relaxed flex gap-2.5 items-start">
           <span class="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0 font-bold">i</span>
-          <span>تأكد من مراجعة المبلغ وطريقة الدفع قبل التأكيد. الحد الأدنى للعملية هو 10 دولار، وتُحفظ كل عملية فوراً في سجل حسابك الخاص.</span>
+          <span>الحد الأدنى للعملية هو 10 دولار، وتُحفظ كل عملية إيداع أو سحب فوراً في سجل العمليات وتاريخ السحب الخاص بك.</span>
         </div>
       </section>
 
-      <!-- ==================== TAB: PLANS ==================== -->
+      <!-- ==================== TAB 3: PLANS ==================== -->
       <section id="screen-plans" class="screen px-4 pt-4 space-y-3.5">
         <p class="text-xs text-slate-400">اختر باقة العضوية المناسبة لاستخدامك على منصة SOV:</p>
 
@@ -402,7 +435,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB: HISTORY ==================== -->
+      <!-- ==================== TAB 4: HISTORY ==================== -->
       <section id="screen-history" class="screen px-4 pt-4">
         <div class="grid grid-cols-4 gap-1.5 card-dark p-1.5 rounded-2xl mb-4">
           <button type="button" data-hist-filter="all" class="hist-filter-btn pressable py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">الكل</button>
@@ -414,15 +447,15 @@
         <div id="fullHistoryList" class="space-y-2.5"></div>
       </section>
 
-      <!-- ==================== TAB: ACCOUNT ==================== -->
+      <!-- ==================== TAB 5: ACCOUNT ==================== -->
       <section id="screen-account" class="screen px-4 pt-4">
         <div class="text-center mb-5">
-          <div id="accAvatar" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-500/30 to-indigo-600/40 border-2 border-blue-400/40 flex items-center justify-center text-3xl font-black text-white mb-2.5">أ</div>
-          <h3 id="accName" class="text-lg font-extrabold text-white">أحمد محمد</h3>
-          <div id="accPhone" class="text-xs text-slate-400 font-mono mt-0.5" dir="ltr">07701234567</div>
+          <div id="accAvatar" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-500/30 to-indigo-600/40 border-2 border-blue-400/40 flex items-center justify-center text-3xl font-black text-white mb-2.5">م</div>
+          <h3 id="accName" class="text-lg font-extrabold text-white">مستخدم جديد</h3>
+          <div id="accPhone" class="text-xs text-slate-400 font-mono mt-0.5" dir="ltr">لم يتم إضافة رقم بعد</div>
           <div class="mt-2 flex items-center justify-center gap-2">
-            <span id="accPlanBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">الباقة الأساسية</span>
-            <span id="accUidBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-white/5 text-slate-300 font-mono" dir="ltr">UID: 32642051</span>
+            <span id="accPlanBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/30">الحساب الأساسي</span>
+            <span id="accUidBadge" class="text-[11px] px-3 py-0.5 rounded-full bg-white/5 text-slate-300 font-mono" dir="ltr">UID: 00000000</span>
           </div>
         </div>
 
@@ -451,6 +484,14 @@
             <span class="text-slate-400">←</span>
           </button>
 
+          <button type="button" data-subpage="support" class="pressable w-full px-4 py-4 flex items-center justify-between text-right">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center">💬</span>
+              <span class="text-sm font-bold text-white">الدعم الفني والتذاكر</span>
+            </div>
+            <span class="text-slate-400">←</span>
+          </button>
+
           <button type="button" data-subpage="invite" class="pressable w-full px-4 py-4 flex items-center justify-between text-right">
             <div class="flex items-center gap-3">
               <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">👥</span>
@@ -469,20 +510,20 @@
         </div>
 
         <button id="resetDataBtn" type="button" class="pressable w-full py-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-extrabold">
-          إعادة تعيين بيانات الحساب التجريبي
+          تصفير الحساب ($0.00)
         </button>
       </section>
 
-      <!-- ==================== ACCOUNT SUB-PAGES ==================== -->
+      <!-- ==================== SUB-PAGES ==================== -->
       <section id="screen-sub-profile" class="screen px-4 pt-4">
         <div class="card-dark rounded-3xl p-4 space-y-4">
           <div>
             <label class="block text-xs text-slate-400 mb-1.5">الاسم الكامل</label>
-            <input id="editProfileName" type="text" class="input-field w-full rounded-2xl px-4 py-3 text-sm" />
+            <input id="editProfileName" type="text" placeholder="اكتب اسمك الكامل" class="input-field w-full rounded-2xl px-4 py-3 text-sm" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1.5">رقم الهاتف</label>
-            <input id="editProfilePhone" type="tel" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
+            <input id="editProfilePhone" type="tel" placeholder="07701234567" class="input-field w-full rounded-2xl px-4 py-3 text-sm font-mono" dir="ltr" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1.5">المعرّف الرقمي UID</label>
@@ -525,13 +566,27 @@
         </div>
       </section>
 
+      <section id="screen-sub-support" class="screen px-4 pt-4 space-y-4">
+        <div class="card-dark rounded-3xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-white">فتح تذكرة دعم جديدة</h3>
+          <input id="supportSubject" type="text" placeholder="عنوان المشكلة أو الاستفسار" class="input-field w-full rounded-2xl px-4 py-3 text-sm" />
+          <textarea id="supportMessage" rows="3" placeholder="اشرح طلبك بالتفصيل..." class="input-field w-full rounded-2xl px-4 py-3 text-sm resize-none"></textarea>
+          <button id="sendSupportBtn" type="button" class="pressable btn-primary w-full py-3 rounded-2xl text-sm font-extrabold text-white">إرسال للدعم الفني</button>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold text-slate-300 mb-2.5">تذاكرك السابقة</h3>
+          <div id="supportTicketsList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
       <section id="screen-sub-invite" class="screen px-4 pt-4">
         <div class="card-dark rounded-3xl p-5 text-center space-y-4">
           <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-3xl">🎁</div>
           <h3 class="text-base font-extrabold text-white">شارك منصة SOV مع أصدقائك</h3>
           <div class="rounded-2xl bg-black/30 border border-white/10 p-3.5">
             <div class="text-[11px] text-slate-400 mb-1">كود الدعوة الخاص بحسابك</div>
-            <div id="inviteCodeBox" class="text-xl font-mono font-black text-blue-300 tracking-widest">SOV-2051</div>
+            <div id="inviteCodeBox" class="text-xl font-mono font-black text-blue-300 tracking-widest">SOV-0000</div>
           </div>
           <div id="inviteLinkBox" class="rounded-xl bg-white/5 p-3 text-xs font-mono text-slate-300 break-all" dir="ltr"></div>
           <button id="copyInviteLinkBtn" type="button" class="pressable btn-primary w-full py-3 rounded-2xl text-sm font-extrabold text-white">نسخ رابط الدعوة</button>
@@ -548,8 +603,8 @@
         </div>
 
         <div class="card-dark rounded-3xl p-4">
-          <div class="text-sm font-bold text-white mb-1">حالة التخزين</div>
-          <p class="text-xs text-slate-400 leading-relaxed">جميع تعديلاتك وعمليات الإيداع والسحب محفوظة تلقائياً على جهازك، والمنصة جاهزة للربط بقاعدة بيانات Supabase في أي وقت.</p>
+          <div class="text-sm font-bold text-white mb-1">حالة الحساب</div>
+          <p class="text-xs text-slate-400 leading-relaxed">الحساب يبدأ برصيد $0.00 وسجل فارغ كحساب حقيقي تماماً، وجاهز لربطه لاحقاً بنظام تسجيل الدخول وقاعدة بيانات Supabase.</p>
         </div>
       </section>
 
@@ -591,7 +646,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'sov_direct_state_v3';
+      const STORAGE_KEY = 'sov_clean_zero_v4';
 
       const PAYMENT_METHODS = [
         { id: 'usdt_trc20', label: 'USDT - TRC20', badge: 'T', color: 'bg-emerald-500/20 text-emerald-300' },
@@ -600,31 +655,27 @@
         { id: 'payeer', label: 'Payeer', badge: 'P', color: 'bg-sky-500/20 text-sky-300' }
       ];
 
-      function createDefaultUser() {
+      function createFreshUser() {
+        const uid = String(Math.floor(10000000 + Math.random() * 89999999));
         return {
-          name: 'أحمد محمد',
-          phone: '07701234567',
-          uid: '32642051',
-          plan: 'الباقة الأساسية',
-          balance: 1250.0,
+          name: 'مستخدم جديد',
+          phone: '',
+          uid,
+          plan: 'الحساب الأساسي',
+          balance: 0.0,
           hideBalance: false,
           securityAlerts: true,
           savedTrc20: '',
           savedAltPay: '',
-          unreadNotifs: 2,
+          unreadNotifs: 1,
           notifications: [
-            { id: 'n1', title: 'مرحباً بك في منصة SOV', time: 'اليوم 10:00 م' },
-            { id: 'n2', title: 'تم تأكيد إيداع بقيمة $200.00 بنجاح', time: 'اليوم 06:30 م' }
+            { id: 'n-welcome', title: 'مرحباً بك في منصة SOV — حسابك جاهز الآن برصيد $0.00', time: nowDate() }
           ],
-          transactions: [
-            { id: 'tx1', type: 'deposit', title: 'إيداع', method: 'USDT - TRC20', amount: 200, status: 'مكتمل', date: '2026-12-15 18:30', dest: '' },
-            { id: 'tx2', type: 'withdraw', title: 'سحب', method: 'USDT - TRC20', amount: 100, status: 'مكتمل', date: '2026-12-14 16:20', dest: 'TX9k...48mP' },
-            { id: 'tx3', type: 'deposit', title: 'إيداع', method: 'Payeer', amount: 1150, status: 'مكتمل', date: '2026-12-12 11:10', dest: '' }
-          ]
+          transactions: [],
+          tickets: []
         };
       }
 
-      let user = loadUser();
       let walletMode = 'deposit';
       let selectedMethod = 'usdt_trc20';
       let historyFilter = 'all';
@@ -637,15 +688,22 @@
         return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
       }
 
+      let user = loadUser();
+
       function loadUser() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.uid) return parsed;
+            if (parsed && parsed.uid) {
+              if (!Array.isArray(parsed.tickets)) parsed.tickets = [];
+              if (!Array.isArray(parsed.transactions)) parsed.transactions = [];
+              if (!Array.isArray(parsed.notifications)) parsed.notifications = [];
+              return parsed;
+            }
           }
         } catch (e) {}
-        const init = createDefaultUser();
+        const init = createFreshUser();
         saveUser(init);
         return init;
       }
@@ -706,6 +764,7 @@
         'sub-profile': 'معلومات الحساب',
         'sub-security': 'الأمان والحماية',
         'sub-payment': 'معلومات الدفع',
+        'sub-support': 'الدعم الفني والتذاكر',
         'sub-invite': 'دعوة الأصدقاء',
         'sub-settings': 'الإعدادات'
       };
@@ -747,7 +806,7 @@
         const masked = '••••••';
         const totalDep = user.transactions.filter((t) => t.type === 'deposit').reduce((s, t) => s + Number(t.amount), 0);
         const totalWd = user.transactions.filter((t) => t.type === 'withdraw').reduce((s, t) => s + Number(t.amount), 0);
-        const firstChar = (user.name || 'S').trim().charAt(0);
+        const firstChar = (user.name || 'م').trim().charAt(0);
 
         document.getElementById('homeAvatar').textContent = firstChar;
         document.getElementById('accAvatar').textContent = firstChar;
@@ -764,7 +823,7 @@
         document.getElementById('notifBadge').style.display = user.unreadNotifs > 0 ? 'block' : 'none';
 
         document.getElementById('accName').textContent = user.name;
-        document.getElementById('accPhone').textContent = user.phone;
+        document.getElementById('accPhone').textContent = user.phone || 'لم يتم إضافة رقم بعد';
         document.getElementById('accPlanBadge').textContent = user.plan;
         document.getElementById('accUidBadge').textContent = 'UID: ' + user.uid;
 
@@ -785,12 +844,13 @@
         renderTxList('homeRecentTx', user.transactions.slice(0, 3));
         renderFullHistory();
         renderPaymentMethods();
+        renderTickets();
       }
 
       function renderTxList(containerId, list) {
         const box = document.getElementById(containerId);
         if (!list.length) {
-          box.innerHTML = '<div class="card-dark rounded-2xl p-6 text-center text-xs text-slate-400">لا توجد عمليات مسجلة في هذا القسم حتى الآن.</div>';
+          box.innerHTML = '<div class="card-dark rounded-2xl p-6 text-center text-xs text-slate-400">لا توجد عمليات مسجلة بعد. عند إجراء إيداع أو سحب سيظهر هنا فوراً.</div>';
           return;
         }
         box.innerHTML = list.map((tx) => {
@@ -841,6 +901,24 @@
         }).join('');
       }
 
+      function renderTickets() {
+        const box = document.getElementById('supportTicketsList');
+        if (!user.tickets.length) {
+          box.innerHTML = '<div class="card-dark rounded-2xl p-5 text-center text-xs text-slate-400">لا توجد تذاكر دعم مفتوحة حالياً.</div>';
+          return;
+        }
+        box.innerHTML = user.tickets.map((t) => `
+          <div class="card-dark rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-sm text-white">${t.subject}</strong>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300">${t.status}</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-1.5">${t.message}</p>
+            <div class="text-[10px] text-slate-500 font-mono" dir="ltr">${t.date}</div>
+          </div>
+        `).join('');
+      }
+
       function setWalletMode(mode) {
         walletMode = mode;
         const depBtn = document.getElementById('tabModeDeposit');
@@ -880,6 +958,10 @@
         else showAppScreen('home');
       });
 
+      document.getElementById('copyHomeUidBtn').addEventListener('click', () => {
+        copyStr(user.uid, 'معرّف الحساب UID');
+      });
+
       document.querySelectorAll('[data-nav]').forEach((b) => {
         b.addEventListener('click', () => showAppScreen(b.getAttribute('data-nav')));
       });
@@ -892,128 +974,4 @@
         b.addEventListener('click', () => showAppScreen('sub-' + b.getAttribute('data-subpage')));
       });
 
-      document.querySelectorAll('[data-open-wallet]').forEach((b) => {
-        b.addEventListener('click', () => {
-          setWalletMode(b.getAttribute('data-open-wallet'));
-          showAppScreen('wallet');
-        });
-      });
-
-      document.querySelectorAll('[data-open-history]').forEach((b) => {
-        b.addEventListener('click', () => {
-          setHistoryFilter(b.getAttribute('data-open-history'));
-          showAppScreen('history');
-        });
-      });
-
-      document.getElementById('tabModeDeposit').addEventListener('click', () => setWalletMode('deposit'));
-      document.getElementById('tabModeWithdraw').addEventListener('click', () => setWalletMode('withdraw'));
-
-      document.querySelectorAll('[data-quick-amt]').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.getElementById('walletAmountInput').value = b.getAttribute('data-quick-amt');
-        });
-      });
-
-      document.getElementById('paymentMethodsList').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-method]');
-        if (!btn) return;
-        selectedMethod = btn.getAttribute('data-method');
-        renderPaymentMethods();
-      });
-
-      document.getElementById('submitWalletActionBtn').addEventListener('click', () => {
-        const amt = parseFloat(document.getElementById('walletAmountInput').value);
-        const methodObj = PAYMENT_METHODS.find((m) => m.id === selectedMethod) || PAYMENT_METHODS[0];
-
-        if (!amt || amt < 10) {
-          showToast('الحد الأدنى للعملية هو 10 دولار');
-          return;
-        }
-
-        if (walletMode === 'deposit') {
-          user.balance += amt;
-          user.transactions.unshift({
-            id: 'tx-' + Date.now(),
-            type: 'deposit',
-            title: 'إيداع',
-            method: methodObj.label,
-            amount: amt,
-            status: 'مكتمل',
-            date: nowDate(),
-            dest: ''
-          });
-          user.notifications.unshift({ id: 'n-' + Date.now(), title: `تم إيداع ${formatUSD(amt)} عبر ${methodObj.label}`, time: 'الآن' });
-          user.unreadNotifs += 1;
-          saveUser();
-          document.getElementById('walletAmountInput').value = '';
-          showToast(`تم إيداع ${formatUSD(amt)} بنجاح`);
-          setHistoryFilter('deposit');
-          showAppScreen('history');
-        } else {
-          const dest = (document.getElementById('withdrawDestInput').value || '').trim();
-          if (amt > user.balance) { showToast('رصيدك الحالي غير كافٍ'); return; }
-          if (dest.length < 5) { showToast('أدخل عنوان المحفظة أو الحساب المستلم'); return; }
-          user.balance -= amt;
-          user.transactions.unshift({
-            id: 'tx-' + Date.now(),
-            type: 'withdraw',
-            title: 'سحب',
-            method: methodObj.label,
-            amount: amt,
-            status: 'مكتمل',
-            date: nowDate(),
-            dest
-          });
-          user.notifications.unshift({ id: 'n-' + Date.now(), title: `تم تسجيل سحب ${formatUSD(amt)} إلى ${dest.slice(0, 8)}...`, time: 'الآن' });
-          user.unreadNotifs += 1;
-          saveUser();
-          document.getElementById('walletAmountInput').value = '';
-          showToast(`تم سحب ${formatUSD(amt)} بنجاح`);
-          setHistoryFilter('withdraw');
-          showAppScreen('history');
-        }
-      });
-
-      document.querySelectorAll('[data-buy-plan]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const planName = btn.getAttribute('data-buy-plan');
-          const price = Number(btn.getAttribute('data-plan-price'));
-          if (user.balance < price) {
-            showToast(`تحتاج إلى ${formatUSD(price)} لتفعيل ${planName}`);
-            setWalletMode('deposit');
-            showAppScreen('wallet');
-            return;
-          }
-          user.balance -= price;
-          user.plan = planName;
-          user.transactions.unshift({
-            id: 'tx-' + Date.now(),
-            type: 'plan',
-            title: 'تفعيل ' + planName,
-            method: 'رصيد المحفظة',
-            amount: price,
-            status: 'مفعّلة',
-            date: nowDate(),
-            dest: ''
-          });
-          user.notifications.unshift({ id: 'n-' + Date.now(), title: `تم تفعيل ${planName} على حسابك بنجاح`, time: 'الآن' });
-          user.unreadNotifs += 1;
-          saveUser();
-          renderUserUI();
-          showToast(`تم تفعيل ${planName} بنجاح`);
-          showAppScreen('home');
-        });
-      });
-
-      document.querySelectorAll('.hist-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => setHistoryFilter(btn.getAttribute('data-hist-filter')));
-      });
-
-      function handleTxClick(e) {
-        const btn = e.target.closest('[data-tx-id]');
-        if (!btn) return;
-        const tx = user.transactions.find((t) => t.id === btn.getAttribute('data-tx-id'));
-        if (!tx) return;
-        openModal('تفاصيل العملية', `
-          <di
+      document.querySelectorAll('[da
