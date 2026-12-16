@@ -2,676 +2,539 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sov - منصة الاستثمار الذكي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sov - الاستثمار الذكي</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
-    body {
-      background: radial-gradient(circle at top center, #0f1b3d 0%, #050914 60%, #02040a 100%);
-      color: #f8fafc;
-      min-height: 100vh;
+    * {
+      font-family: 'Cairo', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      height: 100dvh;
+      width: 100vw;
       margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      background: radial-gradient(circle at top, #0f1b3d 0%, #050914 65%, #02040a 100%);
+      color: #f8fafc;
     }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      backdrop-filter: blur(12px);
-    }
-    .balance-gradient {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #1e1b4b 100%);
-      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
-    }
-    .btn-primary {
-      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
-      box-shadow: 0 4px 18px rgba(37, 99, 235, 0.4);
-      transition: all 0.2s ease;
-    }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-gold {
-      background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
-    }
-    .btn-purple {
-      background: linear-gradient(90deg, #7c3aed 0%, #c084fc 100%);
-      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+    .app-shell {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
     .phone-frame {
       width: 100%;
-      max-width: 410px;
-      min-height: 780px;
+      max-width: 430px;
+      height: calc(100dvh - 44px);
+      max-height: 820px;
       background: linear-gradient(180deg, #070d1f 0%, #040814 100%);
-      border: 1px solid rgba(59, 130, 246, 0.28);
-      border-radius: 32px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(37, 99, 235, 0.15);
-      overflow: hidden;
-      position: relative;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     @media (max-width: 640px) {
-      .phone-frame { max-width: 100%; min-height: calc(100vh - 64px); border-radius: 0; border: none; }
+      .phone-frame {
+        max-width: 100%;
+        height: calc(100dvh - 42px);
+        max-height: none;
+        border-radius: 0;
+        border: none;
+      }
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .nav-active { color: #3b82f6; }
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #1e293b;
-      border: 1px solid #3b82f6;
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 14px;
-      z-index: 9999;
-      transition: transform 0.3s ease;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    .glass {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(59, 130, 246, 0.22);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .balance-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1e1b4b 100%);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+      transition: filter 0.15s ease;
+    }
+    .btn-primary:active { filter: brightness(0.92); }
+    .pay-active {
+      border-color: #38bdf8 !important;
+      background: rgba(37, 99, 235, 0.22) !important;
+      box-shadow: 0 0 0 1px #38bdf8;
+    }
+    .nav-active { color: #38bdf8; }
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 12px 14px;
+    }
+    .screen.hidden { display: none; }
   </style>
 </head>
-<body class="flex flex-col">
+<body>
+  <div class="app-shell">
 
-  <!-- شريط التبديل العلوي بين الواجهات -->
-  <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-blue-500/20 px-4 py-3">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+    <!-- شريط تبديل نحيف للتجربة (تسجيل / التطبيق / الأدمن) -->
+    <header class="w-full h-[42px] bg-slate-950/95 border-b border-blue-500/20 px-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-1.5">
+        <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
           <defs>
-            <linearGradient id="sovGrad" x1="0" y1="0" x2="64" y2="64">
+            <linearGradient id="sovG" x1="0" y1="0" x2="64" y2="64">
               <stop offset="0%" stop-color="#38bdf8"/>
               <stop offset="50%" stop-color="#3b82f6"/>
               <stop offset="100%" stop-color="#8b5cf6"/>
             </linearGradient>
           </defs>
-          <path d="M12 14L32 54L52 14H40L32 32L24 14H12Z" fill="url(#sovGrad)"/>
+          <path d="M10 12L32 56L54 12H41L32 32L23 12H10Z" fill="url(#sovG)"/>
         </svg>
-        <span class="text-xl font-extrabold tracking-wider text-white">SOV</span>
+        <span class="font-extrabold tracking-widest text-sm">SOV</span>
       </div>
 
-      <div class="flex items-center gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs sm:text-sm">
-        <button onclick="switchMode('auth')" id="mode-auth" class="px-3 py-1.5 rounded-lg font-semibold transition text-slate-300 hover:text-white">
-          <i class="fa-solid fa-right-to-bracket ml-1"></i>تسجيل الدخول
-        </button>
-        <button onclick="switchMode('app')" id="mode-app" class="px-3 py-1.5 rounded-lg font-semibold transition bg-blue-600 text-white">
-          <i class="fa-solid fa-mobile-screen ml-1"></i>تطبيق Sov
-        </button>
-        <button onclick="switchMode('admin')" id="mode-admin" class="px-3 py-1.5 rounded-lg font-semibold transition text-slate-300 hover:text-white">
-          <i class="fa-solid fa-gauge-high ml-1"></i>لوحة الأدمن
-        </button>
+      <div class="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-[11px]">
+        <button onclick="switchMode('auth')" id="mode-auth" class="px-2.5 py-1 rounded-md font-bold text-slate-300">الدخول</button>
+        <button onclick="switchMode('app')" id="mode-app" class="px-2.5 py-1 rounded-md font-bold bg-blue-600 text-white">التطبيق</button>
+        <button onclick="switchMode('admin')" id="mode-admin" class="px-2.5 py-1 rounded-md font-bold text-slate-300">الأدمن <span id="top-badge" class="hidden bg-amber-400 text-slate-950 px-1 rounded text-[10px]">0</span></button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- ==================== 1. واجهة تسجيل الدخول وإنشاء الحساب ==================== -->
-  <main id="view-auth" class="hidden flex-1 flex items-center justify-center p-0 sm:p-6">
-    <div class="phone-frame justify-between p-6">
-      <!-- شاشة تسجيل الدخول -->
-      <div id="auth-login" class="flex flex-col h-full justify-between">
-        <div class="text-center mt-8">
-          <svg class="w-20 h-20 mx-auto drop-shadow-[0_0_20px_rgba(59,130,246,0.7)]" viewBox="0 0 64 64" fill="none">
-            <path d="M10 12L32 56L54 12H41L32 32L23 12H10Z" fill="url(#sovGrad)"/>
+    <!-- ==================== 1. شاشة تسجيل الدخول وإنشاء الحساب ==================== -->
+    <main id="view-auth" class="hidden phone-frame">
+      <div id="auth-login" class="screen">
+        <div class="text-center pt-4">
+          <svg class="w-16 h-16 mx-auto drop-shadow-[0_0_16px_rgba(59,130,246,0.7)]" viewBox="0 0 64 64" fill="none">
+            <path d="M10 12L32 56L54 12H41L32 32L23 12H10Z" fill="url(#sovG)"/>
           </svg>
-          <h1 class="text-4xl font-extrabold tracking-widest mt-3">SOV</h1>
-          <p class="text-xs tracking-[0.25em] text-blue-300/80 mt-1">INVEST TODAY • GROW TOMORROW</p>
+          <h1 class="text-3xl font-extrabold tracking-widest mt-2">SOV</h1>
+          <p class="text-[11px] text-blue-300/80">منصة روبوتات التداول الذكية</p>
         </div>
 
-        <form onsubmit="handleLogin(event)" class="space-y-4 my-8">
+        <form onsubmit="handleLogin(event)" class="space-y-3">
           <div class="relative">
-            <i class="fa-solid fa-mobile-screen-button absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="tel" id="login-phone" value="+964 770 123 4567" placeholder="رقم الهاتف" required
-              class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3.5 pr-11 pl-4 text-sm focus:outline-none focus:border-blue-500" />
+            <i class="fa-solid fa-phone absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="tel" id="login-phone" placeholder="رقم الهاتف" required
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl py-3 pr-10 pl-3 text-sm focus:outline-none focus:border-blue-500" />
           </div>
           <div class="relative">
-            <i class="fa-solid fa-lock absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="password" id="login-pass" value="123456" placeholder="كلمة المرور" required
-              class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3.5 pr-11 pl-4 text-sm focus:outline-none focus:border-blue-500" />
+            <i class="fa-solid fa-lock absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="password" id="login-pass" placeholder="كلمة المرور" required
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl py-3 pr-10 pl-3 text-sm focus:outline-none focus:border-blue-500" />
           </div>
-          <div class="text-left">
-            <button type="button" onclick="showToast('تم إرسال رابط استعادة كلمة المرور عبر SMS')" class="text-xs text-blue-400 hover:underline">نسيت كلمة المرور؟</button>
-          </div>
-          <button type="submit" class="w-full btn-primary py-3.5 rounded-xl font-bold text-white">تسجيل الدخول</button>
-          <button type="button" onclick="toggleAuthScreen('register')" class="w-full bg-slate-900/70 border border-blue-500/40 py-3.5 rounded-xl font-bold text-blue-100 hover:bg-slate-800">إنشاء حساب جديد</button>
+          <button type="submit" class="w-full btn-primary py-3 rounded-xl font-bold text-sm">تسجيل الدخول</button>
+          <button type="button" onclick="toggleAuth('register')" class="w-full glass py-3 rounded-xl font-bold text-sm text-blue-200">إنشاء حساب جديد</button>
         </form>
 
-        <div class="flex items-center justify-center gap-6 text-xs text-slate-400 pb-2">
-          <span><i class="fa-solid fa-shield-halved text-blue-400 ml-1"></i>حماية عالية</span>
-          <span><i class="fa-solid fa-lock text-blue-400 ml-1"></i>آمن ومشفر</span>
+        <div class="text-center text-[11px] text-slate-400 pb-2">
+          <i class="fa-solid fa-shield-halved text-blue-400 ml-1"></i>يُمنع تعدد الحسابات — حساب واحد لكل مستخدم
         </div>
       </div>
 
-      <!-- شاشة إنشاء حساب جديد -->
-      <div id="auth-register" class="hidden flex-col h-full justify-between">
-        <div class="text-center mt-4">
-          <div class="flex items-center justify-center gap-2">
-            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
-              <path d="M10 12L32 56L54 12H41L32 32L23 12H10Z" fill="url(#sovGrad)"/>
-            </svg>
-            <span class="text-2xl font-extrabold tracking-widest">SOV</span>
-          </div>
-          <h2 class="text-lg font-bold mt-4">إنشاء حساب جديد</h2>
+      <div id="auth-register" class="screen hidden">
+        <div class="text-center pt-2">
+          <h2 class="text-xl font-extrabold">إنشاء حساب جديد</h2>
+          <p class="text-xs text-slate-400 mt-0.5">ابدأ برصيد صفري واشترِ الروبوت المناسب لك</p>
         </div>
 
-        <form onsubmit="handleRegister(event)" class="space-y-3.5 my-6">
-          <div class="relative">
-            <i class="fa-regular fa-user absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="text" id="reg-name" placeholder="الاسم الكامل" required
-              class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pr-11 pl-4 text-sm focus:outline-none focus:border-blue-500" />
-          </div>
-          <div class="relative">
-            <i class="fa-solid fa-mobile-screen-button absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="tel" id="reg-phone" placeholder="رقم الهاتف" required
-              class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pr-11 pl-4 text-sm focus:outline-none focus:border-blue-500" />
-          </div>
-          <div class="relative">
-            <i class="fa-solid fa-lock absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="password" id="reg-pass" placeholder="كلمة المرور" required
-              class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pr-11 pl-4 text-sm focus:outline-none focus:border-blue-500" />
-          </div>
-          <div class="relative">
-            <i class="fa-regular fa-eye absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="password" id="reg-pass2" placeholder="تأكيد كلمة المرور" required
-              class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 pr-11 pl-4 text-sm focus:outline-none focus:border-blue-500" />
-          </div>
-          <button type="submit" class="w-full btn-primary py-3.5 rounded-xl font-bold text-white mt-2">إنشاء الحساب</button>
+        <form onsubmit="handleRegister(event)" class="space-y-2.5">
+          <input type="text" id="reg-name" placeholder="الاسم الكامل" required
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3.5 text-sm focus:outline-none focus:border-blue-500" />
+          <input type="tel" id="reg-phone" placeholder="رقم الهاتف (مثال: 0770xxxxxxx)" required
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3.5 text-sm focus:outline-none focus:border-blue-500" />
+          <input type="password" id="reg-pass" placeholder="كلمة المرور" required
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3.5 text-sm focus:outline-none focus:border-blue-500" />
+          <input type="password" id="reg-pass2" placeholder="تأكيد كلمة المرور" required
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3.5 text-sm focus:outline-none focus:border-blue-500" />
+          <button type="submit" class="w-full btn-primary py-3 rounded-xl font-bold text-sm">إنشاء الحساب</button>
         </form>
 
         <p class="text-center text-xs text-slate-400 pb-2">
           لديك حساب بالفعل؟
-          <button type="button" onclick="toggleAuthScreen('login')" class="text-blue-400 font-bold hover:underline">تسجيل الدخول</button>
+          <button type="button" onclick="toggleAuth('login')" class="text-blue-400 font-bold">تسجيل الدخول</button>
         </p>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <!-- ==================== 2. واجهة تطبيق الهاتف (Sov App) ==================== -->
-  <main id="view-app" class="flex-1 flex items-center justify-center p-0 sm:p-6">
-    <div class="phone-frame">
+    <!-- ==================== 2. واجهة التطبيق (ثابتة بالكامل بدون تمرير) ==================== -->
+    <main id="view-app" class="phone-frame">
 
-      <!-- المحتوى القابل للتمرير -->
-      <div class="flex-1 overflow-y-auto no-scrollbar pb-24">
+      <!-- شريط إشعار مدمج لا يغطي أي عنصر -->
+      <div id="status-bar" class="hidden shrink-0 bg-blue-600/95 text-white text-xs font-bold text-center py-1.5 px-3"></div>
 
-        <!-- [شاشة الرئيسية] -->
-        <section id="tab-home" class="p-5 space-y-5">
-          <div class="flex items-center justify-between">
-            <button onclick="openTab('account')" class="text-slate-300 text-xl"><i class="fa-solid fa-bars"></i></button>
-            <div class="flex items-center gap-1.5">
-              <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none"><path d="M10 12L32 56L54 12H41L32 32L23 12H10Z" fill="url(#sovGrad)"/></svg>
-              <span class="font-extrabold tracking-widest text-lg">SOV</span>
-            </div>
-            <button onclick="showToast('لا توجد إشعارات جديدة حالياً')" class="relative text-slate-300 text-xl">
-              <i class="fa-regular fa-bell"></i>
-              <span class="w-2 h-2 bg-red-500 rounded-full absolute top-0 right-0"></span>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-slate-700/80 border border-blue-400/40 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-user text-slate-300"></i>
+      <!-- [1] شاشة الرئيسية -->
+      <section id="tab-home" class="screen">
+        <!-- الرأس -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-slate-800 border border-blue-500/40 flex items-center justify-center">
+              <i class="fa-solid fa-user text-blue-300 text-sm"></i>
             </div>
             <div>
-              <p class="text-xs text-slate-400">مرحباً بك</p>
-              <h2 id="ui-username" class="text-lg font-bold">أحمد محمد</h2>
+              <p class="text-[11px] text-slate-400 leading-none">مرحباً بك</p>
+              <h2 id="ui-username" class="text-sm font-bold mt-0.5">مستخدم جديد</h2>
             </div>
           </div>
-
-          <!-- بطاقة الرصيد -->
-          <div class="balance-gradient rounded-2xl p-5 flex items-center justify-between">
-            <div>
-              <p class="text-xs text-blue-100/80 mb-1">الرصيد الحالي</p>
-              <h3 id="ui-balance" class="text-3xl font-extrabold tracking-wide" dir="ltr">$ 1,250.00</h3>
-            </div>
-            <button onclick="toggleBalanceVisibility()" class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25">
-              <i id="eye-icon" class="fa-regular fa-eye text-lg"></i>
-            </button>
+          <div class="glass px-2.5 py-1 rounded-lg text-[11px] text-cyan-300 font-bold">
+            <i class="fa-solid fa-robot ml-1"></i>روبوتاتك: <span id="ui-robots-count">0</span>
           </div>
+        </div>
 
-          <!-- الإحصائيات الثلاثية -->
-          <div class="grid grid-cols-3 gap-2.5 text-center">
-            <div class="rounded-2xl p-3 bg-emerald-950/50 border border-emerald-500/25">
-              <i class="fa-solid fa-arrow-trend-up text-emerald-400 text-sm mb-1"></i>
-              <p class="text-[11px] text-slate-300">الأرباح</p>
-              <p id="ui-profit" class="text-sm font-bold text-emerald-400 mt-0.5" dir="ltr">$ 320.00</p>
-            </div>
-            <div class="rounded-2xl p-3 bg-blue-950/50 border border-blue-500/25">
-              <i class="fa-solid fa-arrow-down text-blue-400 text-sm mb-1"></i>
-              <p class="text-[11px] text-slate-300">إجمالي الإيداعات</p>
-              <p id="ui-deposits" class="text-sm font-bold text-blue-300 mt-0.5" dir="ltr">$ 1,500.00</p>
-            </div>
-            <div class="rounded-2xl p-3 bg-purple-950/50 border border-purple-500/25">
-              <i class="fa-solid fa-arrow-up text-purple-400 text-sm mb-1"></i>
-              <p class="text-[11px] text-slate-300">إجمالي السحوبات</p>
-              <p id="ui-withdraws" class="text-sm font-bold text-purple-300 mt-0.5" dir="ltr">$ 570.00</p>
-            </div>
-          </div>
-
-          <!-- الاختصارات -->
-          <div class="grid grid-cols-4 gap-2.5 text-center">
-            <button onclick="openWallet('deposit')" class="glass-card rounded-2xl py-3.5 hover:border-blue-400 transition">
-              <i class="fa-solid fa-wallet text-blue-400 text-lg mb-1.5"></i>
-              <span class="block text-xs font-semibold">إيداع</span>
-            </button>
-            <button onclick="openTab('packages')" class="glass-card rounded-2xl py-3.5 hover:border-blue-400 transition">
-              <i class="fa-solid fa-gem text-cyan-400 text-lg mb-1.5"></i>
-              <span class="block text-xs font-semibold">الباقات</span>
-            </button>
-            <button onclick="openWallet('withdraw')" class="glass-card rounded-2xl py-3.5 hover:border-blue-400 transition">
-              <i class="fa-solid fa-money-bill-transfer text-purple-400 text-lg mb-1.5"></i>
-              <span class="block text-xs font-semibold">سحب</span>
-            </button>
-            <button onclick="openTab('history')" class="glass-card rounded-2xl py-3.5 hover:border-blue-400 transition">
-              <i class="fa-solid fa-clock-rotate-left text-emerald-400 text-lg mb-1.5"></i>
-              <span class="block text-xs font-semibold">العمليات</span>
-            </button>
-          </div>
-
-          <!-- بانر ترويجي -->
-          <div class="rounded-2xl p-5 bg-gradient-to-l from-blue-900/70 via-indigo-900/60 to-slate-900 border border-blue-500/30 flex items-center justify-between">
-            <div>
-              <h4 class="text-lg font-extrabold leading-snug">استثمر بذكاء<br><span class="text-blue-400">مع SOV</span></h4>
-              <button onclick="openTab('packages')" class="mt-2 text-xs bg-blue-600/80 hover:bg-blue-600 px-3 py-1 rounded-lg">تصفح الباقات</button>
-            </div>
-            <i class="fa-solid fa-chart-line text-5xl text-blue-400/80"></i>
-          </div>
-        </section>
-
-        <!-- [شاشة الباقات الاستثمارية] -->
-        <section id="tab-packages" class="hidden p-5 space-y-4">
-          <div class="flex items-center justify-between mb-2">
-            <h2 class="text-lg font-bold">الباقات الاستثمارية</h2>
-            <button onclick="openTab('home')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-chevron-left"></i></button>
-          </div>
-
-          <!-- الباقة الأساسية -->
-          <div class="glass-card rounded-2xl p-4 border-cyan-500/30 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-bold">الباقة الأساسية</h3>
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
-                <i class="fa-regular fa-gem text-lg"></i>
-              </div>
-            </div>
-            <div class="flex justify-between text-sm">
-              <div>
-                <p class="font-bold text-white" dir="ltr">$10 - $100</p>
-                <p class="text-xs text-slate-400">قيمة الاستثمار</p>
-              </div>
-              <div class="text-left">
-                <p class="font-bold text-cyan-400">10%</p>
-                <p class="text-xs text-slate-400">ربح يومي</p>
-              </div>
-            </div>
-            <button onclick="openInvestModal('الباقة الأساسية', 10, 100, 10)" class="w-full btn-primary py-2.5 rounded-xl font-bold text-sm">اختر هذه الباقة</button>
-          </div>
-
-          <!-- الباقة المتقدمة -->
-          <div class="glass-card rounded-2xl p-4 border-amber-500/30 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-bold">الباقة المتقدمة</h3>
-              <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400">
-                <i class="fa-solid fa-star text-lg"></i>
-              </div>
-            </div>
-            <div class="flex justify-between text-sm">
-              <div>
-                <p class="font-bold text-white" dir="ltr">$101 - $500</p>
-                <p class="text-xs text-slate-400">قيمة الاستثمار</p>
-              </div>
-              <div class="text-left">
-                <p class="font-bold text-amber-400">15%</p>
-                <p class="text-xs text-slate-400">ربح يومي</p>
-              </div>
-            </div>
-            <button onclick="openInvestModal('الباقة المتقدمة', 101, 500, 15)" class="w-full btn-gold py-2.5 rounded-xl font-bold text-sm text-slate-950">اختر هذه الباقة</button>
-          </div>
-
-          <!-- الباقة الاحترافية -->
-          <div class="glass-card rounded-2xl p-4 border-purple-500/30 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-bold">الباقة الاحترافية</h3>
-              <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center text-amber-300">
-                <i class="fa-solid fa-crown text-lg"></i>
-              </div>
-            </div>
-            <div class="flex justify-between text-sm">
-              <div>
-                <p class="font-bold text-white" dir="ltr">$501 - $5000</p>
-                <p class="text-xs text-slate-400">قيمة الاستثمار</p>
-              </div>
-              <div class="text-left">
-                <p class="font-bold text-purple-300">20%</p>
-                <p class="text-xs text-slate-400">ربح يومي</p>
-              </div>
-            </div>
-            <button onclick="openInvestModal('الباقة الاحترافية', 501, 5000, 20)" class="w-full btn-purple py-2.5 rounded-xl font-bold text-sm text-white">اختر هذه الباقة</button>
-          </div>
-        </section>
-
-        <!-- [شاشة الإيداع والسحب] -->
-        <section id="tab-wallet" class="hidden p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold">الإيداع والسحب</h2>
-            <button onclick="openTab('home')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left"></i></button>
-          </div>
-
-          <div class="grid grid-cols-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
-            <button id="wallet-btn-deposit" onclick="setWalletType('deposit')" class="py-2 rounded-lg font-bold text-sm bg-blue-600 text-white">إيداع</button>
-            <button id="wallet-btn-withdraw" onclick="setWalletType('withdraw')" class="py-2 rounded-lg font-bold text-sm text-slate-400">سحب</button>
-          </div>
-
+        <!-- بطاقة الرصيد -->
+        <div class="balance-card rounded-2xl p-4 flex items-center justify-between">
           <div>
-            <label class="text-xs text-slate-400 block mb-1.5">المبلغ (دولار)</label>
-            <div class="relative">
-              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
-              <input type="number" id="wallet-amount" min="10" placeholder="0.00"
-                class="w-full bg-slate-900/80 border border-slate-700 rounded-xl py-3 px-4 pl-9 text-left font-bold focus:outline-none focus:border-blue-500" />
-            </div>
+            <p class="text-xs text-blue-100/80">الرصيد المتاح</p>
+            <h3 id="ui-balance" class="text-2xl font-extrabold mt-0.5">0 د.ع</h3>
           </div>
+          <button onclick="toggleEye()" class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center">
+            <i id="eye-icon" class="fa-regular fa-eye"></i>
+          </button>
+        </div>
 
+        <!-- الإحصائيات الثلاثية (مصفّرة) -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl p-2.5 bg-emerald-950/50 border border-emerald-500/25">
+            <p class="text-[11px] text-slate-300">الأرباح</p>
+            <p id="ui-profit" class="text-xs font-extrabold text-emerald-400 mt-1">0 د.ع</p>
+          </div>
+          <div class="rounded-xl p-2.5 bg-blue-950/50 border border-blue-500/25">
+            <p class="text-[11px] text-slate-300">الإيداعات</p>
+            <p id="ui-deposits" class="text-xs font-extrabold text-blue-300 mt-1">0 د.ع</p>
+          </div>
+          <div class="rounded-xl p-2.5 bg-purple-950/50 border border-purple-500/25">
+            <p class="text-[11px] text-slate-300">السحوبات</p>
+            <p id="ui-withdraws" class="text-xs font-extrabold text-purple-300 mt-1">0 د.ع</p>
+          </div>
+        </div>
+
+        <!-- الأزرار السريعة -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <button onclick="openWallet('deposit')" class="glass rounded-xl py-2.5">
+            <i class="fa-solid fa-circle-plus text-emerald-400 text-base"></i>
+            <span class="block text-[11px] font-bold mt-1">إيداع</span>
+          </button>
+          <button onclick="openWallet('withdraw')" class="glass rounded-xl py-2.5">
+            <i class="fa-solid fa-money-bill-transfer text-purple-400 text-base"></i>
+            <span class="block text-[11px] font-bold mt-1">سحب</span>
+          </button>
+          <button onclick="openTab('packages')" class="glass rounded-xl py-2.5">
+            <i class="fa-solid fa-robot text-cyan-400 text-base"></i>
+            <span class="block text-[11px] font-bold mt-1">الباقات</span>
+          </button>
+          <button onclick="openTab('history')" class="glass rounded-xl py-2.5">
+            <i class="fa-solid fa-receipt text-amber-400 text-base"></i>
+            <span class="block text-[11px] font-bold mt-1">السجل</span>
+          </button>
+        </div>
+
+        <!-- ملخص قواعد المنصة بشكل واضح ومختصر -->
+        <div class="glass rounded-2xl p-3 space-y-1.5 text-[11px] text-slate-200">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+            <span class="font-bold text-blue-300"><i class="fa-solid fa-circle-check ml-1"></i>شروط خطط الروبوت (90 يوماً)</span>
+            <span class="text-emerald-400 font-bold">بدون مهام يومية</span>
+          </div>
+          <p>• يعود رأس المال بالكامل بعد 90 يوماً (سحب مباشر أو تجديد).</p>
+          <p>• الحد الأدنى للسحب <b class="text-white">10,000 د.ع</b> | ضريبة السحب <b class="text-amber-300">10%</b>.</p>
+          <p>• السحب يومياً ما عدا <b class="text-red-300">السبت والأحد</b> (عطلة رسمية).</p>
+          <p>• يُسمح بشراء أكثر من روبوت بحساب واحد و<b class="text-red-300">يُمنع تعدد الحسابات</b>.</p>
+        </div>
+      </section>
+
+      <!-- [2] شاشة الباقات (جميع الروبوتات الـ 6 ظاهرة معاً بدون تمرير) -->
+      <section id="tab-packages" class="screen hidden">
+        <div class="flex items-center justify-between">
           <div>
-            <label class="text-xs text-slate-400 block mb-2">اختر طريقة الدفع</label>
-            <div class="space-y-2.5" id="payment-methods">
-              <button type="button" onclick="selectPayment(this, 'USDT - TRC20')" class="pay-opt w-full glass-card border-blue-500 rounded-xl p-3 flex items-center justify-between">
-                <span class="flex items-center gap-3 font-semibold text-sm"><span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">₮</span> USDT - TRC20</span>
-                <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
-              </button>
-              <button type="button" onclick="selectPayment(this, 'USDT - BEP20')" class="pay-opt w-full glass-card rounded-xl p-3 flex items-center justify-between">
-                <span class="flex items-center gap-3 font-semibold text-sm"><span class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">B</span> USDT - BEP20</span>
-                <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
-              </button>
-              <button type="button" onclick="selectPayment(this, 'Perfect Money')" class="pay-opt w-full glass-card rounded-xl p-3 flex items-center justify-between">
-                <span class="flex items-center gap-3 font-semibold text-sm"><span class="w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-xs">PM</span> Perfect Money</span>
-                <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
-              </button>
-              <button type="button" onclick="selectPayment(this, 'Payeer')" class="pay-opt w-full glass-card rounded-xl p-3 flex items-center justify-between">
-                <span class="flex items-center gap-3 font-semibold text-sm"><span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">P</span> Payeer</span>
-                <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
-              </button>
-            </div>
+            <h2 class="text-base font-extrabold">روبوتات التداول الذكي</h2>
+            <p class="text-[11px] text-slate-400">مدة كل خطة 90 يوماً • استلام تلقائي بدون مهام</p>
           </div>
+          <span class="text-[11px] glass px-2 py-1 rounded-lg text-emerald-400 font-bold">يعود رأس المال</span>
+        </div>
 
-          <button id="wallet-submit-btn" onclick="submitWalletRequest()" class="w-full btn-primary py-3.5 rounded-xl font-bold">متابعة الإيداع</button>
+        <!-- شبكة 2×3 تعرض الـ 6 باقات بالكامل في شاشة واحدة -->
+        <div id="packages-grid" class="grid grid-cols-2 gap-2.5 my-auto"></div>
 
-          <div class="glass-card rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-slate-300">
-            <i class="fa-solid fa-circle-info text-blue-400 mt-0.5"></i>
-            <div>
-              <p class="font-bold text-white mb-0.5">ملاحظة:</p>
-              <p>تأكد من إرسال المبلغ إلى العنوان الصحيح. الحد الأدنى للإيداع هو 10 دولار، وتتم مراجعة الطلب في لوحة الأدمن.</p>
-            </div>
-          </div>
-        </section>
+        <div class="glass rounded-xl px-3 py-2 text-[11px] text-center text-slate-300">
+          يمكنك شراء أكثر من روبوت بنفس السعر أو بأسعار مختلفة داخل حسابك.
+        </div>
+      </section>
 
-        <!-- [شاشة سجل العمليات] -->
-        <section id="tab-history" class="hidden p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold">سجل العمليات</h2>
-            <button onclick="openTab('home')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-chevron-left"></i></button>
-          </div>
+      <!-- [3] شاشة الإيداع والسحب (سوبر كي، زين كاش، OKX فقط مع الشعارات) -->
+      <section id="tab-wallet" class="screen hidden">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">الإيداع والسحب</h2>
+          <span class="text-[11px] text-slate-400">الرصيد: <b id="wallet-bal-mini" class="text-white">0 د.ع</b></span>
+        </div>
 
-          <div class="grid grid-cols-4 gap-1.5 bg-slate-900 p-1 rounded-xl text-xs">
-            <button onclick="filterHistory('all', this)" class="hist-filter py-2 rounded-lg font-bold bg-blue-600 text-white">الكل</button>
-            <button onclick="filterHistory('deposit', this)" class="hist-filter py-2 rounded-lg font-bold text-slate-400">إيداع</button>
-            <button onclick="filterHistory('withdraw', this)" class="hist-filter py-2 rounded-lg font-bold text-slate-400">سحب</button>
-            <button onclick="filterHistory('profit', this)" class="hist-filter py-2 rounded-lg font-bold text-slate-400">أرباح</button>
-          </div>
+        <!-- تبديل إيداع / سحب -->
+        <div class="grid grid-cols-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button id="w-btn-dep" onclick="setWalletType('deposit')" class="py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">إيداع</button>
+          <button id="w-btn-wit" onclick="setWalletType('withdraw')" class="py-1.5 rounded-lg text-xs font-bold text-slate-400">سحب</button>
+        </div>
 
-          <div id="history-list" class="space-y-2.5"></div>
-        </section>
-
-        <!-- [شاشة الحساب] -->
-        <section id="tab-account" class="hidden p-5 space-y-5">
-          <div class="text-center pt-2">
-            <div class="w-20 h-20 mx-auto rounded-full bg-slate-800 border-2 border-blue-500/40 flex items-center justify-center text-3xl text-slate-300">
-              <i class="fa-solid fa-user"></i>
-            </div>
-            <h3 id="acc-name" class="text-lg font-bold mt-3">أحمد محمد</h3>
-            <p id="acc-phone" class="text-xs text-slate-400" dir="ltr">+964 770 123 4567</p>
-          </div>
-
-          <div class="space-y-2.5">
-            <button onclick="showToast('حسابك موثق ونشط')" class="w-full glass-card rounded-xl p-3.5 flex items-center justify-between text-sm hover:border-blue-400">
-              <span><i class="fa-solid fa-id-card text-blue-400 ml-3"></i>معلومات الحساب</span>
-              <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
+        <!-- طرق الدفع الثلاثة فقط مع صور/شعارات -->
+        <div>
+          <p class="text-[11px] text-slate-400 mb-1.5">اختر طريقة الدفع:</p>
+          <div class="grid grid-cols-3 gap-2">
+            <!-- سوبر كي -->
+            <button type="button" onclick="selectPay(this, 'سوبر كي')" class="pay-card pay-active glass rounded-xl p-2 flex flex-col items-center gap-1.5">
+              <svg class="w-10 h-10 rounded-lg" viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="14" fill="#0038A8"/>
+                <circle cx="32" cy="30" r="14" fill="none" stroke="#FFD100" stroke-width="5"/>
+                <path d="M40 38L49 47" stroke="#FFD100" stroke-width="5" stroke-linecap="round"/>
+                <text x="32" y="34" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="sans-serif">Qi</text>
+              </svg>
+              <span class="text-[11px] font-bold">سوبر كي</span>
             </button>
-            <button onclick="showToast('المصادقة الثنائية مفعّلة')" class="w-full glass-card rounded-xl p-3.5 flex items-center justify-between text-sm hover:border-blue-400">
-              <span><i class="fa-solid fa-shield-halved text-cyan-400 ml-3"></i>الأمان</span>
-              <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
+
+            <!-- زين كاش -->
+            <button type="button" onclick="selectPay(this, 'زين كاش')" class="pay-card glass rounded-xl p-2 flex flex-col items-center gap-1.5">
+              <svg class="w-10 h-10 rounded-lg" viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="zcGrad" x1="0" y1="0" x2="64" y2="64">
+                    <stop offset="0%" stop-color="#6D28D9"/>
+                    <stop offset="55%" stop-color="#DB2777"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="14" fill="url(#zcGrad)"/>
+                <path d="M18 22H44L20 42H46" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-[11px] font-bold">زين كاش</span>
             </button>
-            <button onclick="openWallet('deposit')" class="w-full glass-card rounded-xl p-3.5 flex items-center justify-between text-sm hover:border-blue-400">
-              <span><i class="fa-solid fa-credit-card text-indigo-400 ml-3"></i>معلومات الدفع</span>
-              <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
-            </button>
-            <button onclick="copyReferral()" class="w-full glass-card rounded-xl p-3.5 flex items-center justify-between text-sm hover:border-blue-400">
-              <span><i class="fa-solid fa-user-plus text-emerald-400 ml-3"></i>دعوة الأصدقاء (نسخ الكود)</span>
-              <i class="fa-solid fa-copy text-xs text-slate-400"></i>
-            </button>
-            <button onclick="showToast('تم حفظ الإعدادات')" class="w-full glass-card rounded-xl p-3.5 flex items-center justify-between text-sm hover:border-blue-400">
-              <span><i class="fa-solid fa-gear text-slate-300 ml-3"></i>الإعدادات</span>
-              <i class="fa-solid fa-chevron-left text-xs text-slate-400"></i>
-            </button>
-            <button onclick="switchMode('auth')" class="w-full glass-card border-red-500/30 rounded-xl p-3.5 flex items-center justify-between text-sm text-red-400 hover:bg-red-950/30">
-              <span><i class="fa-solid fa-right-from-bracket ml-3"></i>تسجيل الخروج</span>
-              <i class="fa-solid fa-chevron-left text-xs"></i>
+
+            <!-- OKX -->
+            <button type="button" onclick="selectPay(this, 'OKX')" class="pay-card glass rounded-xl p-2 flex flex-col items-center gap-1.5">
+              <svg class="w-10 h-10 rounded-lg" viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="14" fill="#000000" stroke="#334155" stroke-width="2"/>
+                <rect x="14" y="14" width="11" height="11" rx="2" fill="#FFFFFF"/>
+                <rect x="39" y="14" width="11" height="11" rx="2" fill="#FFFFFF"/>
+                <rect x="26.5" y="26.5" width="11" height="11" rx="2" fill="#FFFFFF"/>
+                <rect x="14" y="39" width="11" height="11" rx="2" fill="#FFFFFF"/>
+                <rect x="39" y="39" width="11" height="11" rx="2" fill="#FFFFFF"/>
+              </svg>
+              <span class="text-[11px] font-bold">OKX</span>
             </button>
           </div>
-        </section>
+        </div>
 
-      </div>
+        <!-- حقول الإدخال -->
+        <div class="space-y-2">
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">المبلغ (دينار عراقي)</label>
+            <input type="number" id="w-amount" oninput="updateFeePreview()" placeholder="مثال: 30000"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3 text-sm font-bold focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label id="w-target-label" class="text-[11px] text-slate-400 block mb-1">رقم التحويل / حسابك</label>
+            <input type="text" id="w-target" placeholder="أدخل رقم المحفظة أو معرف OKX"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
 
-      <!-- الشريط السفلي للتطبيق -->
-      <nav class="absolute bottom-0 inset-x-0 bg-slate-950/95 border-t border-slate-800 px-4 py-2.5 grid grid-cols-4 text-center text-xs">
-        <button onclick="openTab('home')" id="nav-home" class="nav-active flex flex-col items-center gap-1">
-          <i class="fa-solid fa-house text-base"></i><span>الرئيسية</span>
+        <!-- معاينة ضريبة السحب أو ملاحظة الإيداع -->
+        <div id="w-note-box" class="glass rounded-xl p-2.5 text-[11px] text-slate-300 leading-relaxed">
+          • بعد إرسال طلب الإيداع يتم تأكيده من الإدارة وإضافة المبلغ فوراً لرصيدك.
+        </div>
+
+        <button id="w-submit" onclick="submitWallet()" class="w-full btn-primary py-3 rounded-xl font-bold text-sm">إرسال طلب الإيداع</button>
+      </section>
+
+      <!-- [4] شاشة سجل العمليات -->
+      <section id="tab-history" class="screen hidden">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">سجل العمليات</h2>
+          <span id="hist-count" class="text-[11px] text-slate-400">0 عملية</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1 bg-slate-900 p-1 rounded-xl text-[11px]">
+          <button onclick="setFilter('all', this)" class="h-flt py-1.5 rounded-lg font-bold bg-blue-600 text-white">الكل</button>
+          <button onclick="setFilter('deposit', this)" class="h-flt py-1.5 rounded-lg font-bold text-slate-400">إيداع</button>
+          <button onclick="setFilter('withdraw', this)" class="h-flt py-1.5 rounded-lg font-bold text-slate-400">سحب</button>
+          <button onclick="setFilter('robot', this)" class="h-flt py-1.5 rounded-lg font-bold text-slate-400">روبوت</button>
+        </div>
+
+        <!-- عرض آخر 5 عمليات بدون تمرير -->
+        <div id="history-list" class="flex-1 flex flex-col justify-center gap-2 my-2 overflow-hidden"></div>
+
+        <div class="text-center text-[11px] text-slate-400">يتم عرض أحدث 5 عمليات مباشرة على الشاشة</div>
+      </section>
+
+      <!-- [5] شاشة الحساب -->
+      <section id="tab-account" class="screen hidden">
+        <div class="text-center pt-1">
+          <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 border-2 border-blue-500/50 flex items-center justify-center text-xl text-blue-300">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <h3 id="acc-name" class="text-base font-bold mt-2">مستخدم جديد</h3>
+          <p id="acc-phone" class="text-xs text-slate-400" dir="ltr">غير مسجل</p>
+        </div>
+
+        <div class="space-y-2">
+          <button onclick="copyInvite()" class="w-full glass rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold">
+            <span><i class="fa-solid fa-share-nodes text-emerald-400 ml-2"></i>نسخ رابط الدعوة الرسمي</span>
+            <i class="fa-regular fa-copy text-slate-400"></i>
+          </button>
+          <a href="https://t.me/gomoney8" target="_blank" class="w-full glass rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold">
+            <span><i class="fa-brands fa-telegram text-sky-400 ml-2"></i>المجموعة الرسمية (تيليجرام)</span>
+            <i class="fa-solid fa-arrow-up-left-from-square text-slate-400"></i>
+          </a>
+          <button onclick="openWallet('deposit')" class="w-full glass rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold">
+            <span><i class="fa-solid fa-wallet text-blue-400 ml-2"></i>طرق الدفع (سوبر كي • زين كاش • OKX)</span>
+            <i class="fa-solid fa-chevron-left text-slate-400"></i>
+          </button>
+          <button onclick="switchMode('auth')" class="w-full glass border-red-500/30 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-red-400">
+            <span><i class="fa-solid fa-right-from-bracket ml-2"></i>تسجيل الخروج</span>
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+        </div>
+
+        <div class="glass rounded-xl p-2.5 text-[11px] text-center text-amber-300">
+          تنبيه: يُمنع منعاً باتاً تعدد الحسابات ويؤدي إلى إغلاق الحسابات فوراً.
+        </div>
+      </section>
+
+      <!-- الشريط السفلي الثابت (جزء من التصميم لا يغطي المحتوى) -->
+      <nav class="shrink-0 bg-slate-950 border-t border-slate-800 px-2 py-2 grid grid-cols-5 text-center text-[10px] font-bold">
+        <button onclick="openTab('home')" id="nav-home" class="nav-active flex flex-col items-center gap-0.5">
+          <i class="fa-solid fa-house text-sm"></i><span>الرئيسية</span>
         </button>
-        <button onclick="openTab('packages')" id="nav-packages" class="text-slate-400 flex flex-col items-center gap-1">
-          <i class="fa-solid fa-gem text-base"></i><span>الباقات</span>
+        <button onclick="openTab('packages')" id="nav-packages" class="text-slate-400 flex flex-col items-center gap-0.5">
+          <i class="fa-solid fa-robot text-sm"></i><span>الباقات</span>
         </button>
-        <button onclick="openTab('history')" id="nav-history" class="text-slate-400 flex flex-col items-center gap-1">
-          <i class="fa-solid fa-receipt text-base"></i><span>العمليات</span>
+        <button onclick="openWallet('deposit')" id="nav-wallet" class="text-slate-400 flex flex-col items-center gap-0.5">
+          <i class="fa-solid fa-wallet text-sm"></i><span>إيداع/سحب</span>
         </button>
-        <button onclick="openTab('account')" id="nav-account" class="text-slate-400 flex flex-col items-center gap-1">
-          <i class="fa-regular fa-user text-base"></i><span>الحساب</span>
+        <button onclick="openTab('history')" id="nav-history" class="text-slate-400 flex flex-col items-center gap-0.5">
+          <i class="fa-solid fa-receipt text-sm"></i><span>السجل</span>
+        </button>
+        <button onclick="openTab('account')" id="nav-account" class="text-slate-400 flex flex-col items-center gap-0.5">
+          <i class="fa-solid fa-user text-sm"></i><span>الحساب</span>
         </button>
       </nav>
-    </div>
-  </main>
+    </main>
 
-  <!-- ==================== 3. لوحة تحكم الأدمن (Admin Panel) ==================== -->
-  <main id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-      <!-- القائمة الجانبية للأدمن -->
-      <aside class="lg:col-span-3 glass-card rounded-2xl p-4 space-y-2 h-fit">
-        <div class="flex items-center gap-2 pb-3 mb-2 border-b border-slate-800">
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none"><path d="M10 12L32 56L54 12H41L32 32L23 12H10Z" fill="url(#sovGrad)"/></svg>
-          <div>
-            <p class="font-extrabold text-sm">SOV Admin</p>
-            <p class="text-[11px] text-slate-400">لوحة الإدارة</p>
-          </div>
+    <!-- ==================== 3. لوحة الأدمن المختصرة (بدون تمرير) ==================== -->
+    <main id="view-admin" class="hidden phone-frame">
+      <div class="screen">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold"><i class="fa-solid fa-shield-halved text-blue-400 ml-1"></i>لوحة الأدمن</h2>
+          <button onclick="switchMode('app')" class="text-xs bg-slate-800 px-2.5 py-1 rounded-lg">رجوع للتطبيق</button>
         </div>
-        <button onclick="showAdminSection('overview')" class="admin-nav w-full text-right px-3.5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">
-          <i class="fa-solid fa-chart-pie ml-2"></i>لوحة التحكم
-        </button>
-        <button onclick="showAdminSection('requests')" class="admin-nav w-full text-right px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 text-sm font-semibold flex justify-between items-center">
-          <span><i class="fa-solid fa-bell-concierge ml-2"></i>طلبات الإيداع والسحب</span>
-          <span id="pending-badge" class="bg-amber-500 text-slate-950 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-        </button>
-        <button onclick="switchMode('app')" class="w-full text-right px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 text-sm font-semibold">
-          <i class="fa-solid fa-mobile-screen ml-2"></i>العودة للتطبيق
-        </button>
-      </aside>
 
-      <!-- محتوى لوحة الأدمن -->
-      <div class="lg:col-span-9 space-y-5">
-        <!-- البطاقات الإحصائية -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs text-slate-400"><i class="fa-solid fa-users text-blue-400 ml-1"></i>المستخدمين</p>
-            <p class="text-2xl font-extrabold mt-1">1,245</p>
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="glass rounded-xl p-2.5">
+            <p class="text-[11px] text-slate-400">رصيد المستخدم الحالي</p>
+            <p id="adm-bal" class="text-sm font-extrabold text-blue-300 mt-0.5">0 د.ع</p>
           </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs text-slate-400"><i class="fa-solid fa-arrow-down text-emerald-400 ml-1"></i>إجمالي الإيداعات</p>
-            <p id="admin-total-dep" class="text-2xl font-extrabold mt-1 text-emerald-400" dir="ltr">$25,640</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs text-slate-400"><i class="fa-solid fa-arrow-up text-purple-400 ml-1"></i>إجمالي السحوبات</p>
-            <p id="admin-total-wit" class="text-2xl font-extrabold mt-1 text-purple-400" dir="ltr">$12,300</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <p class="text-xs text-slate-400"><i class="fa-solid fa-coins text-amber-400 ml-1"></i>الأرباح الموزعة</p>
-            <p class="text-2xl font-extrabold mt-1 text-amber-400" dir="ltr">$8,750</p>
+          <div class="glass rounded-xl p-2.5">
+            <p class="text-[11px] text-slate-400">طلبات معلقة</p>
+            <p id="adm-pending" class="text-sm font-extrabold text-amber-400 mt-0.5">0</p>
           </div>
         </div>
 
-        <!-- قسم النظرة العامة -->
-        <div id="admin-sec-overview" class="space-y-5">
-          <div class="glass-card rounded-2xl p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-bold">إحصائيات المنصة</h3>
-              <span class="text-xs bg-slate-800 px-3 py-1 rounded-lg text-blue-300">آخر 7 أشهر</span>
-            </div>
-            <div class="h-56">
-              <canvas id="adminChart"></canvas>
-            </div>
-          </div>
+        <!-- قائمة الطلبات المعلقة -->
+        <div class="flex-1 flex flex-col justify-center gap-2 my-2 overflow-hidden" id="admin-requests"></div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="glass-card rounded-2xl p-4">
-              <h4 class="font-bold text-sm mb-3">آخر المستخدمين</h4>
-              <div class="space-y-2.5 text-xs">
-                <div class="flex justify-between items-center py-2 border-b border-slate-800">
-                  <span dir="ltr">+964 770 *** 4567</span>
-                  <span class="text-slate-400">2026-12-15</span>
-                </div>
-                <div class="flex justify-between items-center py-2 border-b border-slate-800">
-                  <span dir="ltr">+964 780 *** 9912</span>
-                  <span class="text-slate-400">2026-12-14</span>
-                </div>
-                <div class="flex justify-between items-center py-2">
-                  <span dir="ltr">+964 750 *** 3321</span>
-                  <span class="text-slate-400">2026-12-13</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="glass-card rounded-2xl p-4">
-              <h4 class="font-bold text-sm mb-3">آخر العمليات</h4>
-              <div id="admin-recent-tx" class="space-y-2.5 text-xs"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- قسم الطلبات المعلقة -->
-        <div id="admin-sec-requests" class="hidden glass-card rounded-2xl p-5">
-          <h3 class="font-bold mb-4">طلبات الإيداع والسحب المعلقة</h3>
-          <div id="admin-requests-list" class="space-y-3"></div>
+        <div class="glass rounded-xl p-2.5 text-[11px] text-center text-slate-300">
+          عند قبول طلب إيداع من هنا يُضاف الرصيد مباشرةً للمستخدم لشراء الروبوتات.
         </div>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <!-- نافذة تأكيد الاشتراك في الباقة -->
-  <div id="invest-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl p-5 w-full max-w-sm space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 id="modal-pkg-title" class="font-bold text-lg">الاشتراك في الباقة</h3>
-        <button onclick="closeInvestModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <p id="modal-pkg-info" class="text-xs text-slate-300"></p>
-      <div>
-        <label class="text-xs text-slate-400 block mb-1">أدخل مبلغ الاستثمار ($)</label>
-        <input type="number" id="modal-pkg-amount" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3 text-left font-bold focus:outline-none focus:border-blue-500" />
-      </div>
-      <button onclick="confirmInvestment()" class="w-full btn-primary py-3 rounded-xl font-bold">تأكيد الاستثمار</button>
-    </div>
   </div>
 
-  <!-- إشعار منبثق -->
-  <div id="toast" class="toast text-sm font-semibold"></div>
-
   <script>
-    // ==================== الحالة والبيانات ====================
+    // الباقات الـ 6 المعتمدة فقط (مدة 90 يوماً)
+    const PACKAGES = [
+      { id: 1, name: 'روبوت 30 ألف',     price: 30000,   daily: 1000,  color: 'border-cyan-500/40' },
+      { id: 2, name: 'روبوت 75 ألف',     price: 75000,   daily: 2500,  color: 'border-blue-500/40' },
+      { id: 3, name: 'روبوت 150 ألف',    price: 150000,  daily: 5000,  color: 'border-indigo-500/40' },
+      { id: 4, name: 'روبوت 300 ألف',    price: 300000,  daily: 10000, color: 'border-purple-500/40' },
+      { id: 5, name: 'روبوت 750 ألف',    price: 750000,  daily: 25000, color: 'border-amber-500/40' },
+      { id: 6, name: 'روبوت مليون ونصف', price: 1500000, daily: 50000, color: 'border-emerald-500/40' }
+    ];
+
+    // حالة الحساب (متصفر بالكامل كحساب جديد حقيقي)
     const state = {
-      user: { name: 'أحمد محمد', phone: '+964 770 123 4567' },
-      balance: 1250.00,
-      profit: 320.00,
-      totalDeposits: 1500.00,
-      totalWithdraws: 570.00,
-      adminDeposits: 25640,
-      adminWithdraws: 12300,
+      user: { name: 'مستخدم جديد', phone: 'غير مسجل' },
+      balance: 0,
+      profit: 0,
+      totalDeposits: 0,
+      totalWithdraws: 0,
+      activeRobots: [],
       hideBalance: false,
       walletType: 'deposit',
-      selectedPayment: 'USDT - TRC20',
-      currentPkg: null,
-      transactions: [
-        { id: 1, type: 'deposit', title: 'إيداع', amount: 200, date: '2026-12-15 10:30' },
-        { id: 2, type: 'profit', title: 'ربح يومي', amount: 25, date: '2026-12-15 08:00' },
-        { id: 3, type: 'withdraw', title: 'سحب', amount: 100, date: '2026-12-14 16:20' },
-        { id: 4, type: 'deposit', title: 'إيداع', amount: 300, date: '2026-12-13 11:10' },
-        { id: 5, type: 'profit', title: 'ربح يومي', amount: 18, date: '2026-12-12 08:00' },
-        { id: 6, type: 'withdraw', title: 'سحب', amount: 50, date: '2026-12-11 14:45' }
-      ],
-      pendingRequests: [
-        { id: 101, type: 'deposit', user: 'أحمد محمد', amount: 150, method: 'USDT - TRC20', date: '2026-12-16' }
-      ]
+      paymentMethod: 'سوبر كي',
+      historyFilter: 'all',
+      transactions: [],
+      pendingRequests: []
     };
 
-    // ==================== التنقل بين الأوضاع ====================
+    const fmt = (n) => `${Number(n).toLocaleString('en-US')} د.ع`;
+
+    function notify(msg, isError = false) {
+      const bar = document.getElementById('status-bar');
+      bar.textContent = msg;
+      bar.className = `shrink-0 text-white text-xs font-bold text-center py-1.5 px-3 ${isError ? 'bg-red-600/95' : 'bg-emerald-600/95'}`;
+      clearTimeout(window._nt);
+      window._nt = setTimeout(() => bar.classList.add('hidden'), 2800);
+    }
+
     function switchMode(mode) {
       ['auth', 'app', 'admin'].forEach(m => {
         document.getElementById(`view-${m}`).classList.toggle('hidden', m !== mode);
-        const btn = document.getElementById(`mode-${m}`);
-        btn.classList.toggle('bg-blue-600', m === mode);
-        btn.classList.toggle('text-white', m === mode);
-        btn.classList.toggle('text-slate-300', m !== mode);
+        const b = document.getElementById(`mode-${m}`);
+        b.classList.toggle('bg-blue-600', m === mode);
+        b.classList.toggle('text-white', m === mode);
+        b.classList.toggle('text-slate-300', m !== mode);
       });
-      if (mode === 'admin') {
-        renderAdmin();
-        initChart();
-      }
-      renderUI();
+      renderAll();
     }
 
-    function toggleAuthScreen(screen) {
+    function toggleAuth(screen) {
       document.getElementById('auth-login').classList.toggle('hidden', screen !== 'login');
       document.getElementById('auth-register').classList.toggle('hidden', screen !== 'register');
-      document.getElementById('auth-register').classList.toggle('flex', screen === 'register');
     }
 
     function handleLogin(e) {
       e.preventDefault();
       state.user.phone = document.getElementById('login-phone').value;
-      showToast('تم تسجيل الدخول بنجاح');
+      if (state.user.name === 'مستخدم جديد') state.user.name = 'حسابي';
       switchMode('app');
+      notify('تم تسجيل الدخول بنجاح');
     }
 
     function handleRegister(e) {
       e.preventDefault();
-      const p1 = document.getElementById('reg-pass').value;
-      const p2 = document.getElementById('reg-pass2').value;
-      if (p1 !== p2) return showToast('كلمتا المرور غير متطابقتين');
-      state.user.name = document.getElementById('reg-name').value || 'مستخدم جديد';
+      if (document.getElementById('reg-pass').value !== document.getElementById('reg-pass2').value) {
+        return alert('كلمتا المرور غير متطابقتين');
+      }
+      state.user.name = document.getElementById('reg-name').value;
       state.user.phone = document.getElementById('reg-phone').value;
-      showToast('تم إنشاء حسابك في Sov بنجاح');
       switchMode('app');
+      notify('تم إنشاء حسابك بنجاح برصيد 0 د.ع');
     }
 
-    // ==================== التنقل داخل التطبيق ====================
-    function openTab(tabName) {
+    function openTab(tab) {
       ['home', 'packages', 'wallet', 'history', 'account'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const nav = document.getElementById(`nav-${t}`);
+        if (nav) {
+          nav.classList.toggle('nav-active', t === tab);
+          nav.classList.toggle('text-slate-400', t !== tab);
+        }
       });
-      ['home', 'packages', 'history', 'account'].forEach(n => {
-        const el = document.getElementById(`nav-${n}`);
-        if (!el) return;
-        el.classList.toggle('nav-active', n === tabName);
-        el.classList.toggle('text-slate-400', n !== tabName);
-      });
-      if (tabName === 'history') renderHistory('all');
+      renderAll();
     }
 
     function openWallet(type) {
@@ -682,234 +545,221 @@
     function setWalletType(type) {
       state.walletType = type;
       const isDep = type === 'deposit';
-      document.getElementById('wallet-btn-deposit').className = `py-2 rounded-lg font-bold text-sm ${isDep ? 'bg-blue-600 text-white' : 'text-slate-400'}`;
-      document.getElementById('wallet-btn-withdraw').className = `py-2 rounded-lg font-bold text-sm ${!isDep ? 'bg-blue-600 text-white' : 'text-slate-400'}`;
-      document.getElementById('wallet-submit-btn').textContent = isDep ? 'متابعة الإيداع' : 'تأكيد طلب السحب';
+      document.getElementById('w-btn-dep').className = `py-1.5 rounded-lg text-xs font-bold ${isDep ? 'bg-blue-600 text-white' : 'text-slate-400'}`;
+      document.getElementById('w-btn-wit').className = `py-1.5 rounded-lg text-xs font-bold ${!isDep ? 'bg-blue-600 text-white' : 'text-slate-400'}`;
+      document.getElementById('w-submit').textContent = isDep ? 'إرسال طلب الإيداع' : 'تأكيد طلب السحب';
+      document.getElementById('w-target-label').textContent = isDep ? 'رقم العملية أو حساب المرسل' : 'رقم محفظتك للاستلام (سوبر كي / زين كاش / OKX)';
+      updateFeePreview();
     }
 
-    function selectPayment(btn, method) {
-      state.selectedPayment = method;
-      document.querySelectorAll('.pay-opt').forEach(b => b.classList.remove('border-blue-500'));
-      btn.classList.add('border-blue-500');
+    function selectPay(btn, method) {
+      state.paymentMethod = method;
+      document.querySelectorAll('.pay-card').forEach(el => el.classList.remove('pay-active'));
+      btn.classList.add('pay-active');
     }
 
-    function submitWalletRequest() {
-      const amount = parseFloat(document.getElementById('wallet-amount').value);
-      if (!amount || amount < 10) return showToast('الحد الأدنى للعملية هو 10 دولار');
-      if (state.walletType === 'withdraw' && amount > state.balance) return showToast('رصيدك الحالي غير كافٍ للسحب');
+    function updateFeePreview() {
+      const box = document.getElementById('w-note-box');
+      const amt = parseFloat(document.getElementById('w-amount').value) || 0;
+      if (state.walletType === 'deposit') {
+        box.innerHTML = `• طريقة الدفع المختارة: <b class="text-white">${state.paymentMethod}</b>.<br>• بعد المراجعة من الإدارة يُضاف المبلغ فوراً إلى رصيدك.`;
+      } else {
+        const fee = Math.round(amt * 0.10);
+        const net = Math.max(0, amt - fee);
+        box.innerHTML = `• الحد الأدنى للسحب <b class="text-white">10,000 د.ع</b> | الضريبة <b class="text-amber-300">10%</b> (${fmt(fee)}) | الصافي المستلم: <b class="text-emerald-400">${fmt(net)}</b>.<br>• السحب متاح يومياً ما عدا <b class="text-red-300">السبت والأحد</b> (عطلة رسمية).`;
+      }
+    }
+
+    function submitWallet() {
+      const amount = parseInt(document.getElementById('w-amount').value, 10);
+      const target = document.getElementById('w-target').value.trim();
+
+      if (!amount || amount <= 0) return notify('أدخل مبلغاً صحيحاً بالدينار العراقي', true);
+      if (!target) return notify('أدخل رقم المحفظة أو رقم العملية', true);
+
+      if (state.walletType === 'withdraw') {
+        const day = new Date().getDay(); // 0 = الأحد, 6 = السبت
+        if (day === 0 || day === 6) {
+          return notify('السبت والأحد عطلة رسمية — السحب متاح في بقية الأيام', true);
+        }
+        if (amount < 10000) return notify('الحد الأدنى للسحب هو 10,000 د.ع', true);
+        if (amount > state.balance) return notify('رصيدك الحالي غير كافٍ للسحب', true);
+      }
 
       state.pendingRequests.unshift({
         id: Date.now(),
         type: state.walletType,
-        user: state.user.name,
         amount,
-        method: state.selectedPayment,
-        date: new Date().toISOString().slice(0, 10)
+        method: state.paymentMethod,
+        target,
+        date: new Date().toLocaleDateString('ar-IQ')
       });
-      document.getElementById('wallet-amount').value = '';
-      renderAdmin();
-      showToast(`تم إرسال طلب ${state.walletType === 'deposit' ? 'الإيداع' : 'السحب'} للمراجعة في لوحة الأدمن`);
+
+      document.getElementById('w-amount').value = '';
+      document.getElementById('w-target').value = '';
+      updateFeePreview();
+      renderAll();
+      notify(`تم إرسال طلب ${state.walletType === 'deposit' ? 'الإيداع' : 'السحب'} (${state.paymentMethod}) للمراجعة`);
     }
 
-    // ==================== الباقات الاستثمارية ====================
-    function openInvestModal(name, min, max, rate) {
-      state.currentPkg = { name, min, max, rate };
-      document.getElementById('modal-pkg-title').textContent = name;
-      document.getElementById('modal-pkg-info').textContent = `النطاق المسموح: $${min} إلى $${max} | الربح اليومي: ${rate}%`;
-      document.getElementById('modal-pkg-amount').value = min;
-      document.getElementById('invest-modal').classList.remove('hidden');
-    }
-
-    function closeInvestModal() {
-      document.getElementById('invest-modal').classList.add('hidden');
-    }
-
-    function confirmInvestment() {
-      const amount = parseFloat(document.getElementById('modal-pkg-amount').value);
-      const { name, min, max } = state.currentPkg;
-      if (!amount || amount < min || amount > max) return showToast(`يجب أن يكون المبلغ بين $${min} و $${max}`);
-      if (amount > state.balance) return showToast('رصيدك غير كافٍ، قم بالإيداع أولاً');
-
-      state.balance -= amount;
+    function buyPackage(id) {
+      const pkg = PACKAGES.find(p => p.id === id);
+      if (!pkg) return;
+      if (state.balance < pkg.price) {
+        return notify(`رصيدك غير كافٍ — تحتاج ${fmt(pkg.price)} لشراء ${pkg.name}`, true);
+      }
+      state.balance -= pkg.price;
+      state.activeRobots.push({ ...pkg, date: new Date().toLocaleDateString('ar-IQ') });
       state.transactions.unshift({
-        id: Date.now(),
-        type: 'withdraw',
-        title: `اشتراك ${name}`,
-        amount,
-        date: new Date().toISOString().slice(0, 16).replace('T', ' ')
+        type: 'robot',
+        title: `شراء ${pkg.name}`,
+        amount: pkg.price,
+        date: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
       });
-      closeInvestModal();
-      renderUI();
-      showToast(`تم الاشتراك في ${name} بنجاح!`);
+      renderAll();
+      notify(`تم تفعيل ${pkg.name} بنجاح (ربح يومي ${fmt(pkg.daily)})`);
     }
 
-    // ==================== عرض البيانات والسجل ====================
-    function toggleBalanceVisibility() {
+    function toggleEye() {
       state.hideBalance = !state.hideBalance;
-      document.getElementById('eye-icon').className = state.hideBalance ? 'fa-regular fa-eye-slash text-lg' : 'fa-regular fa-eye text-lg';
-      renderUI();
+      document.getElementById('eye-icon').className = state.hideBalance ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+      renderAll();
     }
 
-    function renderUI() {
-      document.getElementById('ui-username').textContent = state.user.name;
-      document.getElementById('acc-name').textContent = state.user.name;
-      document.getElementById('acc-phone').textContent = state.user.phone;
-      document.getElementById('ui-balance').textContent = state.hideBalance ? '$ ••••••' : `$ ${state.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
-      document.getElementById('ui-profit').textContent = `$ ${state.profit.toFixed(2)}`;
-      document.getElementById('ui-deposits').textContent = `$ ${state.totalDeposits.toFixed(2)}`;
-      document.getElementById('ui-withdraws').textContent = `$ ${state.totalWithdraws.toFixed(2)}`;
-      document.getElementById('pending-badge').textContent = state.pendingRequests.length;
-    }
-
-    function filterHistory(type, btn) {
-      document.querySelectorAll('.hist-filter').forEach(b => {
+    function setFilter(f, btn) {
+      state.historyFilter = f;
+      document.querySelectorAll('.h-flt').forEach(b => {
         b.classList.remove('bg-blue-600', 'text-white');
         b.classList.add('text-slate-400');
       });
       btn.classList.add('bg-blue-600', 'text-white');
       btn.classList.remove('text-slate-400');
-      renderHistory(type);
+      renderHistory();
     }
 
-    function renderHistory(filter = 'all') {
+    function processReq(id, ok) {
+      const idx = state.pendingRequests.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      const req = state.pendingRequests.splice(idx, 1)[0];
+
+      if (ok) {
+        if (req.type === 'deposit') {
+          state.balance += req.amount;
+          state.totalDeposits += req.amount;
+        } else {
+          state.balance = Math.max(0, state.balance - req.amount);
+          state.totalWithdraws += req.amount;
+        }
+        state.transactions.unshift({
+          type: req.type,
+          title: `${req.type === 'deposit' ? 'إيداع' : 'سحب'} (${req.method})`,
+          amount: req.amount,
+          date: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
+        });
+      }
+      renderAll();
+    }
+
+    function copyInvite() {
+      navigator.clipboard?.writeText('https://money77.lol?reference=56041976');
+      notify('تم نسخ رابط الدعوة الرسمي');
+    }
+
+    function renderPackages() {
+      document.getElementById('packages-grid').innerHTML = PACKAGES.map(p => `
+        <div class="glass ${p.color} rounded-xl p-2.5 flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-white">${p.name}</span>
+            <i class="fa-solid fa-robot text-blue-400 text-xs"></i>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-cyan-300">${fmt(p.price)}</p>
+            <p class="text-[10px] text-emerald-400 font-bold">ربح يومي: ${fmt(p.daily)}</p>
+            <p class="text-[10px] text-slate-400">المدة: 90 يوماً</p>
+          </div>
+          <button onclick="buyPackage(${p.id})" class="w-full btn-primary py-1.5 rounded-lg text-[11px] font-bold">شراء الروبوت</button>
+        </div>
+      `).join('');
+    }
+
+    function renderHistory() {
       const list = document.getElementById('history-list');
-      const items = filter === 'all' ? state.transactions : state.transactions.filter(t => t.type === filter);
+      const items = (state.historyFilter === 'all'
+        ? state.transactions
+        : state.transactions.filter(t => t.type === state.historyFilter)).slice(0, 5);
+
+      document.getElementById('hist-count').textContent = `${state.transactions.length} عملية`;
+
+      if (!items.length) {
+        list.innerHTML = `
+          <div class="glass rounded-2xl p-6 text-center text-slate-400">
+            <i class="fa-regular fa-folder-open text-2xl mb-2"></i>
+            <p class="text-xs font-bold">لا توجد عمليات بعد</p>
+            <p class="text-[11px] mt-0.5">حسابك جديد وبرصيد 0 د.ع</p>
+          </div>`;
+        return;
+      }
+
       list.innerHTML = items.map(t => {
-        const isNeg = t.type === 'withdraw';
-        const icon = t.type === 'deposit' ? 'fa-arrow-down text-emerald-400 bg-emerald-500/15'
-                   : t.type === 'profit' ? 'fa-star text-amber-400 bg-amber-500/15'
-                   : 'fa-arrow-up text-red-400 bg-red-500/15';
+        const isDep = t.type === 'deposit';
         return `
-          <div class="glass-card rounded-xl p-3 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full flex items-center justify-center ${icon}">
-                <i class="fa-solid ${icon.split(' ')[0]}"></i>
-              </div>
-              <div>
-                <p class="font-bold text-sm">${t.title}</p>
-                <p class="text-[11px] text-slate-400" dir="ltr">${t.date}</p>
-              </div>
+          <div class="glass rounded-xl px-3 py-2 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold">${t.title}</p>
+              <p class="text-[10px] text-slate-400">${t.date}</p>
             </div>
-            <span class="font-bold text-sm ${isNeg ? 'text-red-400' : 'text-emerald-400'}" dir="ltr">
-              ${isNeg ? '-' : '+'} $${t.amount.toFixed(2)}
+            <span class="text-xs font-extrabold ${isDep ? 'text-emerald-400' : 'text-red-400'}">
+              ${isDep ? '+' : '-'} ${fmt(t.amount)}
             </span>
           </div>`;
       }).join('');
     }
 
-    // ==================== لوحة الأدمن ====================
-    function showAdminSection(sec) {
-      document.getElementById('admin-sec-overview').classList.toggle('hidden', sec !== 'overview');
-      document.getElementById('admin-sec-requests').classList.toggle('hidden', sec !== 'requests');
-    }
-
     function renderAdmin() {
-      document.getElementById('admin-total-dep').textContent = `$${state.adminDeposits.toLocaleString()}`;
-      document.getElementById('admin-total-wit').textContent = `$${state.adminWithdraws.toLocaleString()}`;
-      document.getElementById('pending-badge').textContent = state.pendingRequests.length;
+      document.getElementById('adm-bal').textContent = fmt(state.balance);
+      document.getElementById('adm-pending').textContent = state.pendingRequests.length;
+      const badge = document.getElementById('top-badge');
+      badge.textContent = state.pendingRequests.length;
+      badge.classList.toggle('hidden', state.pendingRequests.length === 0);
 
-      document.getElementById('admin-recent-tx').innerHTML = state.transactions.slice(0, 4).map(t => `
-        <div class="flex justify-between items-center py-2 border-b border-slate-800 last:border-none">
-          <span>${t.title}</span>
-          <span class="text-slate-400" dir="ltr">${t.date.slice(0, 10)}</span>
-          <span class="${t.type === 'withdraw' ? 'text-red-400' : 'text-emerald-400'} font-bold" dir="ltr">$${t.amount.toFixed(2)}</span>
-        </div>`).join('');
-
-      const reqEl = document.getElementById('admin-requests-list');
+      const box = document.getElementById('admin-requests');
       if (!state.pendingRequests.length) {
-        reqEl.innerHTML = '<p class="text-sm text-slate-400 text-center py-6">لا توجد طلبات معلقة حالياً</p>';
+        box.innerHTML = `<div class="glass rounded-2xl p-6 text-center text-xs text-slate-400">لا توجد طلبات إيداع أو سحب معلقة حالياً</div>`;
         return;
       }
-      reqEl.innerHTML = state.pendingRequests.map(r => `
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+      box.innerHTML = state.pendingRequests.slice(0, 4).map(r => `
+        <div class="glass rounded-xl p-3 flex items-center justify-between gap-2">
           <div>
-            <p class="font-bold text-sm">${r.user} — <span class="${r.type === 'deposit' ? 'text-emerald-400' : 'text-purple-400'}">${r.type === 'deposit' ? 'طلب إيداع' : 'طلب سحب'}</span></p>
-            <p class="text-xs text-slate-400 mt-0.5">${r.method} • ${r.date}</p>
+            <p class="text-xs font-bold ${r.type === 'deposit' ? 'text-emerald-400' : 'text-purple-300'}">
+              ${r.type === 'deposit' ? 'طلب إيداع' : 'طلب سحب'} — ${r.method}
+            </p>
+            <p class="text-[11px] font-extrabold text-white">${fmt(r.amount)}</p>
+            <p class="text-[10px] text-slate-400">${r.target}</p>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="font-extrabold text-base" dir="ltr">$${r.amount.toFixed(2)}</span>
-            <button onclick="processRequest(${r.id}, true)" class="bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 rounded-lg text-xs font-bold">قبول</button>
-            <button onclick="processRequest(${r.id}, false)" class="bg-red-600/80 hover:bg-red-500 px-3 py-1.5 rounded-lg text-xs font-bold">رفض</button>
+          <div class="flex gap-1.5">
+            <button onclick="processReq(${r.id}, true)" class="bg-emerald-600 px-2.5 py-1.5 rounded-lg text-[11px] font-bold">قبول</button>
+            <button onclick="processReq(${r.id}, false)" class="bg-red-600/80 px-2.5 py-1.5 rounded-lg text-[11px] font-bold">رفض</button>
           </div>
         </div>`).join('');
     }
 
-    function processRequest(id, approved) {
-      const idx = state.pendingRequests.findIndex(r => r.id === id);
-      if (idx === -1) return;
-      const req = state.pendingRequests.splice(idx, 1)[0];
-
-      if (approved) {
-        if (req.type === 'deposit') {
-          state.balance += req.amount;
-          state.totalDeposits += req.amount;
-          state.adminDeposits += req.amount;
-        } else {
-          state.balance = Math.max(0, state.balance - req.amount);
-          state.totalWithdraws += req.amount;
-          state.adminWithdraws += req.amount;
-        }
-        state.transactions.unshift({
-          id: Date.now(),
-          type: req.type,
-          title: req.type === 'deposit' ? 'إيداع مؤكد' : 'سحب مؤكد',
-          amount: req.amount,
-          date: new Date().toISOString().slice(0, 16).replace('T', ' ')
-        });
-        showToast('تم قبول الطلب وتحديث الرصيد تلقائياً');
-      } else {
-        showToast('تم رفض الطلب');
-      }
-      renderUI();
+    function renderAll() {
+      document.getElementById('ui-username').textContent = state.user.name;
+      document.getElementById('acc-name').textContent = state.user.name;
+      document.getElementById('acc-phone').textContent = state.user.phone;
+      document.getElementById('ui-robots-count').textContent = state.activeRobots.length;
+      document.getElementById('ui-balance').textContent = state.hideBalance ? '•••••• د.ع' : fmt(state.balance);
+      document.getElementById('wallet-bal-mini').textContent = fmt(state.balance);
+      document.getElementById('ui-profit').textContent = fmt(state.profit);
+      document.getElementById('ui-deposits').textContent = fmt(state.totalDeposits);
+      document.getElementById('ui-withdraws').textContent = fmt(state.totalWithdraws);
+      renderHistory();
       renderAdmin();
     }
 
-    let chartInstance = null;
-    function initChart() {
-      if (chartInstance) return;
-      const ctx = document.getElementById('adminChart').getContext('2d');
-      chartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-          datasets: [{
-            label: 'نمو الإيداعات ($)',
-            data: [120, 190, 170, 260, 240, 340, 310],
-            borderColor: '#3b82f6',
-            backgroundColor: 'rgba(59, 130, 246, 0.15)',
-            fill: true,
-            tension: 0.4,
-            pointBackgroundColor: '#38bdf8'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8' } },
-            y: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8' } }
-          }
-        }
-      });
-    }
-
-    // ==================== أدوات مساعدة ====================
-    function copyReferral() {
-      navigator.clipboard?.writeText('SOV-INV-2026');
-      showToast('تم نسخ كود الدعوة: SOV-INV-2026');
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2800);
-    }
-
-    // التشغيل الأولي
-    renderUI();
-    renderHistory('all');
+    renderPackages();
+    updateFeePreview();
+    renderAll();
   </script>
 </body>
 </html>
