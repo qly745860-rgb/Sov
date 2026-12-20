@@ -95,40 +95,44 @@
     .modal-body{padding:14px;max-height:72vh;overflow-y:auto}
   </style>
   <script>
+    window.submitAuth = window.submitAuth || function () {
+      var b = document.getElementById('status-bar');
+      if (b) { b.textContent = 'جاري تهيئة النظام... أعد تحديث الصفحة أو أوقف الترجمة'; b.className = 'bar bar-err'; }
+    };
     window.addEventListener('error', function (e) {
       var b = document.getElementById('status-bar');
       if (b) { b.textContent = 'خطأ: ' + (e.message || 'فشل تحميل السكربت'); b.className = 'bar bar-err'; }
     });
   </script>
 </head>
-<body>
+<body translate="no">
   <div class="shell">
     <main class="frame">
       <div id="status-bar" class="bar hidden"></div>
 
       <section id="view-auth" class="auth-wrap">
         <div class="tc">
-          <div class="auth-badge">SOV</div>
-          <div class="xl b" dir="ltr">SOV Platform</div>
+          <div class="auth-badge" translate="no">SOV</div>
+          <div class="xl b" dir="ltr" translate="no">SOV Platform</div>
           <div class="xs muted mt4">بوابة التداول والاستثمار الذكي الآمنة</div>
         </div>
         <div class="glass p12 stack">
           <div class="seg grid2">
-            <button type="button" id="auth-tab-login" class="active" onclick="setAuthMode('login')">تسجيل الدخول</button>
-            <button type="button" id="auth-tab-reg" onclick="setAuthMode('register')">إنشاء حساب جديد</button>
+            <button type="button" id="auth-tab-login" class="active">تسجيل الدخول</button>
+            <button type="button" id="auth-tab-reg">إنشاء حساب جديد</button>
           </div>
           <input id="auth-name" type="text" class="inp hidden" placeholder="الاسم الكامل (مثال: علي حسن)" />
           <input id="auth-phone" type="tel" class="inp" placeholder="رقم الهاتف (مثال: 0770xxxxxxx)" />
           <input id="auth-pass" type="password" class="inp" placeholder="كلمة المرور (6 أحرف فأكثر)" />
           <label class="remember-row"><input id="auth-remember" type="checkbox" checked /><span>تذكر حسابي على هذا الجهاز</span></label>
-          <button type="button" id="auth-submit-btn" onclick="submitAuth()" class="btn btn-primary full">دخول إلى المنصة</button>
+          <button type="button" id="auth-submit-btn" class="btn btn-primary full">دخول إلى المنصة</button>
         </div>
         <div class="tc xxs muted">محمي بنظام تشفير وقواعد بيانات Supabase</div>
       </section>
 
       <div id="view-app" class="hidden" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
         <div id="home-top-banner" class="top-banner">
-          <img id="banner-img" src="1797742968558.png?v=6" alt="" />
+          <img id="banner-img" src="1797742968558.png?v=7" alt="" />
           <div id="banner-fallback" class="banner-fallback hidden"><div style="font-size:32px;font-weight:900;letter-spacing:6px;color:#fde047" dir="ltr">SOV</div><div class="xxs sky b" dir="ltr">SOV PLATFORM</div></div>
         </div>
 
@@ -136,18 +140,18 @@
           <div class="row">
             <div class="row">
               <div class="icon-btn" style="border-radius:999px"><i class="fa-solid fa-user"></i></div>
-              <div><div class="xxs muted">مرحباً، <span id="home-user-name">عضو SOV</span></div><div class="sm b" dir="ltr" style="text-align:right">SOV Platform</div></div>
+              <div><div class="xxs muted">مرحباً، <span id="home-user-name">عضو SOV</span></div><div class="sm b" dir="ltr" style="text-align:right" translate="no">SOV Platform</div></div>
             </div>
             <div class="row">
-              <button type="button" id="btn-top-admin" onclick="openAdminTab()" class="btn btn-amb btn-sm hidden"><i class="fa-solid fa-shield-halved"></i> الأدمن</button>
-              <button type="button" onclick="openTab('packages')" class="btn btn-dark btn-sm"><i class="fa-solid fa-robot sky"></i> <span id="ui-robots-count">0</span></button>
-              <button type="button" onclick="openNoticesModal()" class="icon-btn"><i class="fa-solid fa-bell"></i><span id="notice-badge" class="badge hidden">0</span></button>
+              <button type="button" id="btn-top-admin" class="btn btn-amb btn-sm hidden"><i class="fa-solid fa-shield-halved"></i> الأدمن</button>
+              <button type="button" data-tab="packages" class="btn btn-dark btn-sm"><i class="fa-solid fa-robot sky"></i> <span id="ui-robots-count">0</span></button>
+              <button type="button" id="btn-notices" class="icon-btn"><i class="fa-solid fa-bell"></i><span id="notice-badge" class="badge hidden">0</span></button>
             </div>
           </div>
 
           <div class="balance-card row">
             <div><div class="xs" style="color:rgba(219,234,254,.85)">الرصيد المتاح</div><div id="ui-balance" class="xl b mt4">0 د.ع</div></div>
-            <button type="button" id="btn-eye" onclick="toggleEye()" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.16);border:none;color:#fff"><i class="fa-regular fa-eye"></i></button>
+            <button type="button" id="btn-eye" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.16);border:none;color:#fff"><i class="fa-regular fa-eye"></i></button>
           </div>
 
           <div id="midnight-box" class="midnight-card stack hidden">
@@ -164,10 +168,10 @@
           </div>
 
           <div class="grid4">
-            <button type="button" onclick="openWallet('deposit')" class="qa-btn"><i class="fa-solid fa-circle-plus em" style="font-size:17px"></i><span>إيداع</span></button>
-            <button type="button" onclick="openWallet('withdraw')" class="qa-btn"><i class="fa-solid fa-money-bill-transfer pur" style="font-size:17px"></i><span>سحب</span></button>
-            <button type="button" onclick="openTab('packages')" class="qa-btn"><i class="fa-solid fa-robot sky" style="font-size:17px"></i><span>الباقات</span></button>
-            <button type="button" onclick="openTab('history')" class="qa-btn"><i class="fa-solid fa-receipt amb" style="font-size:17px"></i><span>السجل</span></button>
+            <button type="button" data-wallet="deposit" class="qa-btn"><i class="fa-solid fa-circle-plus em" style="font-size:17px"></i><span>إيداع</span></button>
+            <button type="button" data-wallet="withdraw" class="qa-btn"><i class="fa-solid fa-money-bill-transfer pur" style="font-size:17px"></i><span>سحب</span></button>
+            <button type="button" data-tab="packages" class="qa-btn"><i class="fa-solid fa-robot sky" style="font-size:17px"></i><span>الباقات</span></button>
+            <button type="button" data-tab="history" class="qa-btn"><i class="fa-solid fa-receipt amb" style="font-size:17px"></i><span>السجل</span></button>
           </div>
 
           <div class="chart-card">
@@ -194,20 +198,20 @@
 
         <section id="tab-wallet" class="screen hidden">
           <div class="row"><div class="sm b">الإيداع والسحب</div><div class="xs muted">الرصيد: <b id="wallet-bal-mini" style="color:#fff">0 د.ع</b></div></div>
-          <div class="seg grid2"><button type="button" id="w-btn-dep" class="active" onclick="setWalletType('deposit')">إيداع</button><button type="button" id="w-btn-wit" onclick="setWalletType('withdraw')">سحب</button></div>
+          <div class="seg grid2"><button type="button" id="w-btn-dep" class="active">إيداع</button><button type="button" id="w-btn-wit">سحب</button></div>
 
           <div class="grid3">
-            <button type="button" id="pay-sq" class="pay-card pay-active" onclick="selectPay('سوبر كي')">
+            <button type="button" id="pay-sq" class="pay-card pay-active" data-pay="سوبر كي">
               <span class="pay-check"><i class="fa-solid fa-check"></i></span>
               <div class="pay-logo-frame pay-logo-qi"><img id="img-sq" src="benqa.jpeg" alt="سوبر كي" class="pay-logo-img" /></div>
               <span>سوبر كي</span>
             </button>
-            <button type="button" id="pay-zc" class="pay-card" onclick="selectPay('زين كاش')">
+            <button type="button" id="pay-zc" class="pay-card" data-pay="زين كاش">
               <span class="pay-check"><i class="fa-solid fa-check"></i></span>
               <div class="pay-logo-frame pay-logo-zc"><img id="img-zc" src="unnamed.png" alt="زين كاش" class="pay-logo-img" /></div>
               <span>زين كاش</span>
             </button>
-            <button type="button" id="pay-okx" class="pay-card pay-disabled" onclick="selectPay('OKX')">
+            <button type="button" id="pay-okx" class="pay-card pay-disabled" data-pay="OKX">
               <div class="pay-logo-frame" style="background:#1e293b"><svg width="46" height="46" viewBox="0 0 64 64" style="opacity:.35"><rect width="64" height="64" rx="13" fill="#000"/><rect x="14" y="14" width="11" height="11" rx="2" fill="#fff"/><rect x="39" y="14" width="11" height="11" rx="2" fill="#fff"/><rect x="26.5" y="26.5" width="11" height="11" rx="2" fill="#fff"/><rect x="14" y="39" width="11" height="11" rx="2" fill="#fff"/><rect x="39" y="39" width="11" height="11" rx="2" fill="#fff"/></svg></div>
               <span class="amb" style="opacity:.6">OKX</span>
               <div class="okx-maint-overlay"><span class="okx-maint-pill">قيد الصيانة</span></div>
@@ -219,7 +223,7 @@
               <div class="row"><span class="xs b" style="color:#FFE45E">الحساب الرسمي — سوبر كي</span><span class="xxs b em">موثّق</span></div>
               <div class="row" style="background:rgba(2,6,23,.5);border-radius:12px;padding:9px 11px">
                 <div><div class="xxs" style="color:#bfdbfe">رقم الحساب الرسمي:</div><div class="b" dir="ltr" style="font-size:17px;color:#FFE45E;letter-spacing:1.5px">6192238639</div></div>
-                <button type="button" onclick="copyText('6192238639','تم نسخ رقم سوبر كي الرسمي')" class="btn btn-primary btn-sm">نسخ الرقم</button>
+                <button type="button" id="btn-copy-sq" class="btn btn-primary btn-sm">نسخ الرقم</button>
               </div>
             </div>
             <div class="official-steps">
@@ -230,31 +234,31 @@
           </div>
 
           <div id="zain-qr-box" class="stack hidden">
-            <div class="glass p10 tc"><div class="xs b em">باركود زين كاش الرسمي (اضغط للتكبير)</div><img src="qwer11.jpg" alt="باركود زين كاش" class="qr-img" onclick="openQrModal()" /></div>
+            <div class="glass p10 tc"><div class="xs b em">باركود زين كاش الرسمي (اضغط للتكبير)</div><img id="qr-thumb" src="qwer11.jpg" alt="باركود زين كاش" class="qr-img" /></div>
             <div class="official-steps">1. امسح الباركود من تطبيق <b>زين كاش</b> وحوّل المبلغ ثم أرفق صورة الوصل بالأسفل.</div>
           </div>
 
           <input id="w-phone" type="tel" class="inp" placeholder="رقم هاتفك للشحن (مثال: 0770xxxxxxx)" />
-          <input id="w-amount" type="number" class="inp" oninput="updateFeePreview()" placeholder="المبلغ بالدينار العراقي (مثال: 30000)" />
+          <input id="w-amount" type="number" class="inp" placeholder="المبلغ بالدينار العراقي (مثال: 30000)" />
 
           <div id="receipt-upload-wrap" class="stack">
             <label for="w-receipt" class="upload-box"><i class="fa-solid fa-cloud-arrow-up sky" style="font-size:20px"></i><span id="receipt-label" class="xs b sky">إرفاق صورة الحوالة المالية (مطلوبة)</span></label>
-            <input id="w-receipt" type="file" accept="image/*" class="hidden" onchange="handleReceiptChange(this)" />
+            <input id="w-receipt" type="file" accept="image/*" class="hidden" />
             <img id="receipt-preview" alt="معاينة" class="receipt-preview hidden" />
           </div>
 
           <input id="w-target" type="text" class="inp hidden" placeholder="رقم محفظتك للاستلام (سوبر كي أو زين كاش)" />
           <div id="w-note-box" class="glass p10 xs muted" style="line-height:1.65"></div>
-          <button type="button" id="w-submit" onclick="submitWallet()" class="btn btn-primary full">إرسال طلب الشحن إلى قسم الدعم</button>
+          <button type="button" id="w-submit" class="btn btn-primary full">إرسال طلب الشحن إلى قسم الدعم</button>
         </section>
 
         <section id="tab-history" class="screen hidden">
           <div class="row"><div class="sm b">سجل العمليات</div><div id="hist-count" class="xs muted">0 عملية</div></div>
           <div class="seg grid4">
-            <button type="button" class="h-flt active" onclick="setFilter('all',this)">الكل</button>
-            <button type="button" class="h-flt" onclick="setFilter('deposit',this)">إيداع</button>
-            <button type="button" class="h-flt" onclick="setFilter('withdraw',this)">سحب</button>
-            <button type="button" class="h-flt" onclick="setFilter('robot',this)">أرباح/روبوت</button>
+            <button type="button" class="h-flt active" data-flt="all">الكل</button>
+            <button type="button" class="h-flt" data-flt="deposit">إيداع</button>
+            <button type="button" class="h-flt" data-flt="withdraw">سحب</button>
+            <button type="button" class="h-flt" data-flt="robot">أرباح/روبوت</button>
           </div>
           <div id="history-list" class="stack"></div>
         </section>
@@ -278,18 +282,18 @@
             <div class="info-kv"><span class="muted">العمليات المسجلة</span><b id="acc-tx-count">0 عملية</b></div>
           </div>
           <div class="stack">
-            <button type="button" id="btn-acc-admin" onclick="openAdminTab()" class="link-row hidden" style="border-color:rgba(251,191,36,.6);background:rgba(120,53,15,.4)"><span><i class="fa-solid fa-shield-halved amb" style="margin-left:8px"></i>لوحة تحكم الأدمن الكاملة</span><i class="fa-solid fa-chevron-left amb"></i></button>
-            <button type="button" onclick="openNoticesModal()" class="link-row"><span><i class="fa-solid fa-bell sky" style="margin-left:8px"></i>رسائل وإشعارات الإدارة</span><i class="fa-solid fa-chevron-left muted"></i></button>
+            <button type="button" id="btn-acc-admin" class="link-row hidden" style="border-color:rgba(251,191,36,.6);background:rgba(120,53,15,.4)"><span><i class="fa-solid fa-shield-halved amb" style="margin-left:8px"></i>لوحة تحكم الأدمن الكاملة</span><i class="fa-solid fa-chevron-left amb"></i></button>
+            <button type="button" id="btn-acc-notices" class="link-row"><span><i class="fa-solid fa-bell sky" style="margin-left:8px"></i>رسائل وإشعارات الإدارة</span><i class="fa-solid fa-chevron-left muted"></i></button>
             <a href="https://t.me/SOV_Support1" target="_blank" rel="noopener noreferrer" class="link-row"><span><i class="fa-brands fa-telegram sky" style="margin-left:8px"></i>قناة المنصة الرسمية</span><i class="fa-solid fa-arrow-up-left-from-square sky"></i></a>
             <a href="https://t.me/SOV_Support" target="_blank" rel="noopener noreferrer" class="link-row"><span><i class="fa-solid fa-headset em" style="margin-left:8px"></i>قسم الدعم</span><i class="fa-solid fa-arrow-up-left-from-square em"></i></a>
-            <button type="button" onclick="logoutUser()" class="link-row" style="border-color:rgba(239,68,68,.45)"><span class="red"><i class="fa-solid fa-right-from-bracket" style="margin-left:8px"></i>تسجيل الخروج</span><i class="fa-solid fa-chevron-left red"></i></button>
+            <button type="button" id="btn-logout" class="link-row" style="border-color:rgba(239,68,68,.45)"><span class="red"><i class="fa-solid fa-right-from-bracket" style="margin-left:8px"></i>تسجيل الخروج</span><i class="fa-solid fa-chevron-left red"></i></button>
           </div>
         </section>
 
         <section id="tab-admin" class="screen hidden">
           <div class="row">
             <div><div class="sm b amb"><i class="fa-solid fa-crown"></i> لوحة تحكم الأدمن</div><div class="xxs muted">إدارة الأعضاء والسحوبات والإشعارات</div></div>
-            <div class="row"><button type="button" onclick="loadAdminData()" class="btn btn-dark btn-sm"><i class="fa-solid fa-rotate"></i></button><button type="button" onclick="openTab('home')" class="btn btn-dark btn-sm">رجوع</button></div>
+            <div class="row"><button type="button" id="ad-refresh" class="btn btn-dark btn-sm"><i class="fa-solid fa-rotate"></i></button><button type="button" data-tab="home" class="btn btn-dark btn-sm">رجوع</button></div>
           </div>
           <div class="grid3 tc">
             <div class="stat-bl"><div class="xxs muted">كل الأعضاء</div><div id="ad-total" class="sm b sky mt4">0</div></div>
@@ -302,18 +306,18 @@
             <div class="stat-em"><div class="xxs muted">إجمالي الأرصدة</div><div id="ad-tbal" class="xxs b em mt4">0 د.ع</div></div>
           </div>
           <div class="seg grid3">
-            <button type="button" id="ad-sec-reqs" class="active" onclick="setAdminSection('reqs')">الطلبات</button>
-            <button type="button" id="ad-sec-users" onclick="setAdminSection('users')">الأعضاء</button>
-            <button type="button" id="ad-sec-tools" onclick="setAdminSection('tools')">إشعارات</button>
+            <button type="button" id="ad-sec-reqs" class="active" data-adsec="reqs">الطلبات</button>
+            <button type="button" id="ad-sec-users" data-adsec="users">الأعضاء</button>
+            <button type="button" id="ad-sec-tools" data-adsec="tools">إشعارات</button>
           </div>
           <div id="ad-panel-reqs" class="stack"></div>
           <div id="ad-panel-users" class="stack hidden">
-            <input id="ad-search" type="text" class="inp" oninput="renderAdminUsers()" placeholder="ابحث بالهاتف أو الاسم..." />
+            <input id="ad-search" type="text" class="inp" placeholder="ابحث بالهاتف أو الاسم..." />
             <div class="seg grid4">
-              <button type="button" class="ad-uflt active" onclick="setAdminUserFilter('all',this)">الكل</button>
-              <button type="button" class="ad-uflt" onclick="setAdminUserFilter('sub',this)">مشترك</button>
-              <button type="button" class="ad-uflt" onclick="setAdminUserFilter('unsub',this)">غير مشترك</button>
-              <button type="button" class="ad-uflt" onclick="setAdminUserFilter('banned',this)">محظور</button>
+              <button type="button" class="ad-uflt active" data-auflt="all">الكل</button>
+              <button type="button" class="ad-uflt" data-auflt="sub">مشترك</button>
+              <button type="button" class="ad-uflt" data-auflt="unsub">غير مشترك</button>
+              <button type="button" class="ad-uflt" data-auflt="banned">محظور</button>
             </div>
             <div id="ad-users-list" class="stack"></div>
           </div>
@@ -323,54 +327,54 @@
               <input id="ad-nt-title" type="text" class="inp" placeholder="عنوان الإشعار" />
               <textarea id="ad-nt-body" rows="3" class="inp" placeholder="نص الرسالة..."></textarea>
               <select id="ad-nt-target" class="inp"><option value="all">لجميع الأعضاء</option><option value="sub">للمشتركين فقط</option><option value="unsub">لغير المشتركين فقط</option></select>
-              <button type="button" onclick="adminSendNotice()" class="btn btn-primary full">إرسال الإشعار</button>
+              <button type="button" id="ad-send-nt" class="btn btn-primary full">إرسال الإشعار</button>
             </div>
             <div class="glass p12 stack">
               <div class="xs b em">توزيع أرباح 12:00 ليلاً</div>
-              <button type="button" onclick="adminRunPayouts()" class="btn btn-ok full">تشغيل توزيع الأرباح الآن</button>
+              <button type="button" id="ad-run-pay" class="btn btn-ok full">تشغيل توزيع الأرباح الآن</button>
             </div>
           </div>
         </section>
 
         <nav class="nav">
-          <button type="button" id="nav-home" class="active" onclick="openTab('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
-          <button type="button" id="nav-packages" onclick="openTab('packages')"><i class="fa-solid fa-robot"></i><span>الباقات</span></button>
-          <button type="button" id="nav-wallet" onclick="openWallet('deposit')"><i class="fa-solid fa-wallet"></i><span>إيداع/سحب</span></button>
-          <button type="button" id="nav-history" onclick="openTab('history')"><i class="fa-solid fa-receipt"></i><span>السجل</span></button>
-          <button type="button" id="nav-account" onclick="openTab('account')"><i class="fa-solid fa-user"></i><span>الحساب</span></button>
+          <button type="button" id="nav-home" class="active" data-tab="home"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+          <button type="button" id="nav-packages" data-tab="packages"><i class="fa-solid fa-robot"></i><span>الباقات</span></button>
+          <button type="button" id="nav-wallet" data-wallet="deposit"><i class="fa-solid fa-wallet"></i><span>إيداع/سحب</span></button>
+          <button type="button" id="nav-history" data-tab="history"><i class="fa-solid fa-receipt"></i><span>السجل</span></button>
+          <button type="button" id="nav-account" data-tab="account"><i class="fa-solid fa-user"></i><span>الحساب</span></button>
         </nav>
       </div>
     </main>
 
-    <div id="ad-bal-modal" class="modal hidden" onclick="closeModal('ad-bal-modal')">
-      <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="modal-head"><span class="xs b sky">شحن / خصم رصيد</span><button type="button" onclick="closeModal('ad-bal-modal')" class="btn btn-dark btn-sm">✕</button></div>
+    <div id="ad-bal-modal" class="modal hidden" data-close="ad-bal-modal">
+      <div class="modal-box">
+        <div class="modal-head"><span class="xs b sky">شحن / خصم رصيد</span><button type="button" data-close="ad-bal-modal" class="btn btn-dark btn-sm">✕</button></div>
         <div class="modal-body stack">
           <div id="ad-bal-user" class="xs muted"></div>
           <input id="ad-bal-amt" type="number" class="inp" placeholder="المبلغ بالدينار العراقي" />
           <input id="ad-bal-reason" type="text" class="inp" placeholder="السبب (اختياري)" />
-          <div class="grid2"><button type="button" onclick="submitAdminBalance(1)" class="btn btn-ok">شحن (+)</button><button type="button" onclick="submitAdminBalance(-1)" class="btn btn-red">خصم (-)</button></div>
+          <div class="grid2"><button type="button" id="ad-bal-plus" class="btn btn-ok">شحن (+)</button><button type="button" id="ad-bal-minus" class="btn btn-red">خصم (-)</button></div>
         </div>
       </div>
     </div>
 
-    <div id="receipt-modal" class="modal hidden" onclick="closeModal('receipt-modal')">
-      <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="modal-head"><span class="xs b em">صورة وصل الحوالة</span><button type="button" onclick="closeModal('receipt-modal')" class="btn btn-dark btn-sm">✕</button></div>
+    <div id="receipt-modal" class="modal hidden" data-close="receipt-modal">
+      <div class="modal-box">
+        <div class="modal-head"><span class="xs b em">صورة وصل الحوالة</span><button type="button" data-close="receipt-modal" class="btn btn-dark btn-sm">✕</button></div>
         <div class="modal-body tc"><img id="receipt-modal-img" src="" alt="وصل" style="width:100%;max-height:360px;object-fit:contain;border-radius:12px" /></div>
       </div>
     </div>
 
-    <div id="qr-modal" class="modal hidden" onclick="closeModal('qr-modal')">
-      <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="modal-head"><span class="xs b em">باركود زين كاش</span><button type="button" onclick="closeModal('qr-modal')" class="btn btn-dark btn-sm">✕</button></div>
+    <div id="qr-modal" class="modal hidden" data-close="qr-modal">
+      <div class="modal-box">
+        <div class="modal-head"><span class="xs b em">باركود زين كاش</span><button type="button" data-close="qr-modal" class="btn btn-dark btn-sm">✕</button></div>
         <div class="modal-body tc"><img src="qwer11.jpg" alt="باركود" style="width:100%;max-height:300px;object-fit:contain;background:#fff;padding:8px;border-radius:14px" /></div>
       </div>
     </div>
 
-    <div id="notices-modal" class="modal hidden" onclick="closeModal('notices-modal')">
-      <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="modal-head"><span class="xs b">مركز إشعارات SOV</span><button type="button" onclick="closeModal('notices-modal')" class="btn btn-dark btn-sm">✕</button></div>
+    <div id="notices-modal" class="modal hidden" data-close="notices-modal">
+      <div class="modal-box">
+        <div class="modal-head"><span class="xs b">مركز إشعارات SOV</span><button type="button" data-close="notices-modal" class="btn btn-dark btn-sm">✕</button></div>
         <div id="notices-modal-list" class="modal-body stack"></div>
       </div>
     </div>
@@ -457,7 +461,7 @@
       setTxt('auth-submit-btn', isReg ? 'إنشاء الحساب والدخول' : 'دخول إلى المنصة');
     }
 
-    async function submitAuth() {
+    window.submitAuth = async function submitAuth() {
       const phone = ($('auth-phone').value || '').replace(/\D/g, '');
       const pass = ($('auth-pass').value || '').trim();
       const name = ($('auth-name').value || '').trim();
@@ -501,7 +505,7 @@
       } finally {
         btn.disabled = false; setAuthMode(authMode);
       }
-    }
+    };
 
     async function onSessionReady(session) {
       if (!session || !session.user) {
@@ -650,8 +654,6 @@
       setWalletType(walletType);
     }
 
-    function openQrModal() { $('qr-modal').classList.remove('hidden'); }
-
     function handleReceiptChange(input) {
       const file = input.files && input.files[0], prev = $('receipt-preview');
       if (!file) { receiptFile = null; setTxt('receipt-label', 'إرفاق صورة الحوالة المالية (مطلوبة)'); prev.classList.add('hidden'); return; }
@@ -682,4 +684,13 @@
       try {
         if (walletType === 'deposit') {
           if (!receiptFile) throw new Error('أرفق صورة الحوالة أولاً');
-          const path = currentUser.id + '/' + Date.now() + '_' + receiptFile.name.
+          const path = currentUser.id + '/' + Date.now() + '_' + receiptFile.name.replace(/[^a-zA-Z0-9._-]/g, '');
+          const up = await sb.storage.from('receipts').upload(path, receiptFile);
+          if (up.error) throw up.error;
+          const ins = await sb.from('wallet_requests').insert({ user_id: currentUser.id, req_type: 'deposit', method: paymentMethod, phone, amount, fee: 0, net_amount: amount, receipt_path: path, status: 'pending' });
+          if (ins.error) throw ins.error;
+          const msg = 'السلام عليكم قسم دعم منصة SOV،\nالعضو صاحب رقم الهاتف (' + phone + ') يريد شحن رصيده بقيمة ' + amount.toLocaleString('en-US') + ' دينار عراقي عبر (' + paymentMethod + ').';
+          copyText(msg, '');
+          $('w-amount').value = ''; $('w-receipt').value = ''; handleReceiptChange({ files: [] });
+          await loadUserData();
+          window.location.href = 'https://t.me/SOV_Support?tex
