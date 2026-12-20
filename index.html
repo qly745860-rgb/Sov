@@ -530,4 +530,41 @@ on('img-qr-open','click',function(){$('qr-modal').classList.remove('hidden');});
 on('w-receipt','change',function(e){rFile=(e.target.files&&e.target.files[0])||null;if(!rFile)return;txt('receipt-label','تم إرفاق: '+rFile.name);var fr=new FileReader();fr.onload=function(ev){$('receipt-preview').src=ev.target.result;$('receipt-preview').classList.remove('hidden');};fr.readAsDataURL(rFile);});
 on('ad-refresh','click',loadAdmin);on('ad-search','input',renderAdminUsers);
 on('ad-bal-plus','click',async function(){var a=parseInt($('ad-bal-amt').value,10);if(!a)return;var r=await sb.rpc('admin_adjust_balance',{p_user_id:selUid,p_delta:a,p_reason:$('ad-bal-reason').value});if(r.error)return notify(r.error.message,true);$('ad-bal-modal').classList.add('hidden');notify('تم الشحن');loadAdmin();loadMe();});
-on('ad-bal-minus','click',async function(){var a=parseInt($('ad-bal
+on('ad-bal-minus','click',async function(){var a=parseInt($('ad-bal-amt').value,10);if(!a)return;var r=await sb.rpc('admin_adjust_balance',{p_user_id:selUid,p_delta:-a,p_reason:$('ad-bal-reason').value});if(r.error)return notify(r.error.message,true);$('ad-bal-modal').classList.add('hidden');notify('تم الخصم');loadAdmin();loadMe();});
+on('ad-send-nt','click',async function(){var t=($('ad-nt-title').value||'').trim(),b=($('ad-nt-body').value||'').trim();if(!t||!b)return notify('أدخل العنوان والنص',true);var r=await sb.rpc('admin_send_notice',{p_title:t,p_body:b,p_target:$('ad-nt-target').value});if(r.error)return notify(r.error.message,true);$('ad-nt-title').value='';$('ad-nt-body').value='';notify('تم إرسال الإشعار');loadMe();});
+on('ad-run-pay','click',async function(){var r=await sb.rpc('run_daily_payouts_baghdad');if(r.error)return notify(r.error.message,true);notify('تم التوزيع لـ '+(r.data||0)+' اشتراك');loadAdmin();loadMe();});
+
+document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){openTab(b.dataset.tab);});});
+document.querySelectorAll('[data-wallet]').forEach(function(b){b.addEventListener('click',function(){openTab('wallet');setWType(b.dataset.wallet);});});
+document.querySelectorAll('[data-pay]').forEach(function(b){b.addEventListener('click',function(){var m=b.dataset.pay;if(m==='OKX')return notify('OKX قيد الصيانة حالياً',true);payM=m;$('pay-sq').classList.toggle('pay-active',m==='سوبر كي');$('pay-zc').classList.toggle('pay-active',m==='زين كاش');setWType(wType);});});
+document.querySelectorAll('.h-flt').forEach(function(b){b.addEventListener('click',function(){hFlt=b.dataset.hf;document.querySelectorAll('.h-flt').forEach(function(x){x.classList.remove('active');});b.classList.add('active');renderHistory();});});
+document.querySelectorAll('[data-adsec]').forEach(function(b){b.addEventListener('click',function(){['reqs','users','tools'].forEach(function(k){$('ad-sec-'+k).classList.toggle('active',k===b.dataset.adsec);$('ad-panel-'+k).classList.toggle('hidden',k!==b.dataset.adsec);});});});
+document.querySelectorAll('.ad-uflt').forEach(function(b){b.addEventListener('click',function(){adFlt=b.dataset.uf;document.querySelectorAll('.ad-uflt').forEach(function(x){x.classList.remove('active');});b.classList.add('active');renderAdminUsers();});});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.close).classList.add('hidden');});});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.add('hidden');});});
+
+on('packages-grid','click',async function(e){var b=e.target.closest('[data-pid]');if(!b)return;var p=PKGS.find(function(x){return x.id===Number(b.dataset.pid);});if(!p)return;var r=await sb.rpc('buy_robot_secure',{p_name:p.n,p_price:p.p,p_daily:p.d});if(r.error)return notify(r.error.message,true);await loadMe();notify('تم شراء '+p.n);});
+on('ad-panel-reqs','click',async function(e){var rec=e.target.closest('.ad-rec');if(rec){var u=await sb.storage.from('receipts').createSignedUrl(rec.dataset.rec,300);if(u.data){$('receipt-modal-img').src=u.data.signedUrl;$('receipt-modal').classList.remove('hidden');}return;}var act=e.target.closest('.ad-act');if(!act)return;var r=await sb.rpc('admin_handle_request',{p_req_id:act.dataset.id,p_action:act.dataset.a});if(r.error)return notify(r.error.message,true);notify('تم التحديث');loadAdmin();loadMe();});
+on('ad-users-list','click',async function(e){var bl=e.target.closest('.ad-bal');if(bl){selUid=bl.dataset.uid;txt('ad-bal-user',bl.dataset.lbl);$('ad-bal-amt').value='';$('ad-bal-reason').value='';$('ad-bal-modal').classList.remove('hidden');return;}var bn=e.target.closest('.ad-ban');if(!bn)return;var r=await sb.rpc('admin_toggle_ban',{p_user_id:bn.dataset.uid,p_banned:bn.dataset.ban==='true'});if(r.error)return notify(r.error.message,true);notify('تم تحديث الحظر');loadAdmin();});
+
+$('packages-grid').innerHTML=PKGS.map(function(p){return '<div class="glass p10 stack" style="gap:6px"><div class="row"><span class="xs b">'+p.n+'</span><span class="xxs b em">90 يوم</span></div><div class="sm b sky">'+fmt(p.p)+'</div><div class="xxs muted">الربح اليومي: <b class="em">'+fmt(p.d)+'</b></div><div class="xxs muted">إجمالي الأرباح: <b class="amb">'+fmt(p.d*90)+'</b></div><button type="button" data-pid="'+p.id+'" class="btn btn-primary btn-sm full">شراء الروبوت</button></div>';}).join('');
+var bi=0,bl=['1797742968558.PNG?v=15','1797742968558.jpg?v=15','1797742968558.jpeg?v=15'];
+$('banner-img').onerror=function(){if(bi<bl.length)this.src=bl[bi++];else{this.style.display='none';$('banner-fallback').classList.remove('hidden');}};
+$('img-sq').onerror=function(){this.onerror=null;this.src='benqa.jpg';};
+$('img-zc').onerror=function(){this.onerror=null;this.src='unnamed.jpg';};
+
+drawChart();renderMkts();setWType('deposit');tickTimer();
+txt('live-payout-text',PAYOUTS[0]);
+setInterval(tickMkts,2800);
+setInterval(function(){pIdx++;txt('live-payout-text',PAYOUTS[pIdx%PAYOUTS.length]);},4500);
+setInterval(tickTimer,1000);
+
+window.__SOV_OK=true;
+(async function(){
+  var rem=true;try{rem=localStorage.getItem('sov_rem')!=='0';var ph=localStorage.getItem('sov_ph');if(ph)$('auth-phone').value=ph;$('auth-remember').checked=rem;}catch(e){}
+  if(initSb(rem)){try{var s=await sb.auth.getSession();if(s.data&&s.data.session)await onSession(s.data.session);}catch(e){}}
+})();
+})();
+</script>
+</body>
+</html>
