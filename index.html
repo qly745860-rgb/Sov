@@ -377,9 +377,9 @@
   </div>
 
   <script>
-    // ==================== إعدادات Supabase ====================
+    // ==================== إعدادات Supabase (جاهزة ومربوطة) ====================
     const SUPABASE_URL      = 'https://kzjevcrhijoyhbrmowls.supabase.co';
-    const SUPABASE_ANON_KEY = 'YOUR_ANON_PUBLIC_KEY_HERE';
+    const SUPABASE_ANON_KEY = 'sb_publishable__Yo767qTogDtPkvF2CO-Jg_Sl3Z1W8L';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const ADMIN_PHONE = '07700000000';
@@ -413,15 +413,29 @@
     let activeVipNoticeId = null, noticeTarget = 'all';
     const fmt = (n) => `${Number(n || 0).toLocaleString('en-US')} د.ع`;
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const phoneToEmail = (ph) => `${String(ph).replace(/\D/g, '')}@sov.app`;
+    const normalizePhone = (ph) => String(ph || '')
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/\D/g, '');
+    const phoneToEmail = (ph) => `${normalizePhone(ph)}@sov.app`;
     const genRefCode = () => 'SOV-' + Math.floor(10000 + Math.random() * 90000);
     const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {} };
+
+    function translateAuthErr(msg) {
+      const m = String(msg || '').toLowerCase();
+      if (m.includes('already registered')) return 'رقم الهاتف مسجل مسبقاً — جرّب تسجيل الدخول';
+      if (m.includes('invalid login credentials')) return 'رقم الهاتف أو كلمة المرور غير صحيحة';
+      if (m.includes('email not confirmed')) return 'يرجى إيقاف خيار Confirm email من إعدادات Supabase';
+      if (m.includes('rate limit')) return 'تم إرسال عدة محاولات، انتظر دقيقة وحاول مجدداً';
+      if (m.includes('password')) return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+      return msg || 'حدث خطأ أثناء الاتصال بالسيرفر';
+    }
 
     function showBar(id, msg, isError = false) {
       const bar = document.getElementById(id); if (!bar) return;
       bar.textContent = msg;
       bar.className = `shrink-0 text-white text-xs font-bold text-center py-1.5 px-3 ${isError ? 'bg-red-600/95' : 'bg-emerald-600/95'}`;
-      clearTimeout(bar._t); bar._t = setTimeout(() => bar.classList.add('hidden'), 3200);
+      clearTimeout(bar._t); bar._t = setTimeout(() => bar.classList.add('hidden'), 3500);
     }
     const notify = (m, e = false) => showBar('status-bar', m, e);
 
@@ -449,34 +463,37 @@
 
     async function loadUserProfile(userId) {
       const { data: prof } = await sb.from('profiles').select('*').eq('id', userId).maybeSingle();
-      if (!prof) return;
+      if (!prof) return false;
       const { count } = await sb.from('referrals').select('*', { count: 'exact', head: true }).eq('inviter_id', userId);
       state.user = { name: prof.full_name, phone: prof.phone, refCode: prof.referral_code, refCount: count || 0 };
       state.balance = Number(prof.balance || 0);
       state.profit = Number(prof.profit || 0);
       state.totalDeposits = Number(prof.total_deposits || 0);
       state.totalWithdraws = Number(prof.total_withdraws || 0);
+      return true;
     }
 
     async function handleLogin(e) {
       e.preventDefault();
-      const phone = document.getElementById('login-phone').value.trim();
+      const rawPhone = document.getElementById('login-phone').value.trim();
+      const phone = normalizePhone(rawPhone);
       const pass  = document.getElementById('login-pass').value;
-      if (!phone || !pass) return showBar('auth-bar', 'أدخل رقم الهاتف وكلمة المرور', true);
+      if (!rawPhone || !pass) return showBar('auth-bar', 'أدخل رقم الهاتف وكلمة المرور', true);
 
-      if ((phone === ADMIN_PHONE || phone === 'رقم الهاتف') && pass === ADMIN_PASS) {
+      if ((phone === ADMIN_PHONE || rawPhone === 'رقم الهاتف') && pass === ADMIN_PASS) {
         switchMode('admin'); openAdmTab('reqs'); showBar('adm-bar', 'أهلاً بك في لوحة الأدمن'); return;
       }
+      if (phone.length < 7) return showBar('auth-bar', 'أدخل رقم هاتف صحيح', true);
 
       const btn = document.getElementById('btn-login-submit');
       btn.disabled = true; btn.textContent = 'جاري الدخول...';
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email: phoneToEmail(phone), password: pass });
-        if (error) return showBar('auth-bar', 'رقم الهاتف أو كلمة المرور غير صحيحة', true);
+        if (error) return showBar('auth-bar', translateAuthErr(error.message), true);
         await loadUserProfile(data.user.id);
         switchMode('app'); openTab('home'); notify('تم تسجيل الدخول بنجاح'); checkUnreadNotice();
       } catch (err) {
-        showBar('auth-bar', 'تعذر الاتصال بالسيرفر — تأكد من مفتاح Supabase', true);
+        showBar('auth-bar', 'تعذر الاتصال بالسيرفر', true);
       } finally {
         btn.disabled = false; btn.textContent = 'تسجيل الدخول';
       }
@@ -485,21 +502,25 @@
     async function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
-      const phone = document.getElementById('reg-phone').value.trim();
+      const phone = normalizePhone(document.getElementById('reg-phone').value.trim());
       const p1 = document.getElementById('reg-pass').value;
       const p2 = document.getElementById('reg-pass2').value;
       const refInput = document.getElementById('reg-ref').value.trim().toUpperCase();
 
       if (!name || !phone || !p1 || !p2) return showBar('auth-bar', 'يرجى ملء جميع الحقول المطلوبة', true);
+      if (phone.length < 7) return showBar('auth-bar', 'أدخل رقم هاتف صحيح', true);
       if (p1.length < 6) return showBar('auth-bar', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل', true);
       if (p1 !== p2) return showBar('auth-bar', 'كلمتا المرور غير متطابقتين', true);
+      if (phone === ADMIN_PHONE) return showBar('auth-bar', 'هذا الرقم محجوز', true);
 
       const btn = document.getElementById('btn-reg-submit');
       btn.disabled = true; btn.textContent = 'جاري إنشاء الحساب...';
       try {
         const { data, error } = await sb.auth.signUp({ email: phoneToEmail(phone), password: p1 });
-        if (error) return showBar('auth-bar', error.message || 'تعذر إنشاء الحساب', true);
-        if (!data.user) return showBar('auth-bar', 'تحقق من إيقاف تأكيد البريد في Supabase', true);
+        if (error) return showBar('auth-bar', translateAuthErr(error.message), true);
+        if (!data.user || !data.session) {
+          return showBar('auth-bar', 'تم تسجيل الحساب، لكن يجب إيقاف خيار Confirm email في Supabase ليتم الدخول مباشرةً', true);
+        }
 
         const myCode = genRefCode();
         let inviter = null;
@@ -509,19 +530,33 @@
         }
 
         const { error: pErr } = await sb.from('profiles').insert({
-          id: data.user.id, full_name: name, phone, referral_code: myCode, referred_by: inviter ? inviter.referral_code : null
+          id: data.user.id,
+          full_name: name,
+          phone,
+          referral_code: myCode,
+          referred_by: inviter ? inviter.referral_code : (refInput || null)
         });
-        if (pErr) return showBar('auth-bar', 'الرقم مسجل مسبقاً أو تحقق من سياسات RLS', true);
+        if (pErr) return showBar('auth-bar', 'الرقم مسجل مسبقاً أو حدث خطأ في حفظ البيانات', true);
 
         if (inviter) {
-          await sb.from('referrals').insert({ inviter_id: inviter.id, invited_id: data.user.id, referral_code: inviter.referral_code });
+          await sb.from('referrals').insert({
+            inviter_id: inviter.id,
+            invited_id: data.user.id,
+            referral_code: inviter.referral_code
+          });
         }
 
         state.user = { name, phone, refCode: myCode, refCount: 0 };
         state.balance = 0; state.profit = 0; state.totalDeposits = 0; state.totalWithdraws = 0;
+        document.getElementById('reg-name').value = '';
+        document.getElementById('reg-phone').value = '';
+        document.getElementById('reg-pass').value = '';
+        document.getElementById('reg-pass2').value = '';
+        document.getElementById('reg-ref').value = '';
+
         switchMode('app'); openTab('home'); notify(`تم إنشاء حسابك! كود دعوتك: ${myCode}`); checkUnreadNotice();
       } catch (err) {
-        showBar('auth-bar', 'تعذر الاتصال بالسيرفر — تأكد من مفتاح Supabase', true);
+        showBar('auth-bar', 'تعذر الاتصال بالسيرفر', true);
       } finally {
         btn.disabled = false; btn.textContent = 'إنشاء الحساب';
       }
@@ -530,6 +565,17 @@
     async function handleLogout() {
       try { await sb.auth.signOut(); } catch (e) {}
       document.getElementById('login-pass').value = '';
+      switchMode('auth'); toggleAuth('login');
+    }
+
+    async function initAuth() {
+      try {
+        const { data } = await sb.auth.getSession();
+        if (data && data.session && data.session.user) {
+          const ok = await loadUserProfile(data.session.user.id);
+          if (ok) { switchMode('app'); openTab('home'); checkUnreadNotice(); return; }
+        }
+      } catch (e) {}
       switchMode('auth'); toggleAuth('login');
     }
 
@@ -644,26 +690,4 @@
       document.getElementById('adm-subs-cnt').textContent=state.activeRobots.length;
       document.getElementById('adm-pending').textContent=db.pendingRequests.length;
       document.getElementById('admin-requests').innerHTML=db.pendingRequests.length?db.pendingRequests.slice(0,4).map(r=>`<div class="glass rounded-xl p-3 flex justify-between gap-2"><div><p class="text-xs font-bold ${r.type==='deposit'?'text-emerald-400':'text-purple-300'}">${r.type==='deposit'?'طلب إيداع':'طلب سحب'} — ${esc(r.method)}</p><p class="text-[11px] font-extrabold text-white">${fmt(r.amount)}</p><p class="text-[10px] text-slate-400">${esc(r.target)}</p></div><div class="flex gap-1.5"><button onclick="processReq(${r.id},true)" class="bg-emerald-600 px-2.5 py-1.5 rounded-lg text-[11px] font-bold">قبول</button><button onclick="processReq(${r.id},false)" class="bg-red-600/80 px-2.5 py-1.5 rounded-lg text-[11px] font-bold">رفض</button></div></div>`).join(''):`<div class="glass rounded-2xl p-6 text-center text-xs text-slate-400">لا توجد طلبات معلقة</div>`;
-      document.getElementById('admin-notices-list').innerHTML=db.notices.slice(0,2).map(n=>`<div class="sov-notice rounded-xl px-3 py-2 flex justify-between items-center gap-2"><div class="min-w-0"><p class="text-[10px] text-sky-300 font-bold">${targetName(n.target)} • ${esc(n.date)}</p><p class="text-xs font-extrabold truncate">${esc(n.title)}</p></div><button onclick="deleteAdminNotice('${n.id}')" class="text-red-300 text-[11px] font-bold shrink-0">حذف</button></div>`).join('');
-    }
-    function renderAll() {
-      document.getElementById('ui-username').textContent=state.user.name;
-      document.getElementById('acc-name').textContent=state.user.name;
-      document.getElementById('acc-phone').textContent=state.user.phone;
-      document.getElementById('acc-ref-code').textContent=state.user.refCode;
-      document.getElementById('acc-ref-count').textContent=state.user.refCount;
-      document.getElementById('ui-robots-count').textContent=state.activeRobots.length;
-      document.getElementById('ui-balance').textContent=state.hideBalance?'•••••• د.ع':fmt(state.balance);
-      document.getElementById('wallet-bal-mini').textContent=fmt(state.balance);
-      document.getElementById('ui-profit').textContent=fmt(state.profit);
-      document.getElementById('ui-deposits').textContent=fmt(state.totalDeposits);
-      document.getElementById('ui-withdraws').textContent=fmt(state.totalWithdraws);
-      const unread=getUserNotices().filter(n=>!db.readNoticeIds.includes(n.id)).length;
-      const b=document.getElementById('notice-badge'); b.textContent=unread; b.classList.toggle('hidden',unread===0);
-      updateCompanyAddr(); renderHistory(); renderAdmin();
-    }
-
-    renderPackages(); updateFeePreview(); renderAll(); switchMode('auth'); toggleAuth('login');
-  </script>
-</body>
-</html>
+      document.getElementById('admin-notices-list').innerHTML=db.notices.slice(0,2).map(n=>`<div class="sov-notice rounded-xl px-3 py-2 flex justify-between items-center gap-2"><div class="min-w-0"><p class="text-[10px] text-sky-300 font-bold">${targetName(n.target)} • ${esc(n.date)}</p><p class="text-xs font-extrabold truncate">${esc(n.title)}</p></div><button onclick="deleteAdminNotice('${
