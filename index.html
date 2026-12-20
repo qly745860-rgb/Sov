@@ -34,11 +34,13 @@
     .xs{font-size:11px}.xxs{font-size:10px}.sm{font-size:13px}.xl{font-size:24px}.b{font-weight:800}
     .p10{padding:10px}.p12{padding:12px}.mt4{margin-top:4px}
 
-    /* البانر العلوي الفخم شبه الشفاف (يظهر في الرئيسية فقط) */
-    .top-banner{position:relative;width:100%;height:112px;flex-shrink:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(56,189,248,.22) 0%,rgba(15,23,42,.75) 55%,#070d1f 100%);border-bottom:1px solid rgba(56,189,248,.16)}
-    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.82) 0%,rgba(7,13,31,.06) 26%,rgba(7,13,31,.08) 70%,rgba(7,13,31,.96) 100%)}
-    .top-banner::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,31,.72) 0%,transparent 16%,transparent 84%,rgba(7,13,31,.72) 100%)}
-    .top-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.64;filter:contrast(1.06) saturate(1.12);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.04) 0%,rgba(0,0,0,.94) 24%,rgba(0,0,0,.94) 72%,rgba(0,0,0,.04) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.04) 0%,rgba(0,0,0,.94) 24%,rgba(0,0,0,.94) 72%,rgba(0,0,0,.04) 100%)}
+    /* البانر العلوي الفخم شبه الشفاف (في الرئيسية فقط) */
+    .top-banner{position:relative;width:100%;height:118px;flex-shrink:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(56,189,248,.22) 0%,rgba(15,23,42,.82) 60%,#070d1f 100%);border-bottom:1px solid rgba(56,189,248,.2)}
+    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.65) 0%,rgba(7,13,31,.03) 24%,rgba(7,13,31,.06) 74%,rgba(7,13,31,.92) 100%)}
+    .top-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.84;filter:contrast(1.06) saturate(1.12);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.12) 0%,rgba(0,0,0,1) 20%,rgba(0,0,0,1) 76%,rgba(0,0,0,.08) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.12) 0%,rgba(0,0,0,1) 20%,rgba(0,0,0,1) 76%,rgba(0,0,0,.08) 100%)}
+    .banner-fallback{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(250,204,21,.22),rgba(37,99,235,.22) 48%,rgba(7,13,31,.96) 85%)}
+    .bf-title{font-size:34px;font-weight:900;letter-spacing:6px;direction:ltr;background:linear-gradient(135deg,#fef08a,#f59e0b 55%,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 16px rgba(245,158,11,.35))}
+    .bf-sub{font-size:10px;font-weight:800;letter-spacing:3px;color:rgba(186,230,253,.8);margin-top:2px;direction:ltr}
 
     .balance-card{background:linear-gradient(135deg,#1d4ed8,#2563eb 52%,#312e81);border:1px solid rgba(125,211,252,.35);border-radius:18px;padding:15px 16px;box-shadow:0 12px 26px rgba(37,99,235,.4)}
     .midnight-card{background:linear-gradient(135deg,rgba(6,78,59,.62),rgba(15,23,42,.95) 55%,rgba(30,58,138,.55));border:1px solid rgba(52,211,153,.48);border-radius:16px;padding:11px 12px}
@@ -59,17 +61,15 @@
     .m-badge{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
     .m-up{background:rgba(16,185,129,.18);color:#34d399}.m-dn{background:rgba(239,68,68,.18);color:#f87171}
 
-    /* بطاقات وصور طرق الدفع الفخمة */
-    .pay-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(7,12,28,.98));border:1px solid rgba(59,130,246,.3);border-radius:16px;padding:10px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;font-weight:800;box-shadow:0 8px 18px rgba(2,6,23,.55);transition:transform .12s,border-color .15s,box-shadow .15s}
-    .pay-card:active{transform:scale(.96)}
+    .pay-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(7,12,28,.98));border:1px solid rgba(59,130,246,.3);border-radius:16px;padding:10px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;font-weight:800;box-shadow:0 8px 18px rgba(2,6,23,.55)}
     .pay-active{border-color:#38bdf8!important;background:linear-gradient(180deg,rgba(37,99,235,.32),rgba(11,20,44,.98))!important;box-shadow:0 0 0 1px #38bdf8,0 10px 22px rgba(37,99,235,.34)}
     .pay-disabled{border-color:rgba(245,158,11,.7)!important}
-    .pay-check{display:none;position:absolute;top:5px;left:5px;z-index:10;width:17px;height:17px;border-radius:999px;background:#38bdf8;color:#020617;font-size:9px;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(56,189,248,.6)}
+    .pay-check{display:none;position:absolute;top:5px;left:5px;z-index:10;width:17px;height:17px;border-radius:999px;background:#38bdf8;color:#020617;font-size:9px;align-items:center;justify-content:center}
     .pay-active .pay-check{display:flex}
 
     .pay-logo-frame{width:54px;height:54px;border-radius:15px;padding:2px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.55)}
-    .pay-logo-qi{background:linear-gradient(135deg,#ffd100,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.42)}
-    .pay-logo-zc{background:linear-gradient(135deg,#ec008c,#00c6ff,#10b981);box-shadow:0 6px 18px rgba(236,0,140,.35)}
+    .pay-logo-qi{background:linear-gradient(135deg,#ffd100,#2563eb)}
+    .pay-logo-zc{background:linear-gradient(135deg,#ec008c,#00c6ff,#10b981)}
     .pay-logo-img{width:100%;height:100%;border-radius:13px;object-fit:cover;display:block;background:#0b1329}
 
     .okx-maint-overlay{position:absolute;inset:0;z-index:20;background:rgba(2,6,23,.62);display:flex;align-items:center;justify-content:center}
@@ -106,9 +106,13 @@
     <main class="frame">
       <div id="status-bar" class="bar hidden"></div>
 
-      <!-- الصورة العلوية الجديدة الفخمة وشبه الشفافة (تظهر في الرئيسية فقط) -->
+      <!-- البانر العلوي الشفاف مع بحث تلقائي عن الصورة وبانر بديل فخم -->
       <div id="home-top-banner" class="top-banner">
-        <img src="1797742968558.png" alt="SOV Platform" onerror="this.style.opacity='0.08'" />
+        <img id="banner-img" src="1797742968558.png" alt="" onerror="tryNextBanner(this)" />
+        <div id="banner-fallback" class="banner-fallback hidden">
+          <div class="bf-title">SOV</div>
+          <div class="bf-sub">SOV PLATFORM</div>
+        </div>
       </div>
 
       <!-- الرئيسية -->
@@ -140,7 +144,6 @@
           </div>
         </div>
 
-        <!-- شريط السحوبات المباشرة (200 اسم متغير) -->
         <div class="payout-ticker">
           <span class="live-dot"></span>
           <i class="fa-solid fa-money-bill-trend-up em"></i>
@@ -195,25 +198,22 @@
         </div>
 
         <div class="grid3">
-          <!-- سوبر كي (الصورة الجديدة benqa.jpeg بإطار فخم) -->
           <button type="button" id="pay-sq" class="pay-card pay-active" onclick="selectPay('سوبر كي')">
             <span class="pay-check"><i class="fa-solid fa-check"></i></span>
             <div class="pay-logo-frame pay-logo-qi">
-              <img src="benqa.jpeg" alt="سوبر كي" class="pay-logo-img" />
+              <img src="benqa.jpeg" alt="سوبر كي" class="pay-logo-img" onerror="tryAltImg(this,['benqa.jpg','benqa.png','benqa.JPEG'])" />
             </div>
             <span>سوبر كي</span>
           </button>
 
-          <!-- زين كاش (الصورة الجديدة unnamed.png بإطار فخم) -->
           <button type="button" id="pay-zc" class="pay-card" onclick="selectPay('زين كاش')">
             <span class="pay-check"><i class="fa-solid fa-check"></i></span>
             <div class="pay-logo-frame pay-logo-zc">
-              <img src="unnamed.png" alt="زين كاش" class="pay-logo-img" />
+              <img src="unnamed.png" alt="زين كاش" class="pay-logo-img" onerror="tryAltImg(this,['unnamed.PNG','unnamed.jpg','unnamed.jpeg'])" />
             </div>
             <span>زين كاش</span>
           </button>
 
-          <!-- OKX قيد الصيانة -->
           <button type="button" id="pay-okx" class="pay-card pay-disabled" onclick="selectPay('OKX')">
             <div class="pay-logo-frame" style="background:#1e293b">
               <svg width="46" height="46" viewBox="0 0 64 64" style="opacity:.35"><rect width="64" height="64" rx="13" fill="#000"/><rect x="14" y="14" width="11" height="11" rx="2" fill="#fff"/><rect x="39" y="14" width="11" height="11" rx="2" fill="#fff"/><rect x="26.5" y="26.5" width="11" height="11" rx="2" fill="#fff"/><rect x="14" y="39" width="11" height="11" rx="2" fill="#fff"/><rect x="39" y="39" width="11" height="11" rx="2" fill="#fff"/></svg>
@@ -350,7 +350,30 @@
       if (bar) { bar.textContent = 'خطأ برمجي: ' + msg; bar.className = 'bar bar-err'; }
     };
 
-    var DB_KEY = 'sov_direct_v6';
+    var BANNER_FILES = ['1797742968558.png','1797742968558.PNG','1797742968558.jpg','1797742968558.JPG','1797742968558.jpeg','1797742968558.webp','images/1797742968558.png','ppjjyyvvss.png'];
+    var bannerIdx = 0;
+    function tryNextBanner(img) {
+      bannerIdx++;
+      if (bannerIdx < BANNER_FILES.length) {
+        img.src = BANNER_FILES[bannerIdx];
+      } else {
+        img.style.display = 'none';
+        var fb = document.getElementById('banner-fallback');
+        if (fb) fb.classList.remove('hidden');
+      }
+    }
+
+    function tryAltImg(img, list) {
+      var i = parseInt(img.getAttribute('data-try') || '0', 10);
+      if (i < list.length) {
+        img.setAttribute('data-try', String(i + 1));
+        img.src = list[i];
+      } else {
+        img.onerror = null;
+      }
+    }
+
+    var DB_KEY = 'sov_direct_v7';
     var IRAQ_OFFSET = 10800000;
     var DAY_MS = 86400000;
     var PACKAGES = [
@@ -370,7 +393,6 @@
       { sym: 'SOL',  name: 'سولانا',     price: 214.30,   dec: 2, pct: 2.31,  step: 0.8 }
     ];
 
-    // توليد 200 اسم متغير لسحوبات الأعضاء بشكل واقعي وعشوائي
     var MALE_NAMES = 'علي|حسين|مصطفى|أحمد|محمد|كرار|سجاد|حيدر|عباس|مرتضى|حسن|ياسر|عمر|زيد|طارق|مهدي|جاسم|كريم|رضا|فهد|منتظر|باقر|أمير|سيف|ماجد|وليد|حمزة|إبراهيم|يوسف|ليث|عثمان|سلام|رائد|علاء|حسام|نبيل|وسام|قاسم|فاضل|عماد|صادق|جعفر|أكرم|ثائر|أثير|مهند|زياد|إياد|حازم|راشد|باسم|فراس|مازن|غيث|أنس|خالد|معتز|هشام|رشيد|عقيل|ميثم|ضرغام|شهاب|توفيق|ناظر|عادل|سامر|نزار|جلال|جمال|مروان|صفاء|بشار|أوس|قصي|عدي|معن|فلاح|صلاح|كامل|كاظم|رحيم|ستار|خضير|شوقي|نوري|سلمان|سلطان|مؤمل|مجتبى|ذو الفقار|أركان|بكر|هيثم|مقداد|سعد|أسعد|منير|ماهر|تامر|أمين|أشرف|محمود|إسماعيل|إيهاب|أيمن|سمير|فؤاد|جواد|نجم|مشتاق|عصام|واثق|عدنان|غسان|حبيب|نعيم|مسلم|حارث|داود|بهاء|صالح|بركات|مؤيد|هاشم|شريف|خليل|لطيف|منصور|ناظم|فوزي|عزيز|حميد|سليم|رمزي|ثامر|أنور|جهاد|سالم|ظافر'.split('|');
     var FEMALE_NAMES = 'زهراء|فاطمة|زينب|نور|مريم|سارة|آية|رقية|حوراء|ملاك|شهد|تبارك|دعاء|إيمان|هدى|بنين|طيبة|رسل|غدير|مينا|نرجس|إسراء|ضحى|علا|هبة|رنا|مروة|صفا|أمل|سجى|ريام|آلاء|بتول|فرح|سحر|رغد|داليا|لينا|جنان|ندى|نهى|وداد|أسماء|شيماء|لبنى|ياسمين|عذراء|سهاد|رشا|غفران|كوثر|فدك|أبرار|تقى|رحمة|روان|ميادة|وفاء|خديجة|حنين'.split('|');
     var SUR_LETTERS = 'ح|م|ع|ك|ج|س|ر|ن|خ|ت|ف|ص|هـ|و|ش|ق|د|ب|أ|ط'.split('|');
@@ -383,7 +405,6 @@
       var list = [];
       for (var i = 0; i < MALE_NAMES.length; i++) list.push({ name: MALE_NAMES[i], fem: false });
       for (var j = 0; j < FEMALE_NAMES.length; j++) list.push({ name: FEMALE_NAMES[j], fem: true });
-      // خلط عشوائي للأسماء الـ 200
       for (var k = list.length - 1; k > 0; k--) {
         var r = Math.floor(Math.random() * (k + 1));
         var tmp = list[k]; list[k] = list[r]; list[r] = tmp;
@@ -644,8 +665,6 @@
         copyText(msg, '');
         $('w-amount').value = ''; $('w-receipt').value = ''; handleReceiptChange({ files: [] });
         renderAll();
-
-        // تحويل فوري ومباشر إلى قسم الدعم مع الرسالة الجاهزة بدون حظر نوافذ منبثقة
         window.location.href = 'https://t.me/SOV_Support?text=' + encodeURIComponent(msg);
         return;
       }
@@ -734,10 +753,4 @@
       } catch (e) {}
     }
 
-    renderPackages(); renderMarkets(); drawTradingChart(); settleMidnightProfits(false); rotateLivePayout(); openTab('home');
-    setInterval(updateMidnightClock, 1000);
-    setInterval(tickMarkets, 2000);
-    setInterval(rotateLivePayout, 3800);
-  </script>
-</body>
-</html>
+    renderPackages(); renderMarke
