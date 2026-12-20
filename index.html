@@ -94,6 +94,12 @@
     .modal-head{padding:12px 14px;background:rgba(56,189,248,.12);border-bottom:1px solid rgba(56,189,248,.22);display:flex;align-items:center;justify-content:space-between}
     .modal-body{padding:14px;max-height:72vh;overflow-y:auto}
   </style>
+  <script>
+    window.addEventListener('error', function (e) {
+      var b = document.getElementById('status-bar');
+      if (b) { b.textContent = 'خطأ: ' + (e.message || 'فشل تحميل السكربت'); b.className = 'bar bar-err'; }
+    });
+  </script>
 </head>
 <body>
   <div class="shell">
@@ -122,7 +128,7 @@
 
       <div id="view-app" class="hidden" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
         <div id="home-top-banner" class="top-banner">
-          <img id="banner-img" src="1797742968558.png?v=5" alt="" />
+          <img id="banner-img" src="1797742968558.png?v=6" alt="" />
           <div id="banner-fallback" class="banner-fallback hidden"><div style="font-size:32px;font-weight:900;letter-spacing:6px;color:#fde047" dir="ltr">SOV</div><div class="xxs sky b" dir="ltr">SOV PLATFORM</div></div>
         </div>
 
@@ -422,15 +428,24 @@
       el.textContent = text;
       el.className = 'bar ' + (isErr ? 'bar-err' : 'bar-ok');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 4000);
+      el._t = setTimeout(() => el.classList.add('hidden'), 4500);
     }
 
     function initSupabase(remember) {
-      if (!window.supabase) { notify('تحقق من الإنترنت وحدّث الصفحة', true); return false; }
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        auth: { persistSession: true, autoRefreshToken: true, storage: remember ? localStorage : sessionStorage }
-      });
-      return true;
+      try {
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+          notify('مكتبة Supabase غير محمّلة — أعد تحديث الصفحة', true);
+          return false;
+        }
+        const store = remember ? localStorage : sessionStorage;
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, storage: store }
+        });
+        return true;
+      } catch (e) {
+        notify('تعذّر تهيئة Supabase: ' + (e && e.message ? e.message : ''), true);
+        return false;
+      }
     }
 
     function setAuthMode(mode) {
@@ -457,7 +472,7 @@
         else localStorage.removeItem('sov_saved_phone');
       } catch {}
 
-      if (!initSupabase(remember)) return;
+      if (!sb && !initSupabase(remember)) return;
       const email = phone + '@sov.app';
       const btn = $('auth-submit-btn');
       btn.disabled = true; btn.textContent = 'جاري الاتصال...';
@@ -667,9 +682,4 @@
       try {
         if (walletType === 'deposit') {
           if (!receiptFile) throw new Error('أرفق صورة الحوالة أولاً');
-          const path = currentUser.id + '/' + Date.now() + '_' + receiptFile.name.replace(/[^a-zA-Z0-9._-]/g, '');
-          const up = await sb.storage.from('receipts').upload(path, receiptFile);
-          if (up.error) throw up.error;
-          const ins = await sb.from('wallet_requests').insert({ user_id: currentUser.id, req_type: 'deposit', method: paymentMethod, phone, amount, fee: 0, net_amount: amount, receipt_path: path, status: 'pending' });
-          if (ins.error) throw ins.error;
-          const msg = 'السلام عليكم قسم دعم منصة SOV،\nالعضو صاحب رقم الهاتف (' + phone + ') يريد شحن رصيده بقيمة ' + 
+          const path = currentUser.id + '/' + Date.now() + '_' + receiptFile.name.
