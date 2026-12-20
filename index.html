@@ -60,13 +60,19 @@
     .pay-check{display:none;position:absolute;top:5px;left:5px;width:16px;height:16px;border-radius:999px;background:#38bdf8;color:#020617;font-size:9px;align-items:center;justify-content:center}
     .pay-active .pay-check{display:flex}
 
+    .upload-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;border:1.5px dashed rgba(56,189,248,.48);background:rgba(15,23,42,.72);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+    .upload-box:active{border-color:#34d399;background:rgba(6,78,59,.25)}
+    .receipt-preview{width:100%;max-height:132px;object-fit:contain;border-radius:10px;background:#020617;border:1px solid rgba(52,211,153,.4)}
+
     .seg{background:#0b1329;border:1px solid rgba(56,189,248,.2);border-radius:13px;padding:4px;display:grid;gap:4px}
     .seg button{border:none;border-radius:10px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:#94a3b8;transition:all .15s}
     .seg button.active{background:linear-gradient(90deg,#1d4ed8,#3b82f6);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.35)}
 
-    .nav{flex-shrink:0;background:rgba(2,6,23,.96);border-top:1px solid rgba(56,189,248,.2);padding:7px 4px;display:grid;grid-template-columns:repeat(5,1fr)}
-    .nav button{background:none;border:none;color:#94a3b8;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;cursor:pointer;padding:2px 0;transition:color .15s}
-    .nav button.active{color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,.45)}
+    /* شريط التنقل السفلي بحجم وسط متوازن */
+    .nav{flex-shrink:0;background:rgba(2,6,23,.96);border-top:1px solid rgba(56,189,248,.2);padding:8px 6px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+    .nav button{background:none;border:none;color:#94a3b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;cursor:pointer;padding:4px 2px;border-radius:10px;transition:color .15s,background .15s}
+    .nav button i{font-size:15px}
+    .nav button.active{color:#38bdf8;background:rgba(37,99,235,.14);text-shadow:0 0 10px rgba(56,189,248,.35)}
 
     .icon-btn{width:36px;height:36px;border-radius:12px;background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.32);color:#7dd3fc;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
     .badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#38bdf8;color:#020617;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -74,6 +80,9 @@
     .link-row{width:100%;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(15,23,42,.94),rgba(23,37,84,.72));border:1px solid rgba(56,189,248,.32);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,.45);transition:transform .12s,border-color .15s}
     .link-row:active{transform:scale(.98);border-color:#38bdf8}
     .qr-img{width:155px;height:155px;object-fit:contain;background:#fff;padding:5px;border-radius:13px;border:1px solid #38bdf8;cursor:pointer;display:block;margin:4px auto}
+
+    .info-kv{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(56,189,248,.12);font-size:11px}
+    .info-kv:last-child{border-bottom:none;padding-bottom:0}
 
     .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;padding:16px}
     .modal-box{width:100%;max-width:340px;background:linear-gradient(145deg,#0c1f4a 0%,#081533 65%,#050d21 100%);border:1px solid rgba(56,189,248,.5);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.85)}
@@ -216,11 +225,25 @@
           <img src="qwer11.jpg" alt="باركود زين كاش" class="qr-img" onclick="openQrModal()" />
         </div>
 
+        <input id="w-phone" type="tel" class="inp" placeholder="رقم هاتفك المسجل للشحن (مثال: 0770xxxxxxx)" />
         <input id="w-amount" type="number" class="inp" oninput="updateFeePreview()" placeholder="المبلغ بالدينار العراقي (مثال: 30000)" />
-        <input id="w-target" type="text" class="inp" placeholder="رقم العملية أو حساب المرسل" />
+
+        <!-- حقل إرفاق صورة الحوالة المالية (يظهر في الإيداع فقط) -->
+        <div id="receipt-upload-wrap" class="stack">
+          <label for="w-receipt" class="upload-box">
+            <i class="fa-solid fa-cloud-arrow-up sky" style="font-size:20px"></i>
+            <span id="receipt-label" class="xs b sky">إرفاق صورة الحوالة المالية (مطلوبة للإيداع)</span>
+            <span class="xxs muted">اضغط لاختيار صورة الإيصال من الهاتف</span>
+          </label>
+          <input id="w-receipt" type="file" accept="image/*" class="hidden" onchange="handleReceiptChange(this)" />
+          <img id="receipt-preview" alt="معاينة الحوالة" class="receipt-preview hidden" />
+        </div>
+
+        <!-- حقل الاستلام (يظهر في السحب فقط) -->
+        <input id="w-target" type="text" class="inp hidden" placeholder="رقم محفظتك للاستلام (سوبر كي أو زين كاش)" />
 
         <div id="w-note-box" class="glass p10 xs muted" style="line-height:1.65"></div>
-        <button type="button" id="w-submit" onclick="submitWallet()" class="btn btn-primary full">إرسال طلب الإيداع</button>
+        <button type="button" id="w-submit" onclick="submitWallet()" class="btn btn-primary full">إرسال طلب الشحن إلى الدعم</button>
       </section>
 
       <!-- السجل -->
@@ -238,12 +261,36 @@
         <div id="history-list" class="stack"></div>
       </section>
 
-      <!-- الحساب (بدون زر دخول الأدمن، مع فصل قناة المنصة وحساب الأدمن) -->
+      <!-- الحساب (معلومات وتفاصيل شاملة وحقيقية للزبون) -->
       <section id="tab-account" class="screen hidden">
-        <div class="tc">
-          <div class="icon-btn" style="width:54px;height:54px;border-radius:999px;margin:0 auto;font-size:22px"><i class="fa-solid fa-user"></i></div>
-          <div class="sm b mt8">عضو منصة SOV</div>
-          <div class="xs muted">الاستثمار الذكي</div>
+        <div class="glass p12 row">
+          <div class="row">
+            <div class="icon-btn" style="width:46px;height:46px;border-radius:14px;font-size:19px"><i class="fa-solid fa-user-check"></i></div>
+            <div>
+              <div id="acc-name-display" class="sm b">عضو منصة SOV</div>
+              <div id="acc-phone-display" class="xs sky" dir="ltr">غير محدد</div>
+              <div id="acc-status-pill" class="xxs b amb mt4">حالة الاشتراك: غير مشترك</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleProfileEdit()" class="btn btn-dark btn-sm"><i class="fa-solid fa-pen" style="margin-left:3px"></i>تعديل</button>
+        </div>
+
+        <div id="profile-edit-box" class="glass p12 stack hidden">
+          <input id="edit-name" type="text" class="inp" placeholder="الاسم الكامل" />
+          <input id="edit-phone" type="tel" class="inp" placeholder="رقم الهاتف (مثال: 0770xxxxxxx)" />
+          <button type="button" onclick="saveProfileInfo()" class="btn btn-primary btn-sm full">حفظ البيانات</button>
+        </div>
+
+        <div class="glass p12">
+          <div class="xs b sky" style="margin-bottom:6px"><i class="fa-solid fa-circle-info" style="margin-left:5px"></i>تفاصيل الحساب والاشتراك</div>
+          <div class="info-kv"><span class="muted">الروبوتات النشطة</span><b id="acc-active-robots" class="em">0 روبوت</b></div>
+          <div class="info-kv"><span class="muted">الربح اليومي المتوقع (12:00 ليلاً)</span><b id="acc-daily-profit" class="em">0 د.ع</b></div>
+          <div class="info-kv"><span class="muted">إجمالي الأرباح المحققة</span><b id="acc-total-profit" class="em">0 د.ع</b></div>
+          <div class="info-kv"><span class="muted">إجمالي الإيداعات</span><b id="acc-total-dep" class="sky">0 د.ع</b></div>
+          <div class="info-kv"><span class="muted">إجمالي السحوبات</span><b id="acc-total-wit" class="pur">0 د.ع</b></div>
+          <div class="info-kv"><span class="muted">أقرب موعد استرداد رأس المال</span><b id="acc-refund-date" class="amb">لا يوجد اشتراك</b></div>
+          <div class="info-kv"><span class="muted">عدد العمليات المسجلة</span><b id="acc-tx-count">0 عملية</b></div>
+          <div class="info-kv"><span class="muted">توقيت التوزيع المعتمد</span><b>بغداد (UTC+3) • 12:00 ص</b></div>
         </div>
 
         <div class="stack">
@@ -252,15 +299,15 @@
             <i class="fa-solid fa-chevron-left muted"></i>
           </button>
 
-          <a href="https://t.me/SOV_Support1" target="_blank" rel="noopener noreferrer" class="link-row">
+          <button type="button" onclick="openTelegram('SOV_Support1', true)" class="link-row">
             <span><i class="fa-brands fa-telegram sky" style="margin-left:8px"></i>قناة المنصة الرسمية</span>
             <i class="fa-solid fa-arrow-up-left-from-square sky"></i>
-          </a>
+          </button>
 
-          <a href="https://t.me/SOV_Support" target="_blank" rel="noopener noreferrer" class="link-row">
-            <span><i class="fa-solid fa-headset em" style="margin-left:8px"></i>حساب الأدمن والدعم (@SOV_Support)</span>
+          <button type="button" onclick="openTelegram('SOV_Support', false)" class="link-row">
+            <span><i class="fa-solid fa-headset em" style="margin-left:8px"></i>@SOV_Support</span>
             <i class="fa-solid fa-arrow-up-left-from-square em"></i>
-          </a>
+          </button>
         </div>
       </section>
 
@@ -282,7 +329,7 @@
         </div>
         <div class="modal-body tc stack">
           <img src="qwer11.jpg" alt="باركود زين كاش" style="width:100%;max-height:300px;object-fit:contain;background:#fff;padding:8px;border-radius:14px" />
-          <div class="xs muted">امسح الباركود من تطبيق زين كاش ثم أرسل رقم العملية في خانة الإيداع.</div>
+          <div class="xs muted">امسح الباركود من تطبيق زين كاش ثم أرفق صورة الحوالة في خانة الإيداع.</div>
         </div>
       </div>
     </div>
@@ -317,7 +364,7 @@
   <script>
     // حساب الأدمن الخاص محفوظ لمرحلة ربط بوابة تسجيل الدخول لاحقاً
     const ADMIN_CREDENTIALS = Object.freeze({ phone: '07700000000', pass: 'bsjsk_$63bsisGUhshx' });
-    const DB_KEY = 'sov_direct_v2';
+    const DB_KEY = 'sov_direct_v3';
     const IRAQ_OFFSET = 3 * 60 * 60 * 1000;
     const DAY_MS = 86400000;
 
@@ -331,14 +378,17 @@
     ];
 
     let db = {
+      profile: { name: 'عضو منصة SOV', phone: '' },
       balance: 0, profit: 0, totalDeposits: 0, totalWithdraws: 0,
       activeRobots: [], transactions: [], pendingRequests: [],
       notices: [], readNoticeIds: [], cfg: { sq: '6192238639' }
     };
     try { const s = localStorage.getItem(DB_KEY); if (s) db = Object.assign(db, JSON.parse(s)); } catch (e) {}
+    if (!db.profile) db.profile = { name: 'عضو منصة SOV', phone: '' };
     if (!db.cfg || !db.cfg.sq) db.cfg = { sq: '6192238639' };
 
     let hideBalance = false, walletType = 'deposit', paymentMethod = 'سوبر كي', historyFilter = 'all', activeVipNoticeId = null;
+    let receiptFileName = '';
     let lastCheckedIraqDay = Math.floor((Date.now() + IRAQ_OFFSET) / DAY_MS);
 
     const $ = (id) => document.getElementById(id);
@@ -352,22 +402,49 @@
       el.textContent = text;
       el.className = 'bar ' + (isErr ? 'bar-err' : 'bar-ok');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 3500);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
-    function copyText(text, okMsg) {
-      if (!text) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => notify(okMsg)).catch(() => fallbackCopy(text, okMsg));
-      } else fallbackCopy(text, okMsg);
+    function openTelegram(username, isChannel) {
+      const clean = String(username || '').replace(/^@/, '');
+      const webUrl = 'https://t.me/' + clean;
+      const appUrl = 'tg://resolve?domain=' + clean;
+      notify(isChannel ? 'جاري فتح قناة المنصة...' : 'جاري فتح حساب الدعم @' + clean + '...');
+
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (isMobile) {
+        const start = Date.now();
+        window.location.href = appUrl;
+        setTimeout(() => {
+          if (Date.now() - start < 2200) window.location.href = webUrl;
+        }, 900);
+      } else {
+        const a = document.createElement('a');
+        a.href = webUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
     }
-    function fallbackCopy(text, okMsg) {
+
+    function copyText(text, okMsg, silent) {
+      if (!text) return Promise.resolve(false);
+      const done = () => { if (!silent) notify(okMsg); return true; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, okMsg, silent));
+      }
+      return Promise.resolve(fallbackCopy(text, okMsg, silent));
+    }
+    function fallbackCopy(text, okMsg, silent) {
       try {
         const ta = document.createElement('textarea');
         ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-        notify(okMsg);
-      } catch (e) { notify('انسخ يدوياً: ' + text); }
+        if (!silent) notify(okMsg);
+        return true;
+      } catch (e) { return false; }
     }
 
     function settleMidnightProfits(showToast) {
@@ -400,6 +477,7 @@
       if (getIraqDay(now) > lastCheckedIraqDay) settleMidnightProfits(true);
       const active = (db.activeRobots || []).filter((r) => !r.done);
       const box = $('midnight-box');
+      if (!box) return;
       if (!active.length) { box.classList.add('hidden'); return; }
       box.classList.remove('hidden');
       const dailyTotal = active.reduce((s, r) => s + Number(r.daily || 0), 0);
@@ -425,8 +503,9 @@
       const isDep = t === 'deposit';
       $('w-btn-dep').classList.toggle('active', isDep);
       $('w-btn-wit').classList.toggle('active', !isDep);
-      $('w-submit').textContent = isDep ? 'إرسال طلب الإيداع' : 'تأكيد طلب السحب';
-      $('w-target').placeholder = isDep ? 'رقم العملية أو حساب المرسل' : 'رقم محفظتك للاستلام (سوبر كي أو زين كاش)';
+      $('receipt-upload-wrap').classList.toggle('hidden', !isDep);
+      $('w-target').classList.toggle('hidden', isDep);
+      $('w-submit').textContent = isDep ? 'إرسال طلب الشحن إلى الدعم' : 'تأكيد طلب السحب';
       updatePayDisplay(); updateFeePreview();
     }
 
@@ -446,12 +525,28 @@
     }
     function openQrModal() { $('qr-modal').classList.remove('hidden'); }
 
+    function handleReceiptChange(input) {
+      const file = input.files && input.files[0];
+      const prev = $('receipt-preview');
+      if (!file) {
+        receiptFileName = '';
+        $('receipt-label').textContent = 'إرفاق صورة الحوالة المالية (مطلوبة للإيداع)';
+        prev.classList.add('hidden');
+        return;
+      }
+      receiptFileName = file.name;
+      $('receipt-label').textContent = 'تم إرفاق الصورة: ' + file.name;
+      const reader = new FileReader();
+      reader.onload = (ev) => { prev.src = ev.target.result; prev.classList.remove('hidden'); };
+      reader.readAsDataURL(file);
+    }
+
     function updateFeePreview() {
       const amt = parseFloat($('w-amount').value) || 0;
       if (walletType === 'deposit') {
         $('w-note-box').innerHTML = paymentMethod === 'زين كاش'
-          ? '• حوّل عبر باركود <b class="em">زين كاش</b> أعلاه ثم اكتب رقم العملية.'
-          : '• حوّل إلى رقم سوبر كي <b class="sky" dir="ltr">' + esc(db.cfg.sq) + '</b> ثم اكتب رقم العملية.';
+          ? '• امسح باركود <b class="em">زين كاش</b> أعلاه، ثم أدخل رقم هاتفك وأرفق صورة الحوالة لإرسال رسالة رزينة إلى الدعم.'
+          : '• حوّل إلى سوبر كي <b class="sky" dir="ltr">' + esc(db.cfg.sq) + '</b>، ثم أدخل رقم هاتفك وأرفق صورة الحوالة لإرسال رسالة رزينة إلى الدعم.';
       } else {
         const fee = Math.round(amt * 0.10), net = Math.max(0, amt - fee);
         $('w-note-box').innerHTML = '• أقل سحب <b>10,000 د.ع</b> | الضريبة <b class="amb">10%</b> (' + fmt(fee) + ') | الصافي: <b class="em">' + fmt(net) + '</b>.';
@@ -460,19 +555,61 @@
 
     function submitWallet() {
       if (paymentMethod === 'OKX') return notify('OKX قيد الصيانة حالياً', true);
-      const amount = parseInt($('w-amount').value, 10), target = $('w-target').value.trim();
-      if (!amount || amount <= 0) return notify('أدخل مبلغاً صحيحاً', true);
-      if (!target) return notify('أدخل رقم العملية أو المحفظة', true);
-      if (walletType === 'withdraw') {
-        const day = new Date(Date.now() + IRAQ_OFFSET).getUTCDay();
-        if (day === 0 || day === 6) return notify('السبت والأحد عطلة رسمية للسحب', true);
-        if (amount < 10000) return notify('الحد الأدنى للسحب 10,000 د.ع', true);
-        if (amount > db.balance) return notify('رصيدك غير كافٍ', true);
+      const phone = ($('w-phone').value || db.profile.phone || '').trim();
+      const amount = parseInt($('w-amount').value, 10);
+
+      if (!phone || phone.length < 7) return notify('أدخل رقم الهاتف المراد شحنه', true);
+      if (!amount || amount <= 0) return notify('أدخل مبلغاً صحيحاً بالدينار العراقي', true);
+
+      db.profile.phone = phone;
+
+      if (walletType === 'deposit') {
+        if (!receiptFileName) return notify('يرجى إرفاق صورة الحوالة المالية أولاً', true);
+        const msg =
+          'السلام عليكم فريق دعم SOV،\n' +
+          'طلب شحن رصيد جديد:\n' +
+          '• رقم الهاتف: ' + phone + '\n' +
+          '• طريقة الدفع: ' + paymentMethod + '\n' +
+          '• المبلغ المطلوب: ' + fmt(amount) + '\n' +
+          '• صورة الحوالة: ' + receiptFileName + ' (سيتم إرفاقها في المحادثة)';
+
+        db.pendingRequests.unshift({
+          id: Date.now(), type: 'deposit', phone, amount, method: paymentMethod,
+          receipt: receiptFileName, date: new Date().toLocaleDateString('ar-IQ')
+        });
+        saveDB();
+        copyText(msg, 'تم نسخ رسالة الشحن — أرفق صورة الحوالة في محادثة الدعم', true);
+
+        const shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/SOV_Support') + '&text=' + encodeURIComponent(msg);
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        notify('تم تجهيز الرسالة وتحويلك إلى @SOV_Support لإرفاق صورة الحوالة');
+        setTimeout(() => {
+          if (isMobile) {
+            window.location.href = 'https://t.me/SOV_Support?text=' + encodeURIComponent(msg);
+          } else {
+            const a = document.createElement('a');
+            a.href = shareUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            document.body.appendChild(a); a.click(); a.remove();
+          }
+        }, 450);
+
+        $('w-amount').value = ''; $('w-receipt').value = '';
+        handleReceiptChange({ files: [] });
+        updateFeePreview(); renderAll();
+        return;
       }
-      db.pendingRequests.unshift({ id: Date.now(), type: walletType, amount, method: paymentMethod, target, date: new Date().toLocaleDateString('ar-IQ') });
+
+      const target = $('w-target').value.trim();
+      if (!target) return notify('أدخل رقم محفظتك للاستلام', true);
+      const day = new Date(Date.now() + IRAQ_OFFSET).getUTCDay();
+      if (day === 0 || day === 6) return notify('السبت والأحد عطلة رسمية للسحب', true);
+      if (amount < 10000) return notify('الحد الأدنى للسحب 10,000 د.ع', true);
+      if (amount > db.balance) return notify('رصيدك غير كافٍ', true);
+
+      db.pendingRequests.unshift({ id: Date.now(), type: 'withdraw', phone, amount, method: paymentMethod, target, date: new Date().toLocaleDateString('ar-IQ') });
       saveDB(); $('w-amount').value = ''; $('w-target').value = '';
       updateFeePreview(); renderAll();
-      notify('تم إرسال طلب ' + (walletType === 'deposit' ? 'الإيداع' : 'السحب') + ' بنجاح');
+      notify('تم إرسال طلب السحب بنجاح');
     }
 
     function buyPackage(id) {
@@ -500,21 +637,24 @@
       renderHistory();
     }
 
-    function checkUnreadNotice() {
-      const isSub = (db.activeRobots || []).some((r) => !r.done);
-      const list = (db.notices || []).filter((n) => n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub));
-      const u = list.find((n) => !(db.readNoticeIds || []).includes(n.id));
-      if (!u) return;
-      activeVipNoticeId = u.id;
-      $('vn-target').textContent = u.target === 'all' ? 'رسالة عامة' : 'رسالة خاصة';
-      $('vn-date').textContent = u.date; $('vn-title').textContent = u.title; $('vn-body').textContent = u.body;
-      $('vip-notice-modal').classList.remove('hidden');
+    function toggleProfileEdit() {
+      const box = $('profile-edit-box');
+      box.classList.toggle('hidden');
+      $('edit-name').value = db.profile.name || '';
+      $('edit-phone').value = db.profile.phone || '';
     }
-    function ackVipNotice() {
-      db.readNoticeIds = db.readNoticeIds || [];
-      if (activeVipNoticeId && !db.readNoticeIds.includes(activeVipNoticeId)) { db.readNoticeIds.push(activeVipNoticeId); saveDB(); }
-      $('vip-notice-modal').classList.add('hidden'); renderAll();
+    function saveProfileInfo() {
+      const name = $('edit-name').value.trim();
+      const phone = $('edit-phone').value.trim();
+      if (name) db.profile.name = name;
+      db.profile.phone = phone;
+      if (phone && !$('w-phone').value) $('w-phone').value = phone;
+      saveDB();
+      $('profile-edit-box').classList.add('hidden');
+      renderAll();
+      notify('تم حفظ بيانات الحساب');
     }
+
     function openNoticesModal() {
       const isSub = (db.activeRobots || []).some((r) => !r.done);
       const list = (db.notices || []).filter((n) => n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub));
@@ -525,6 +665,11 @@
         ? list.map((n) => '<div class="glass p10 stack" style="gap:4px"><div class="row xxs sky b"><span>إدارة SOV</span><span>' + esc(n.date) + '</span></div><div class="xs b">' + esc(n.title) + '</div><div class="xs muted">' + esc(n.body) + '</div></div>').join('')
         : '<div class="tc xs muted p14">لا توجد إشعارات حالياً</div>';
       $('notices-modal').classList.remove('hidden'); renderAll();
+    }
+    function ackVipNotice() {
+      db.readNoticeIds = db.readNoticeIds || [];
+      if (activeVipNoticeId && !db.readNoticeIds.includes(activeVipNoticeId)) { db.readNoticeIds.push(activeVipNoticeId); saveDB(); }
+      $('vip-notice-modal').classList.add('hidden'); renderAll();
     }
 
     function renderPackages() {
@@ -555,21 +700,45 @@
         : '<div class="glass p14 tc xs muted">لا توجد عمليات بعد</div>';
     }
 
+    function renderAccountInfo() {
+      const active = (db.activeRobots || []).filter((r) => !r.done);
+      const dailyTotal = active.reduce((s, r) => s + Number(r.daily || 0), 0);
+      const maxLeft = active.length ? Math.max.apply(null, active.map((r) => Math.max(0, (r.totalDays || 90) - (r.paidDays || 0)))) : 0;
+      const refundDate = active.length
+        ? new Date(Date.now() + maxLeft * DAY_MS).toLocaleDateString('ar-IQ')
+        : 'لا يوجد اشتراك';
+
+      $('acc-name-display').textContent = db.profile.name || 'عضو منصة SOV';
+      $('acc-phone-display').textContent = db.profile.phone || 'غير محدد';
+      $('acc-status-pill').textContent = active.length ? 'حالة الاشتراك: نشط (' + active.length + ' روبوت)' : 'حالة الاشتراك: غير مشترك';
+      $('acc-status-pill').className = 'xxs b mt4 ' + (active.length ? 'em' : 'amb');
+      $('acc-active-robots').textContent = active.length + ' روبوت';
+      $('acc-daily-profit').textContent = fmt(dailyTotal);
+      $('acc-total-profit').textContent = fmt(db.profit);
+      $('acc-total-dep').textContent = fmt(db.totalDeposits);
+      $('acc-total-wit').textContent = fmt(db.totalWithdraws);
+      $('acc-refund-date').textContent = refundDate;
+      $('acc-tx-count').textContent = (db.transactions || []).length + ' عملية';
+    }
+
     function renderAll() {
-      $('ui-robots-count').textContent = (db.activeRobots || []).filter((r) => !r.done).length;
+      const activeCnt = (db.activeRobots || []).filter((r) => !r.done).length;
+      $('ui-robots-count').textContent = activeCnt;
       $('ui-balance').textContent = hideBalance ? '•••••• د.ع' : fmt(db.balance);
       $('wallet-bal-mini').textContent = fmt(db.balance);
       $('ui-profit').textContent = fmt(db.profit);
       $('ui-deposits').textContent = fmt(db.totalDeposits);
       $('ui-withdraws').textContent = fmt(db.totalWithdraws);
-      const isSub = (db.activeRobots || []).some((r) => !r.done);
+      if (db.profile.phone && !$('w-phone').value) $('w-phone').value = db.profile.phone;
+
+      const isSub = activeCnt > 0;
       const unread = (db.notices || []).filter((n) => (n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub)) && !(db.readNoticeIds || []).includes(n.id)).length;
       $('notice-badge').textContent = unread;
       $('notice-badge').classList.toggle('hidden', unread === 0);
-      updatePayDisplay(); updateFeePreview(); renderMyRobots(); renderHistory(); updateMidnightClock();
+      updatePayDisplay(); updateFeePreview(); renderMyRobots(); renderHistory(); renderAccountInfo(); updateMidnightClock();
     }
 
-    renderPackages(); settleMidnightProfits(false); openTab('home'); checkUnreadNotice();
+    renderPackages(); settleMidnightProfits(false); openTab('home');
     setInterval(updateMidnightClock, 1000);
   </script>
 </body>
