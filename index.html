@@ -4,31 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sov - الاستثمار الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+    *{font-family:'Cairo',system-ui,sans-serif;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;background:radial-gradient(circle at top,#0f1b3d 0%,#050914 65%,#02040a 100%);color:#f8fafc}
     .shell{width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .frame{width:100%;max-width:430px;height:100dvh;max-height:860px;background:linear-gradient(180deg,#070d1f 0%,#040814 100%);border:1px solid rgba(59,130,246,.28);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.8);display:flex;flex-direction:column;overflow:hidden;position:relative}
+    .frame{width:100%;max-width:430px;height:100dvh;max-height:860px;background:linear-gradient(180deg,#070d1f 0%,#040814 100%);border:1px solid rgba(59,130,246,.28);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.85);display:flex;flex-direction:column;overflow:hidden;position:relative}
     @media(max-width:640px){.frame{max-width:100%;max-height:none;border-radius:0;border:none}}
     .hidden{display:none!important}
     .bar{flex-shrink:0;text-align:center;font-size:12px;font-weight:700;padding:8px 12px;color:#fff}
-    .bar-err{background:#dc2626}.bar-ok{background:#059669}
+    .bar-err{background:rgba(220,38,38,.95)}.bar-ok{background:rgba(5,150,105,.95)}
     .screen{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;padding:12px 14px;scrollbar-width:none}
     .screen::-webkit-scrollbar{display:none}
-    .glass{background:rgba(15,23,42,.86);border:1px solid rgba(59,130,246,.26);border-radius:14px}
+    .glass{background:linear-gradient(160deg,rgba(15,23,42,.92) 0%,rgba(9,16,34,.88) 100%);border:1px solid rgba(56,189,248,.24);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(2,6,23,.45)}
     .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
     .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-    .inp{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:13px;outline:none}
-    .inp:focus{border-color:#38bdf8}
-    textarea.inp{resize:none;min-height:74px}
-    .btn{border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;transition:transform .1s}
-    .btn:active{transform:scale(.97)}
-    .btn-primary{background:linear-gradient(90deg,#2563eb,#3b82f6)}
-    .btn-dark{background:rgba(30,41,59,.9);border:1px solid rgba(59,130,246,.3);color:#bfdbfe}
-    .btn-sm{padding:6px 11px;font-size:11px;border-radius:9px}
-    .btn-ok{background:#059669}.btn-red{background:#b91c1c}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .inp{width:100%;padding:11px 13px;border-radius:13px;border:1px solid rgba(59,130,246,.32);background:rgba(15,23,42,.92);color:#fff;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s}
+    .inp:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+    .btn{border:none;border-radius:13px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;transition:transform .12s,filter .15s,box-shadow .15s}
+    .btn:active{transform:scale(.97);filter:brightness(.93)}
+    .btn-primary{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 50%,#38bdf8 100%);box-shadow:0 8px 22px rgba(37,99,235,.4)}
+    .btn-dark{background:linear-gradient(180deg,rgba(30,41,59,.92),rgba(15,23,42,.95));border:1px solid rgba(56,189,248,.32);color:#bae6fd;box-shadow:0 4px 14px rgba(2,6,23,.45)}
+    .btn-sm{padding:6px 12px;font-size:11px;border-radius:10px}
     .full{width:100%}
     .tc{text-align:center}.muted{color:#94a3b8}.sky{color:#7dd3fc}.em{color:#34d399}.amb{color:#fcd34d}.red{color:#f87171}.pur{color:#c084fc}
     .xs{font-size:11px}.xxs{font-size:10px}.sm{font-size:13px}.xl{font-size:24px}.b{font-weight:800}
@@ -37,42 +37,44 @@
     .stack{display:flex;flex-direction:column;gap:8px}
 
     /* البانر العلوي الثابت بتدرج شبه شفاف من الأعلى والأسفل */
-    .top-banner{position:relative;width:100%;height:94px;flex-shrink:0;overflow:hidden;background:radial-gradient(circle at center,rgba(37,99,235,.22),#070d1f 85%);border-bottom:1px solid rgba(56,189,248,.18)}
-    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.86) 0%,rgba(7,13,31,.06) 28%,rgba(7,13,31,.06) 68%,rgba(7,13,31,.94) 100%)}
-    .top-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.9;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,1) 26%,rgba(0,0,0,1) 74%,rgba(0,0,0,.08) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,1) 26%,rgba(0,0,0,1) 74%,rgba(0,0,0,.08) 100%)}
-    .banner-tag{position:absolute;top:8px;right:10px;z-index:3;background:rgba(4,8,20,.65);border:1px solid rgba(56,189,248,.38);padding:2px 10px;border-radius:999px;font-size:10px;font-weight:800;color:#7dd3fc;letter-spacing:.8px}
+    .top-banner{position:relative;width:100%;height:96px;flex-shrink:0;overflow:hidden;background:radial-gradient(circle at center,rgba(37,99,235,.26),#070d1f 85%);border-bottom:1px solid rgba(56,189,248,.2)}
+    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.88) 0%,rgba(7,13,31,.05) 30%,rgba(7,13,31,.05) 68%,rgba(7,13,31,.95) 100%)}
+    .top-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.92;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,1) 26%,rgba(0,0,0,1) 74%,rgba(0,0,0,.08) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,1) 26%,rgba(0,0,0,1) 74%,rgba(0,0,0,.08) 100%)}
+    .banner-tag{position:absolute;top:8px;right:10px;z-index:3;background:rgba(4,8,20,.72);border:1px solid rgba(56,189,248,.42);padding:2px 10px;border-radius:999px;font-size:10px;font-weight:800;color:#7dd3fc;letter-spacing:.8px}
 
-    /* البطاقات الخاصة */
-    .balance-card{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 50%,#1e1b4b 100%);border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgba(37,99,235,.35)}
-    .midnight-card{background:linear-gradient(135deg,rgba(6,78,59,.58) 0%,rgba(15,23,42,.95) 55%,rgba(30,58,138,.52) 100%);border:1px solid rgba(52,211,153,.45);border-radius:16px;padding:11px 12px}
-    .timer-pill{background:#020617;border:1px solid rgba(52,211,153,.4);border-radius:11px;padding:5px 10px;font-size:16px;font-weight:800;letter-spacing:2px;color:#34d399;direction:ltr}
-    .stat-em{background:rgba(6,78,59,.35);border:1px solid rgba(16,185,129,.3);border-radius:12px;padding:9px 6px}
-    .stat-bl{background:rgba(30,58,138,.35);border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:9px 6px}
-    .stat-pu{background:rgba(88,28,135,.35);border:1px solid rgba(168,85,247,.3);border-radius:12px;padding:9px 6px}
-    .qa-btn{background:rgba(15,23,42,.86);border:1px solid rgba(59,130,246,.26);border-radius:13px;padding:9px 4px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700}
+    .balance-card{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 52%,#312e81 100%);border:1px solid rgba(125,211,252,.35);border-radius:18px;padding:15px 16px;box-shadow:0 12px 28px rgba(37,99,235,.4)}
+    .midnight-card{background:linear-gradient(135deg,rgba(6,78,59,.62) 0%,rgba(15,23,42,.95) 55%,rgba(30,58,138,.55) 100%);border:1px solid rgba(52,211,153,.48);border-radius:16px;padding:11px 12px;box-shadow:0 8px 22px rgba(6,78,59,.28)}
+    .timer-pill{background:#020617;border:1px solid rgba(52,211,153,.45);border-radius:11px;padding:5px 10px;font-size:16px;font-weight:800;letter-spacing:2px;color:#34d399;direction:ltr}
+    .stat-em{background:linear-gradient(180deg,rgba(6,78,59,.45),rgba(15,23,42,.85));border:1px solid rgba(52,211,153,.32);border-radius:13px;padding:9px 6px}
+    .stat-bl{background:linear-gradient(180deg,rgba(30,58,138,.45),rgba(15,23,42,.85));border:1px solid rgba(56,189,248,.32);border-radius:13px;padding:9px 6px}
+    .stat-pu{background:linear-gradient(180deg,rgba(88,28,135,.45),rgba(15,23,42,.85));border:1px solid rgba(192,132,252,.32);border-radius:13px;padding:9px 6px}
 
-    /* طرق الدفع */
-    .pay-card{position:relative;background:rgba(15,23,42,.86);border:1px solid rgba(59,130,246,.26);border-radius:13px;padding:9px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:700}
-    .pay-active{border-color:#38bdf8!important;background:rgba(37,99,235,.22)!important;box-shadow:0 0 0 1px #38bdf8}
-    .pay-disabled{opacity:.7;border-color:rgba(245,158,11,.5)!important}
+    .qa-btn{background:linear-gradient(180deg,rgba(23,37,84,.72),rgba(15,23,42,.92));border:1px solid rgba(56,189,248,.28);border-radius:14px;padding:10px 4px;color:#e0f2fe;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:800;box-shadow:0 6px 16px rgba(2,6,23,.45);transition:transform .12s,border-color .15s}
+    .qa-btn:active{transform:scale(.95);border-color:#38bdf8}
+
+    .pay-card{position:relative;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(9,16,34,.96));border:1px solid rgba(59,130,246,.28);border-radius:14px;padding:9px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:800;transition:transform .12s,border-color .15s}
+    .pay-card:active{transform:scale(.96)}
+    .pay-active{border-color:#38bdf8!important;background:linear-gradient(180deg,rgba(37,99,235,.32),rgba(15,23,42,.95))!important;box-shadow:0 0 0 1px #38bdf8,0 8px 20px rgba(37,99,235,.3)}
+    .pay-disabled{opacity:.72;border-color:rgba(245,158,11,.55)!important}
     .pay-badge{position:absolute;top:4px;left:4px;background:#f59e0b;color:#020617;font-size:8px;font-weight:800;padding:1px 5px;border-radius:5px}
-    .pay-check{display:none;position:absolute;top:5px;left:5px;width:16px;height:16px;border-radius:999px;background:#38bdf8;color:#020617;font-size:10px;font-weight:900;align-items:center;justify-content:center}
+    .pay-check{display:none;position:absolute;top:5px;left:5px;width:16px;height:16px;border-radius:999px;background:#38bdf8;color:#020617;font-size:9px;align-items:center;justify-content:center}
     .pay-active .pay-check{display:flex}
 
-    /* التبويبات والأزرار السفلية */
-    .seg{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:4px;display:grid;gap:4px}
-    .seg button{border:none;border-radius:9px;padding:7px 4px;font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:#94a3b8}
-    .seg button.active{background:#2563eb;color:#fff}
-    .nav{flex-shrink:0;background:#020617;border-top:1px solid #1e293b;padding:7px 4px;display:grid;grid-template-columns:repeat(5,1fr)}
-    .nav3{grid-template-columns:repeat(3,1fr)}
-    .nav button{background:none;border:none;color:#94a3b8;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;cursor:pointer;padding:2px 0}
-    .nav button.active{color:#38bdf8}
-    .icon-btn{width:36px;height:36px;border-radius:11px;background:rgba(15,23,42,.9);border:1px solid rgba(59,130,246,.3);color:#7dd3fc;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
-    .badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#38bdf8;color:#020617;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
-    .link-row{width:100%;text-decoration:none;color:#fff;background:rgba(15,23,42,.86);border:1px solid rgba(59,130,246,.26);border-radius:12px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;cursor:pointer}
-    .qr-img{width:155px;height:155px;object-fit:contain;background:#fff;padding:5px;border-radius:12px;border:1px solid #38bdf8;cursor:pointer;display:block;margin:4px auto}
+    .seg{background:#0b1329;border:1px solid rgba(56,189,248,.2);border-radius:13px;padding:4px;display:grid;gap:4px}
+    .seg button{border:none;border-radius:10px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:#94a3b8;transition:all .15s}
+    .seg button.active{background:linear-gradient(90deg,#1d4ed8,#3b82f6);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.35)}
 
-    /* النوافذ المنبثقة */
+    .nav{flex-shrink:0;background:rgba(2,6,23,.96);border-top:1px solid rgba(56,189,248,.2);padding:7px 4px;display:grid;grid-template-columns:repeat(5,1fr)}
+    .nav button{background:none;border:none;color:#94a3b8;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;cursor:pointer;padding:2px 0;transition:color .15s}
+    .nav button.active{color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,.45)}
+
+    .icon-btn{width:36px;height:36px;border-radius:12px;background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.32);color:#7dd3fc;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+    .badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#38bdf8;color:#020617;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+    .link-row{width:100%;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(15,23,42,.94),rgba(23,37,84,.72));border:1px solid rgba(56,189,248,.32);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,.45);transition:transform .12s,border-color .15s}
+    .link-row:active{transform:scale(.98);border-color:#38bdf8}
+    .qr-img{width:155px;height:155px;object-fit:contain;background:#fff;padding:5px;border-radius:13px;border:1px solid #38bdf8;cursor:pointer;display:block;margin:4px auto}
+
     .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;padding:16px}
     .modal-box{width:100%;max-width:340px;background:linear-gradient(145deg,#0c1f4a 0%,#081533 65%,#050d21 100%);border:1px solid rgba(56,189,248,.5);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.85)}
     .modal-head{padding:12px 14px;background:rgba(56,189,248,.12);border-bottom:1px solid rgba(56,189,248,.22);display:flex;align-items:center;justify-content:space-between}
@@ -81,31 +83,29 @@
 </head>
 <body>
   <div class="shell">
-
-    <!-- ==================== 1. واجهة التطبيق (تفتح مباشرة) ==================== -->
     <main id="view-app" class="frame">
       <div id="status-bar" class="bar hidden"></div>
 
       <!-- الصورة العلوية الثابتة شبه الشفافة من الأعلى والأسفل -->
       <div class="top-banner">
         <img src="ppjjyyvvss.png" alt="SOV" onerror="this.style.opacity='0.06'" />
-        <span class="banner-tag">SOV SMART</span>
+        <span class="banner-tag"><i class="fa-solid fa-sparkles" style="margin-left:4px"></i>SOV SMART</span>
       </div>
 
-      <!-- تبويب الرئيسية -->
+      <!-- الرئيسية -->
       <section id="tab-home" class="screen">
         <div class="row">
           <div class="row">
-            <div class="icon-btn" style="border-radius:999px">👤</div>
+            <div class="icon-btn" style="border-radius:999px"><i class="fa-solid fa-user"></i></div>
             <div>
               <div class="xxs muted">مرحباً بك في</div>
               <div class="sm b">منصة SOV الذكية</div>
             </div>
           </div>
           <div class="row">
-            <button type="button" onclick="openTab('packages')" class="btn btn-dark btn-sm">🤖 روبوتاتك: <span id="ui-robots-count">0</span></button>
+            <button type="button" onclick="openTab('packages')" class="btn btn-dark btn-sm"><i class="fa-solid fa-robot sky" style="margin-left:4px"></i>روبوتاتك: <span id="ui-robots-count">0</span></button>
             <button type="button" onclick="openNoticesModal()" class="icon-btn">
-              🔔
+              <i class="fa-solid fa-bell"></i>
               <span id="notice-badge" class="badge hidden">0</span>
             </button>
           </div>
@@ -116,13 +116,13 @@
             <div class="xs" style="color:rgba(219,234,254,.85)">الرصيد المتاح</div>
             <div id="ui-balance" class="xl b mt4">0 د.ع</div>
           </div>
-          <button type="button" id="btn-eye" onclick="toggleEye()" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.15);border:none;color:#fff">👁</button>
+          <button type="button" id="btn-eye" onclick="toggleEye()" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.16);border:none;color:#fff"><i class="fa-regular fa-eye"></i></button>
         </div>
 
         <!-- عداد الأرباح الحقيقي الساعة 12:00 ليلاً -->
         <div id="midnight-box" class="midnight-card stack hidden">
           <div class="row">
-            <span class="xs b em">⏱ نزول الأرباح يومياً الساعة 12:00 ليلاً</span>
+            <span class="xs b em"><i class="fa-solid fa-clock" style="margin-left:4px"></i>نزول الأرباح يومياً الساعة 12:00 ليلاً</span>
             <span id="midnight-next-profit" class="xs b em" style="background:rgba(16,185,129,.2);padding:2px 8px;border-radius:999px">+ 0 د.ع</span>
           </div>
           <div class="row">
@@ -141,15 +141,15 @@
         </div>
 
         <div class="grid4">
-          <button type="button" onclick="openWallet('deposit')" class="qa-btn"><span style="font-size:17px">➕</span><span>إيداع</span></button>
-          <button type="button" onclick="openWallet('withdraw')" class="qa-btn"><span style="font-size:17px">💸</span><span>سحب</span></button>
-          <button type="button" onclick="openTab('packages')" class="qa-btn"><span style="font-size:17px">🤖</span><span>الباقات</span></button>
-          <button type="button" onclick="openTab('history')" class="qa-btn"><span style="font-size:17px">🧾</span><span>السجل</span></button>
+          <button type="button" onclick="openWallet('deposit')" class="qa-btn"><i class="fa-solid fa-circle-plus em" style="font-size:17px"></i><span>إيداع</span></button>
+          <button type="button" onclick="openWallet('withdraw')" class="qa-btn"><i class="fa-solid fa-money-bill-transfer pur" style="font-size:17px"></i><span>سحب</span></button>
+          <button type="button" onclick="openTab('packages')" class="qa-btn"><i class="fa-solid fa-robot sky" style="font-size:17px"></i><span>الباقات</span></button>
+          <button type="button" onclick="openTab('history')" class="qa-btn"><i class="fa-solid fa-receipt amb" style="font-size:17px"></i><span>السجل</span></button>
         </div>
 
         <div class="glass p12 stack" style="gap:5px;font-size:11px;line-height:1.6">
-          <div class="row" style="border-bottom:1px solid #1e293b;padding-bottom:6px">
-            <span class="b sky">✓ شروط خطط الروبوت (90 يوماً)</span>
+          <div class="row" style="border-bottom:1px solid rgba(56,189,248,.16);padding-bottom:6px">
+            <span class="b sky"><i class="fa-solid fa-circle-check" style="margin-left:4px"></i>شروط خطط الروبوت (90 يوماً)</span>
             <span class="b em">توزيع 12 ليلاً</span>
           </div>
           <div>• تنزل الأرباح يومياً الساعة <b class="em">12:00 ليلاً</b> تلقائياً حسب باقتك.</div>
@@ -158,20 +158,20 @@
         </div>
       </section>
 
-      <!-- تبويب الباقات -->
+      <!-- الباقات -->
       <section id="tab-packages" class="screen hidden">
         <div class="row">
           <div>
             <div class="sm b">روبوتات التداول الذكي</div>
             <div class="xxs muted">مدة الخطة 90 يوماً • الأرباح تنزل 12:00 ليلاً</div>
           </div>
-          <span class="xxs b em glass" style="padding:4px 8px">يعود رأس المال</span>
+          <span class="xxs b em glass" style="padding:4px 9px">يعود رأس المال</span>
         </div>
         <div id="packages-grid" class="grid2"></div>
         <div id="my-active-robots" class="stack"></div>
       </section>
 
-      <!-- تبويب الإيداع والسحب -->
+      <!-- الإيداع والسحب -->
       <section id="tab-wallet" class="screen hidden">
         <div class="row">
           <div class="sm b">الإيداع والسحب</div>
@@ -185,13 +185,13 @@
 
         <div class="grid3">
           <button type="button" id="pay-sq" class="pay-card pay-active" onclick="selectPay('سوبر كي')">
-            <span class="pay-check">✓</span>
+            <span class="pay-check"><i class="fa-solid fa-check"></i></span>
             <svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0038A8"/><circle cx="32" cy="30" r="14" fill="none" stroke="#FFD100" stroke-width="5"/><path d="M40 38L49 47" stroke="#FFD100" stroke-width="5" stroke-linecap="round"/><text x="32" y="34" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Qi</text></svg>
             <span>سوبر كي</span>
           </button>
 
           <button type="button" id="pay-zc" class="pay-card" onclick="selectPay('زين كاش')">
-            <span class="pay-check">✓</span>
+            <span class="pay-check"><i class="fa-solid fa-check"></i></span>
             <svg width="38" height="38" viewBox="0 0 64 64"><defs><linearGradient id="zcG" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#6D28D9"/><stop offset="55%" stop-color="#DB2777"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#zcG)"/><path d="M18 22H44L20 42H46" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>زين كاش</span>
           </button>
@@ -203,7 +203,6 @@
           </button>
         </div>
 
-        <!-- صندوق رقم سوبر كي -->
         <div id="company-wallet-box" class="glass p10 row">
           <div>
             <div class="xxs muted">رقم حساب الشركة (سوبر كي):</div>
@@ -212,9 +211,8 @@
           <button type="button" onclick="copyText(db.cfg.sq, 'تم نسخ رقم سوبر كي')" class="btn btn-primary btn-sm">نسخ</button>
         </div>
 
-        <!-- صندوق باركود زين كاش (qwer11.jpg) -->
         <div id="zain-qr-box" class="glass p10 tc hidden">
-          <div class="xs b em">باركود التحويل عبر زين كاش (اضغط للتكبير)</div>
+          <div class="xs b em"><i class="fa-solid fa-qrcode" style="margin-left:4px"></i>باركود التحويل عبر زين كاش (اضغط للتكبير)</div>
           <img src="qwer11.jpg" alt="باركود زين كاش" class="qr-img" onclick="openQrModal()" />
         </div>
 
@@ -225,7 +223,7 @@
         <button type="button" id="w-submit" onclick="submitWallet()" class="btn btn-primary full">إرسال طلب الإيداع</button>
       </section>
 
-      <!-- تبويب السجل -->
+      <!-- السجل -->
       <section id="tab-history" class="screen hidden">
         <div class="row">
           <div class="sm b">سجل العمليات</div>
@@ -240,115 +238,47 @@
         <div id="history-list" class="stack"></div>
       </section>
 
-      <!-- تبويب الحساب -->
+      <!-- الحساب (بدون زر دخول الأدمن، مع فصل قناة المنصة وحساب الأدمن) -->
       <section id="tab-account" class="screen hidden">
         <div class="tc">
-          <div class="icon-btn" style="width:52px;height:52px;border-radius:999px;margin:0 auto;font-size:22px">👤</div>
+          <div class="icon-btn" style="width:54px;height:54px;border-radius:999px;margin:0 auto;font-size:22px"><i class="fa-solid fa-user"></i></div>
           <div class="sm b mt8">عضو منصة SOV</div>
-          <div class="xs muted">الدخول المباشر</div>
+          <div class="xs muted">الاستثمار الذكي</div>
         </div>
 
         <div class="stack">
           <button type="button" onclick="openNoticesModal()" class="link-row">
-            <span>🔔 رسائل وإشعارات الإدارة</span><span>‹</span>
+            <span><i class="fa-solid fa-bell sky" style="margin-left:8px"></i>رسائل وإشعارات الإدارة</span>
+            <i class="fa-solid fa-chevron-left muted"></i>
           </button>
-          <a href="https://t.me/SOV_Support" target="_blank" rel="noopener" class="link-row">
-            <span>🎧 فريق الدعم المباشر (@SOV_Support)</span><span>↗</span>
+
+          <a href="https://t.me/SOV_Support1" target="_blank" rel="noopener noreferrer" class="link-row">
+            <span><i class="fa-brands fa-telegram sky" style="margin-left:8px"></i>قناة المنصة الرسمية</span>
+            <i class="fa-solid fa-arrow-up-left-from-square sky"></i>
           </a>
-          <a href="https://t.me/SOV_Support1" target="_blank" rel="noopener" class="link-row">
-            <span>📢 قناة تيليجرام الرسمية</span><span>↗</span>
+
+          <a href="https://t.me/SOV_Support" target="_blank" rel="noopener noreferrer" class="link-row">
+            <span><i class="fa-solid fa-headset em" style="margin-left:8px"></i>حساب الأدمن والدعم (@SOV_Support)</span>
+            <i class="fa-solid fa-arrow-up-left-from-square em"></i>
           </a>
-          <button type="button" onclick="openAdminLogin()" class="link-row sky" style="border-color:rgba(56,189,248,.4)">
-            <span>🛡 دخول لوحة الأدمن</span><span>‹</span>
-          </button>
         </div>
       </section>
 
       <nav class="nav">
-        <button type="button" id="nav-home" class="active" onclick="openTab('home')"><span>🏠</span><span>الرئيسية</span></button>
-        <button type="button" id="nav-packages" onclick="openTab('packages')"><span>🤖</span><span>الباقات</span></button>
-        <button type="button" id="nav-wallet" onclick="openWallet('deposit')"><span>💳</span><span>إيداع/سحب</span></button>
-        <button type="button" id="nav-history" onclick="openTab('history')"><span>🧾</span><span>السجل</span></button>
-        <button type="button" id="nav-account" onclick="openTab('account')"><span>👤</span><span>الحساب</span></button>
+        <button type="button" id="nav-home" class="active" onclick="openTab('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+        <button type="button" id="nav-packages" onclick="openTab('packages')"><i class="fa-solid fa-robot"></i><span>الباقات</span></button>
+        <button type="button" id="nav-wallet" onclick="openWallet('deposit')"><i class="fa-solid fa-wallet"></i><span>إيداع/سحب</span></button>
+        <button type="button" id="nav-history" onclick="openTab('history')"><i class="fa-solid fa-receipt"></i><span>السجل</span></button>
+        <button type="button" id="nav-account" onclick="openTab('account')"><i class="fa-solid fa-user"></i><span>الحساب</span></button>
       </nav>
     </main>
-
-    <!-- ==================== 2. لوحة الأدمن ==================== -->
-    <main id="view-admin" class="frame hidden">
-      <div id="adm-bar" class="bar hidden"></div>
-      <div class="row p12" style="background:#020617;border-bottom:1px solid #1e293b;flex-shrink:0">
-        <div>
-          <div class="sm b">🛡 لوحة الأدمن</div>
-          <div class="xxs em">حساب المدير الحصري</div>
-        </div>
-        <button type="button" onclick="closeAdmin()" class="btn btn-dark btn-sm">رجوع للمنصة</button>
-      </div>
-
-      <div class="grid3 tc" style="padding:10px 14px 0;flex-shrink:0">
-        <div class="glass p10"><div class="xxs muted">الرصيد</div><div id="adm-bal" class="xs b sky mt4">0 د.ع</div></div>
-        <div class="glass p10"><div class="xxs muted">الروبوتات</div><div id="adm-subs-cnt" class="xs b em mt4">0</div></div>
-        <div class="glass p10"><div class="xxs muted">طلبات معلقة</div><div id="adm-pending" class="xs b amb mt4">0</div></div>
-      </div>
-
-      <section id="adm-tab-reqs" class="screen">
-        <div id="admin-requests" class="stack"></div>
-        <div class="glass p10 tc xs muted">عند قبول طلب الإيداع يُضاف الرصيد مباشرةً.</div>
-      </section>
-
-      <section id="adm-tab-notices" class="screen hidden">
-        <div class="stack">
-          <div class="xs b sky">إرسال إشعار موحّد للزبائن</div>
-          <div class="seg grid3">
-            <button type="button" class="nt-btn active" onclick="setNoticeTarget('all',this)">الكل</button>
-            <button type="button" class="nt-btn" onclick="setNoticeTarget('sub',this)">المشتركين</button>
-            <button type="button" class="nt-btn" onclick="setNoticeTarget('unsub',this)">غير المشتركين</button>
-          </div>
-          <input id="notice-title" type="text" class="inp" placeholder="عنوان الإشعار" />
-          <textarea id="notice-body" class="inp" placeholder="اكتب نص الرسالة هنا..."></textarea>
-          <button type="button" onclick="sendAdminNotice()" class="btn btn-primary full">إرسال الإشعار الآن</button>
-        </div>
-        <div id="admin-notices-list" class="stack"></div>
-      </section>
-
-      <section id="adm-tab-cfg" class="screen hidden">
-        <div class="stack">
-          <div class="xs b sky">إعدادات محافظ الشركة</div>
-          <label class="xxs muted">رقم سوبر كي:</label>
-          <input id="cfg-sq" type="text" class="inp" dir="ltr" placeholder="6192238639" />
-          <div class="xs em">• زين كاش: يعتمد على باركود <b>qwer11.jpg</b></div>
-          <div class="xs amb">• OKX: مضبوطة على <b>قيد الصيانة</b></div>
-          <button type="button" onclick="saveAdminCfg()" class="btn btn-primary full">حفظ رقم سوبر كي</button>
-        </div>
-      </section>
-
-      <nav class="nav nav3">
-        <button type="button" id="anav-reqs" class="active" onclick="openAdmTab('reqs')"><span>📥</span><span>الطلبات</span></button>
-        <button type="button" id="anav-notices" onclick="openAdmTab('notices')"><span>📢</span><span>الإشعارات</span></button>
-        <button type="button" id="anav-cfg" onclick="openAdmTab('cfg')"><span>💳</span><span>المحافظ</span></button>
-      </nav>
-    </main>
-
-    <!-- نافذة دخول الأدمن -->
-    <div id="admin-login-modal" class="modal hidden" onclick="this.classList.add('hidden')">
-      <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="modal-head">
-          <span class="xs b sky">🛡 دخول لوحة الأدمن</span>
-          <button type="button" onclick="document.getElementById('admin-login-modal').classList.add('hidden')" class="btn btn-dark btn-sm">✕</button>
-        </div>
-        <div class="modal-body stack">
-          <input id="adm-phone-in" type="text" class="inp" placeholder="رقم هاتف الأدمن" />
-          <input id="adm-pass-in" type="password" class="inp" placeholder="كلمة المرور" />
-          <button type="button" onclick="verifyAdminLogin()" class="btn btn-primary full">دخول</button>
-        </div>
-      </div>
-    </div>
 
     <!-- نافذة تكبير باركود زين كاش -->
     <div id="qr-modal" class="modal hidden" onclick="this.classList.add('hidden')">
       <div class="modal-box" onclick="event.stopPropagation()">
         <div class="modal-head">
           <span class="xs b em">باركود زين كاش</span>
-          <button type="button" onclick="document.getElementById('qr-modal').classList.add('hidden')" class="btn btn-dark btn-sm">✕</button>
+          <button type="button" onclick="document.getElementById('qr-modal').classList.add('hidden')" class="btn btn-dark btn-sm"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body tc stack">
           <img src="qwer11.jpg" alt="باركود زين كاش" style="width:100%;max-height:300px;object-fit:contain;background:#fff;padding:8px;border-radius:14px" />
@@ -376,8 +306,8 @@
     <div id="notices-modal" class="modal hidden" onclick="this.classList.add('hidden')">
       <div class="modal-box" onclick="event.stopPropagation()">
         <div class="modal-head">
-          <span class="xs b">🔔 مركز إشعارات SOV</span>
-          <button type="button" onclick="document.getElementById('notices-modal').classList.add('hidden')" class="btn btn-dark btn-sm">✕</button>
+          <span class="xs b"><i class="fa-solid fa-bell sky" style="margin-left:6px"></i>مركز إشعارات SOV</span>
+          <button type="button" onclick="document.getElementById('notices-modal').classList.add('hidden')" class="btn btn-dark btn-sm"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div id="notices-modal-list" class="modal-body stack"></div>
       </div>
@@ -385,11 +315,11 @@
   </div>
 
   <script>
-    const ADMIN_PHONE = '07700000000';
-    const ADMIN_PASS  = 'bsjsk_$63bsisGUhshx';
-    const DB_KEY      = 'sov_direct_v1';
+    // حساب الأدمن الخاص محفوظ لمرحلة ربط بوابة تسجيل الدخول لاحقاً
+    const ADMIN_CREDENTIALS = Object.freeze({ phone: '07700000000', pass: 'bsjsk_$63bsisGUhshx' });
+    const DB_KEY = 'sov_direct_v2';
     const IRAQ_OFFSET = 3 * 60 * 60 * 1000;
-    const DAY_MS      = 86400000;
+    const DAY_MS = 86400000;
 
     const PACKAGES = [
       { id: 1, name: 'روبوت 30 ألف',     price: 30000,   daily: 1000 },
@@ -405,18 +335,10 @@
       activeRobots: [], transactions: [], pendingRequests: [],
       notices: [], readNoticeIds: [], cfg: { sq: '6192238639' }
     };
-    try {
-      const saved = localStorage.getItem(DB_KEY);
-      if (saved) db = Object.assign(db, JSON.parse(saved));
-    } catch (e) {}
+    try { const s = localStorage.getItem(DB_KEY); if (s) db = Object.assign(db, JSON.parse(s)); } catch (e) {}
     if (!db.cfg || !db.cfg.sq) db.cfg = { sq: '6192238639' };
 
-    let hideBalance = false;
-    let walletType = 'deposit';
-    let paymentMethod = 'سوبر كي';
-    let historyFilter = 'all';
-    let activeVipNoticeId = null;
-    let noticeTarget = 'all';
+    let hideBalance = false, walletType = 'deposit', paymentMethod = 'سوبر كي', historyFilter = 'all', activeVipNoticeId = null;
     let lastCheckedIraqDay = Math.floor((Date.now() + IRAQ_OFFSET) / DAY_MS);
 
     const $ = (id) => document.getElementById(id);
@@ -425,70 +347,52 @@
     const getIraqDay = (ms) => Math.floor(((ms || Date.now()) + IRAQ_OFFSET) / DAY_MS);
     const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {} };
 
-    function showBar(id, text, isErr) {
-      const el = $(id);
-      if (!el) return;
+    function notify(text, isErr) {
+      const el = $('status-bar');
       el.textContent = text;
       el.className = 'bar ' + (isErr ? 'bar-err' : 'bar-ok');
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.add('hidden'), 3500);
     }
-    const notify = (m, isErr) => showBar('status-bar', m, isErr);
 
-    function copyText(text, successMsg) {
+    function copyText(text, okMsg) {
       if (!text) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => notify(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
+        navigator.clipboard.writeText(text).then(() => notify(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else fallbackCopy(text, okMsg);
     }
-    function fallbackCopy(text, successMsg) {
+    function fallbackCopy(text, okMsg) {
       try {
         const ta = document.createElement('textarea');
         ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-        notify(successMsg);
+        notify(okMsg);
       } catch (e) { notify('انسخ يدوياً: ' + text); }
     }
 
-    // ==================== الأرباح اليومية الساعة 12:00 ليلاً ====================
     function settleMidnightProfits(showToast) {
       const today = getIraqDay();
       lastCheckedIraqDay = today;
-      let droppedNow = 0, changed = false;
-
+      let dropped = 0, changed = false;
       (db.activeRobots || []).forEach((r) => {
         if (r.done) return;
-        const totalDays = r.totalDays || 90;
-        const paid = r.paidDays || 0;
+        const totalDays = r.totalDays || 90, paid = r.paidDays || 0;
         const lastDay = typeof r.lastPaidDay === 'number' ? r.lastPaidDay : today;
         const dueDays = Math.min(totalDays - paid, Math.max(0, today - lastDay));
         if (dueDays > 0) {
           const earned = dueDays * r.daily;
           db.balance += earned; db.profit += earned;
           r.paidDays = paid + dueDays; r.lastPaidDay = today;
-          db.transactions.unshift({
-            type: 'robot',
-            title: 'ربح 12 ليلاً (' + r.name + ')' + (dueDays > 1 ? ' × ' + dueDays + ' يوم' : ''),
-            amount: earned, plus: true, date: new Date().toLocaleDateString('ar-IQ')
-          });
-          droppedNow += earned; changed = true;
+          db.transactions.unshift({ type: 'robot', title: 'ربح 12 ليلاً (' + r.name + ')', amount: earned, plus: true, date: new Date().toLocaleDateString('ar-IQ') });
+          dropped += earned; changed = true;
         }
         if ((r.paidDays || 0) >= totalDays && !r.done) {
           r.done = true; db.balance += r.price;
-          db.transactions.unshift({
-            type: 'deposit', title: 'استرداد رأس المال بعد 90 يوماً (' + r.name + ')',
-            amount: r.price, plus: true, date: new Date().toLocaleDateString('ar-IQ')
-          });
+          db.transactions.unshift({ type: 'deposit', title: 'استرداد رأس المال (' + r.name + ')', amount: r.price, plus: true, date: new Date().toLocaleDateString('ar-IQ') });
           changed = true;
         }
       });
-
-      if (changed) {
-        saveDB(); renderAll();
-        if (showToast && droppedNow > 0) notify('تم نزول أرباح 12:00 ليلاً: + ' + fmt(droppedNow));
-      }
+      if (changed) { saveDB(); renderAll(); if (showToast && dropped > 0) notify('تم نزول أرباح 12:00 ليلاً: + ' + fmt(dropped)); }
     }
 
     function updateMidnightClock() {
@@ -496,23 +400,17 @@
       if (getIraqDay(now) > lastCheckedIraqDay) settleMidnightProfits(true);
       const active = (db.activeRobots || []).filter((r) => !r.done);
       const box = $('midnight-box');
-      if (!box) return;
       if (!active.length) { box.classList.add('hidden'); return; }
-
       box.classList.remove('hidden');
       const dailyTotal = active.reduce((s, r) => s + Number(r.daily || 0), 0);
       const maxLeft = Math.max.apply(null, active.map((r) => Math.max(0, (r.totalDays || 90) - (r.paidDays || 0))));
-      const iraqMs = now + IRAQ_OFFSET;
-      const msInDay = ((iraqMs % DAY_MS) + DAY_MS) % DAY_MS;
-      const remSec = Math.max(0, Math.floor((DAY_MS - msInDay) / 1000));
+      const remSec = Math.max(0, Math.floor((DAY_MS - (((now + IRAQ_OFFSET) % DAY_MS) + DAY_MS) % DAY_MS) / 1000));
       const pad = (n) => (n < 10 ? '0' + n : '' + n);
-
       $('midnight-timer').textContent = pad(Math.floor(remSec / 3600)) + ':' + pad(Math.floor((remSec % 3600) / 60)) + ':' + pad(remSec % 60);
       $('midnight-next-profit').textContent = '+ ' + fmt(dailyTotal);
       $('midnight-days-left').textContent = 'نشط (' + active.length + ' روبوت) • متبقي حتى ' + maxLeft + ' يوم';
     }
 
-    // ==================== التنقل والمحفظة والباقات ====================
     function openTab(tab) {
       ['home', 'packages', 'wallet', 'history', 'account'].forEach((t) => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
@@ -533,7 +431,7 @@
     }
 
     function selectPay(method) {
-      if (method === 'OKX') { notify('طريقة الدفع OKX قيد الصيانة حالياً — استخدم سوبر كي أو زين كاش', true); return; }
+      if (method === 'OKX') { notify('طريقة الدفع OKX قيد الصيانة حالياً', true); return; }
       paymentMethod = method;
       $('pay-sq').classList.toggle('pay-active', method === 'سوبر كي');
       $('pay-zc').classList.toggle('pay-active', method === 'زين كاش');
@@ -546,40 +444,35 @@
       $('zain-qr-box').classList.toggle('hidden', !isDep || paymentMethod !== 'زين كاش');
       $('company-pay-addr').textContent = db.cfg.sq;
     }
-
     function openQrModal() { $('qr-modal').classList.remove('hidden'); }
 
     function updateFeePreview() {
       const amt = parseFloat($('w-amount').value) || 0;
       if (walletType === 'deposit') {
         $('w-note-box').innerHTML = paymentMethod === 'زين كاش'
-          ? '• حوّل عبر باركود <b class="em">زين كاش</b> أعلاه ثم اكتب رقم العملية.<br>• يُضاف الرصيد فور تأكيد الإدارة.'
-          : '• حوّل إلى رقم سوبر كي <b class="sky" dir="ltr">' + esc(db.cfg.sq) + '</b> ثم اكتب رقم العملية.<br>• يُضاف الرصيد فور تأكيد الإدارة.';
+          ? '• حوّل عبر باركود <b class="em">زين كاش</b> أعلاه ثم اكتب رقم العملية.'
+          : '• حوّل إلى رقم سوبر كي <b class="sky" dir="ltr">' + esc(db.cfg.sq) + '</b> ثم اكتب رقم العملية.';
       } else {
         const fee = Math.round(amt * 0.10), net = Math.max(0, amt - fee);
-        $('w-note-box').innerHTML = '• أقل سحب <b>10,000 د.ع</b> | الضريبة <b class="amb">10%</b> (' + fmt(fee) + ') | الصافي: <b class="em">' + fmt(net) + '</b>.<br>• السحب يومياً ما عدا <b class="red">السبت والأحد</b> (OKX قيد الصيانة).';
+        $('w-note-box').innerHTML = '• أقل سحب <b>10,000 د.ع</b> | الضريبة <b class="amb">10%</b> (' + fmt(fee) + ') | الصافي: <b class="em">' + fmt(net) + '</b>.';
       }
     }
 
     function submitWallet() {
       if (paymentMethod === 'OKX') return notify('OKX قيد الصيانة حالياً', true);
-      const amount = parseInt($('w-amount').value, 10);
-      const target = $('w-target').value.trim();
-      if (!amount || amount <= 0) return notify('أدخل مبلغاً صحيحاً بالدينار العراقي', true);
-      if (!target) return notify('أدخل رقم العملية أو حساب المحفظة', true);
+      const amount = parseInt($('w-amount').value, 10), target = $('w-target').value.trim();
+      if (!amount || amount <= 0) return notify('أدخل مبلغاً صحيحاً', true);
+      if (!target) return notify('أدخل رقم العملية أو المحفظة', true);
       if (walletType === 'withdraw') {
         const day = new Date(Date.now() + IRAQ_OFFSET).getUTCDay();
         if (day === 0 || day === 6) return notify('السبت والأحد عطلة رسمية للسحب', true);
         if (amount < 10000) return notify('الحد الأدنى للسحب 10,000 د.ع', true);
-        if (amount > db.balance) return notify('رصيدك غير كافٍ للسحب', true);
+        if (amount > db.balance) return notify('رصيدك غير كافٍ', true);
       }
-      db.pendingRequests.unshift({
-        id: Date.now(), type: walletType, amount: amount, method: paymentMethod,
-        target: target, date: new Date().toLocaleDateString('ar-IQ')
-      });
+      db.pendingRequests.unshift({ id: Date.now(), type: walletType, amount, method: paymentMethod, target, date: new Date().toLocaleDateString('ar-IQ') });
       saveDB(); $('w-amount').value = ''; $('w-target').value = '';
       updateFeePreview(); renderAll();
-      notify('تم إرسال طلب ' + (walletType === 'deposit' ? 'الإيداع' : 'السحب') + ' (' + paymentMethod + ') للمراجعة');
+      notify('تم إرسال طلب ' + (walletType === 'deposit' ? 'الإيداع' : 'السحب') + ' بنجاح');
     }
 
     function buyPackage(id) {
@@ -591,12 +484,12 @@
       db.activeRobots.unshift({ id: 'R' + Date.now(), name: pkg.name, price: pkg.price, daily: pkg.daily, startDay: today, lastPaidDay: today, paidDays: 0, totalDays: 90, done: false });
       db.transactions.unshift({ type: 'robot', title: 'شراء ' + pkg.name, amount: pkg.price, plus: false, date: new Date().toLocaleDateString('ar-IQ') });
       saveDB(); renderAll(); updateMidnightClock();
-      notify('تم تفعيل ' + pkg.name + '! سينزل أول ربح الساعة 12:00 ليلاً');
+      notify('تم تفعيل ' + pkg.name + ' • ينزل الربح الساعة 12:00 ليلاً');
     }
 
     function toggleEye() {
       hideBalance = !hideBalance;
-      $('btn-eye').textContent = hideBalance ? '🙈' : '👁';
+      $('btn-eye').innerHTML = hideBalance ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
       renderAll();
     }
 
@@ -607,91 +500,14 @@
       renderHistory();
     }
 
-    // ==================== الأدمن والإشعارات ====================
-    function openAdminLogin() {
-      $('adm-phone-in').value = '';
-      $('adm-pass-in').value = '';
-      $('admin-login-modal').classList.remove('hidden');
-    }
-
-    function verifyAdminLogin() {
-      const ph = $('adm-phone-in').value.trim();
-      const ps = $('adm-pass-in').value;
-      if ((ph === ADMIN_PHONE || ph === 'رقم الهاتف') && ps === ADMIN_PASS) {
-        $('admin-login-modal').classList.add('hidden');
-        $('view-app').classList.add('hidden');
-        $('view-admin').classList.remove('hidden');
-        openAdmTab('reqs');
-        showBar('adm-bar', 'أهلاً بك في لوحة الأدمن', false);
-      } else {
-        notify('بيانات الأدمن غير صحيحة', true);
-      }
-    }
-
-    function closeAdmin() {
-      $('view-admin').classList.add('hidden');
-      $('view-app').classList.remove('hidden');
-      renderAll();
-    }
-
-    function openAdmTab(tab) {
-      ['reqs', 'notices', 'cfg'].forEach((t) => {
-        $('adm-tab-' + t).classList.toggle('hidden', t !== tab);
-        $('anav-' + t).classList.toggle('active', t === tab);
-      });
-      if (tab === 'cfg') $('cfg-sq').value = db.cfg.sq;
-      renderAdmin();
-    }
-
-    function processReq(id, ok) {
-      const idx = db.pendingRequests.findIndex((r) => r.id === id);
-      if (idx < 0) return;
-      const req = db.pendingRequests.splice(idx, 1)[0];
-      if (ok) {
-        if (req.type === 'deposit') { db.balance += req.amount; db.totalDeposits += req.amount; }
-        else { db.balance = Math.max(0, db.balance - req.amount); db.totalWithdraws += req.amount; }
-        db.transactions.unshift({ type: req.type, title: (req.type === 'deposit' ? 'إيداع' : 'سحب') + ' (' + req.method + ')', amount: req.amount, plus: req.type === 'deposit', date: new Date().toLocaleDateString('ar-IQ') });
-        showBar('adm-bar', 'تم قبول الطلب وتحديث الرصيد', false);
-      } else {
-        showBar('adm-bar', 'تم رفض الطلب', true);
-      }
-      saveDB(); renderAll();
-    }
-
-    function saveAdminCfg() {
-      const v = $('cfg-sq').value.trim();
-      if (!v) return showBar('adm-bar', 'أدخل رقم سوبر كي', true);
-      db.cfg.sq = v; saveDB(); updatePayDisplay();
-      showBar('adm-bar', 'تم حفظ رقم سوبر كي', false);
-    }
-
-    const targetName = (t) => t === 'all' ? 'رسالة عامة للجميع' : t === 'sub' ? 'رسالة خاصة للمشتركين' : 'رسالة خاصة لغير المشتركين';
-    function setNoticeTarget(t, btn) {
-      noticeTarget = t;
-      document.querySelectorAll('.nt-btn').forEach((x) => x.classList.remove('active'));
-      btn.classList.add('active');
-    }
-    function sendAdminNotice() {
-      const title = $('notice-title').value.trim(), body = $('notice-body').value.trim();
-      if (!title || !body) return showBar('adm-bar', 'اكتب عنوان ونص الإشعار', true);
-      db.notices.unshift({ id: 'N' + Date.now(), target: noticeTarget, title: title, body: body, date: new Date().toLocaleDateString('ar-IQ') });
-      saveDB(); $('notice-title').value = ''; $('notice-body').value = '';
-      renderAll(); showBar('adm-bar', 'تم إرسال (' + targetName(noticeTarget) + ')', false);
-    }
-    function deleteAdminNotice(id) { db.notices = db.notices.filter((n) => n.id !== id); saveDB(); renderAll(); }
-
-    function getUserNotices() {
-      const isSub = (db.activeRobots || []).some((r) => !r.done);
-      return db.notices.filter((n) => n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub));
-    }
     function checkUnreadNotice() {
-      const u = getUserNotices().find((n) => !(db.readNoticeIds || []).includes(n.id));
+      const isSub = (db.activeRobots || []).some((r) => !r.done);
+      const list = (db.notices || []).filter((n) => n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub));
+      const u = list.find((n) => !(db.readNoticeIds || []).includes(n.id));
       if (!u) return;
       activeVipNoticeId = u.id;
-      $('vn-target').textContent = targetName(u.target);
-      $('vn-date').textContent = u.date;
-      $('vn-title').textContent = u.title;
-      $('vn-body').textContent = u.body;
+      $('vn-target').textContent = u.target === 'all' ? 'رسالة عامة' : 'رسالة خاصة';
+      $('vn-date').textContent = u.date; $('vn-title').textContent = u.title; $('vn-body').textContent = u.body;
       $('vip-notice-modal').classList.remove('hidden');
     }
     function ackVipNotice() {
@@ -700,21 +516,21 @@
       $('vip-notice-modal').classList.add('hidden'); renderAll();
     }
     function openNoticesModal() {
+      const isSub = (db.activeRobots || []).some((r) => !r.done);
+      const list = (db.notices || []).filter((n) => n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub));
       db.readNoticeIds = db.readNoticeIds || [];
-      const list = getUserNotices();
       list.forEach((n) => { if (!db.readNoticeIds.includes(n.id)) db.readNoticeIds.push(n.id); });
       saveDB();
       $('notices-modal-list').innerHTML = list.length
-        ? list.map((n) => '<div class="glass p10 stack" style="gap:4px"><div class="row xxs sky b"><span>' + targetName(n.target) + '</span><span>' + esc(n.date) + '</span></div><div class="xs b">' + esc(n.title) + '</div><div class="xs muted">' + esc(n.body) + '</div></div>').join('')
+        ? list.map((n) => '<div class="glass p10 stack" style="gap:4px"><div class="row xxs sky b"><span>إدارة SOV</span><span>' + esc(n.date) + '</span></div><div class="xs b">' + esc(n.title) + '</div><div class="xs muted">' + esc(n.body) + '</div></div>').join('')
         : '<div class="tc xs muted p14">لا توجد إشعارات حالياً</div>';
       $('notices-modal').classList.remove('hidden'); renderAll();
     }
 
-    // ==================== الرسم ====================
     function renderPackages() {
       $('packages-grid').innerHTML = PACKAGES.map((p) =>
         '<div class="glass p10 stack" style="gap:6px">' +
-          '<div class="row"><span class="xs b">' + p.name + '</span><span>🤖</span></div>' +
+          '<div class="row"><span class="xs b">' + p.name + '</span><i class="fa-solid fa-robot sky"></i></div>' +
           '<div><div class="sm b sky">' + fmt(p.price) + '</div><div class="xxs b em">ربح يومي: ' + fmt(p.daily) + '</div></div>' +
           '<button type="button" onclick="buyPackage(' + p.id + ')" class="btn btn-primary btn-sm full">شراء الروبوت</button>' +
         '</div>'
@@ -725,12 +541,9 @@
       const list = db.activeRobots || [];
       $('my-active-robots').innerHTML = list.length
         ? list.slice(0, 5).map((r) =>
-            '<div class="glass p10 row">' +
-              '<div><div class="xs b">' + esc(r.name) + '</div><div class="xxs em">يومي: ' + fmt(r.daily) + ' • المستلم: ' + (r.paidDays || 0) + ' / ' + (r.totalDays || 90) + ' يوم</div></div>' +
-              '<span class="xxs b ' + (r.done ? 'muted' : 'em') + '">' + (r.done ? 'مكتمل' : 'نشط') + '</span>' +
-            '</div>'
+            '<div class="glass p10 row"><div><div class="xs b">' + esc(r.name) + '</div><div class="xxs em">يومي: ' + fmt(r.daily) + ' • ' + (r.paidDays || 0) + '/' + (r.totalDays || 90) + ' يوم</div></div><span class="xxs b ' + (r.done ? 'muted' : 'em') + '">' + (r.done ? 'مكتمل' : 'نشط') + '</span></div>'
           ).join('')
-        : '<div class="glass p10 tc xs muted">يمكنك شراء أكثر من روبوت • الأرباح تنزل تلقائياً الساعة 12:00 ليلاً</div>';
+        : '<div class="glass p10 tc xs muted">يمكنك شراء أكثر من روبوت • الأرباح تنزل الساعة 12:00 ليلاً</div>';
     }
 
     function renderHistory() {
@@ -738,64 +551,25 @@
       const items = (historyFilter === 'all' ? all : all.filter((t) => t.type === historyFilter)).slice(0, 12);
       $('hist-count').textContent = all.length + ' عملية';
       $('history-list').innerHTML = items.length
-        ? items.map((t) => {
-            const plus = typeof t.plus === 'boolean' ? t.plus : t.type === 'deposit';
-            return '<div class="glass p10 row"><div><div class="xs b">' + esc(t.title) + '</div><div class="xxs muted">' + esc(t.date) + '</div></div><span class="xs b ' + (plus ? 'em' : 'red') + '">' + (plus ? '+' : '-') + ' ' + fmt(t.amount) + '</span></div>';
-          }).join('')
+        ? items.map((t) => '<div class="glass p10 row"><div><div class="xs b">' + esc(t.title) + '</div><div class="xxs muted">' + esc(t.date) + '</div></div><span class="xs b ' + (t.plus ? 'em' : 'red') + '">' + (t.plus ? '+' : '-') + ' ' + fmt(t.amount) + '</span></div>').join('')
         : '<div class="glass p14 tc xs muted">لا توجد عمليات بعد</div>';
     }
 
-    function renderAdmin() {
-      $('adm-bal').textContent = fmt(db.balance);
-      $('adm-subs-cnt').textContent = (db.activeRobots || []).filter((r) => !r.done).length;
-      $('adm-pending').textContent = db.pendingRequests.length;
-      $('admin-requests').innerHTML = db.pendingRequests.length
-        ? db.pendingRequests.slice(0, 8).map((r) =>
-            '<div class="glass p10 row">' +
-              '<div>' +
-                '<div class="xs b ' + (r.type === 'deposit' ? 'em' : 'pur') + '">' + (r.type === 'deposit' ? 'طلب إيداع' : 'طلب سحب') + ' — ' + esc(r.method) + '</div>' +
-                '<div class="xs b">' + fmt(r.amount) + '</div>' +
-                '<div class="xxs muted">' + esc(r.target) + ' • ' + esc(r.date) + '</div>' +
-              '</div>' +
-              '<div class="row">' +
-                '<button type="button" onclick="processReq(' + r.id + ',true)" class="btn btn-ok btn-sm">قبول</button>' +
-                '<button type="button" onclick="processReq(' + r.id + ',false)" class="btn btn-red btn-sm">رفض</button>' +
-              '</div>' +
-            '</div>'
-          ).join('')
-        : '<div class="glass p14 tc xs muted">لا توجد طلبات معلقة</div>';
-
-      $('admin-notices-list').innerHTML = db.notices.slice(0, 4).map((n) =>
-        '<div class="glass p10 row">' +
-          '<div><div class="xxs sky b">' + targetName(n.target) + ' • ' + esc(n.date) + '</div><div class="xs b">' + esc(n.title) + '</div></div>' +
-          '<button type="button" onclick="deleteAdminNotice(\'' + n.id + '\')" class="btn btn-red btn-sm">حذف</button>' +
-        '</div>'
-      ).join('');
-    }
-
     function renderAll() {
-      const activeCnt = (db.activeRobots || []).filter((r) => !r.done).length;
-      $('ui-robots-count').textContent = activeCnt;
+      $('ui-robots-count').textContent = (db.activeRobots || []).filter((r) => !r.done).length;
       $('ui-balance').textContent = hideBalance ? '•••••• د.ع' : fmt(db.balance);
       $('wallet-bal-mini').textContent = fmt(db.balance);
       $('ui-profit').textContent = fmt(db.profit);
       $('ui-deposits').textContent = fmt(db.totalDeposits);
       $('ui-withdraws').textContent = fmt(db.totalWithdraws);
-      const unread = getUserNotices().filter((n) => !(db.readNoticeIds || []).includes(n.id)).length;
+      const isSub = (db.activeRobots || []).some((r) => !r.done);
+      const unread = (db.notices || []).filter((n) => (n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub)) && !(db.readNoticeIds || []).includes(n.id)).length;
       $('notice-badge').textContent = unread;
       $('notice-badge').classList.toggle('hidden', unread === 0);
-      updatePayDisplay();
-      updateFeePreview();
-      renderMyRobots();
-      renderHistory();
-      renderAdmin();
-      updateMidnightClock();
+      updatePayDisplay(); updateFeePreview(); renderMyRobots(); renderHistory(); updateMidnightClock();
     }
 
-    renderPackages();
-    settleMidnightProfits(false);
-    openTab('home');
-    checkUnreadNotice();
+    renderPackages(); settleMidnightProfits(false); openTab('home'); checkUnreadNotice();
     setInterval(updateMidnightClock, 1000);
   </script>
 </body>
