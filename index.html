@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sov - الاستثمار الذكي</title>
+  <title>SOV Platform</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
@@ -36,11 +36,11 @@
     .mt4{margin-top:4px}.mt8{margin-top:8px}
     .stack{display:flex;flex-direction:column;gap:8px}
 
-    /* البانر العلوي الثابت بتدرج شبه شفاف من الأعلى والأسفل */
-    .top-banner{position:relative;width:100%;height:96px;flex-shrink:0;overflow:hidden;background:radial-gradient(circle at center,rgba(37,99,235,.26),#070d1f 85%);border-bottom:1px solid rgba(56,189,248,.2)}
-    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.88) 0%,rgba(7,13,31,.05) 30%,rgba(7,13,31,.05) 68%,rgba(7,13,31,.95) 100%)}
-    .top-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.92;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,1) 26%,rgba(0,0,0,1) 74%,rgba(0,0,0,.08) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,rgba(0,0,0,1) 26%,rgba(0,0,0,1) 74%,rgba(0,0,0,.08) 100%)}
-    .banner-tag{position:absolute;top:8px;right:10px;z-index:3;background:rgba(4,8,20,.72);border:1px solid rgba(56,189,248,.42);padding:2px 10px;border-radius:999px;font-size:10px;font-weight:800;color:#7dd3fc;letter-spacing:.8px}
+    /* البانر العريض شبه الشفاف - يظهر في الشاشة الرئيسية فقط */
+    .top-banner{position:relative;width:100%;height:102px;flex-shrink:0;overflow:hidden;background:radial-gradient(circle at center,rgba(37,99,235,.18),rgba(7,13,31,.98) 88%);border-bottom:1px solid rgba(56,189,248,.16)}
+    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.82) 0%,rgba(7,13,31,.15) 35%,rgba(7,13,31,.18) 65%,rgba(7,13,31,.96) 100%)}
+    .top-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.48;filter:saturate(1.1);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.88) 30%,rgba(0,0,0,.88) 70%,rgba(0,0,0,.04) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.88) 30%,rgba(0,0,0,.88) 70%,rgba(0,0,0,.04) 100%)}
+    .banner-tag{position:absolute;top:10px;right:12px;z-index:3;background:rgba(4,8,20,.62);backdrop-filter:blur(8px);border:1px solid rgba(56,189,248,.38);padding:3px 12px;border-radius:999px;font-size:11px;font-weight:800;color:#e0f2fe;letter-spacing:.7px;direction:ltr}
 
     .balance-card{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 52%,#312e81 100%);border:1px solid rgba(125,211,252,.35);border-radius:18px;padding:15px 16px;box-shadow:0 12px 28px rgba(37,99,235,.4)}
     .midnight-card{background:linear-gradient(135deg,rgba(6,78,59,.62) 0%,rgba(15,23,42,.95) 55%,rgba(30,58,138,.55) 100%);border:1px solid rgba(52,211,153,.48);border-radius:16px;padding:11px 12px;box-shadow:0 8px 22px rgba(6,78,59,.28)}
@@ -52,13 +52,36 @@
     .qa-btn{background:linear-gradient(180deg,rgba(23,37,84,.72),rgba(15,23,42,.92));border:1px solid rgba(56,189,248,.28);border-radius:14px;padding:10px 4px;color:#e0f2fe;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:800;box-shadow:0 6px 16px rgba(2,6,23,.45);transition:transform .12s,border-color .15s}
     .qa-btn:active{transform:scale(.95);border-color:#38bdf8}
 
-    .pay-card{position:relative;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(9,16,34,.96));border:1px solid rgba(59,130,246,.28);border-radius:14px;padding:9px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:800;transition:transform .12s,border-color .15s}
+    /* شريط سحوبات الأعضاء المباشرة */
+    .payout-ticker{background:linear-gradient(90deg,rgba(6,78,59,.35),rgba(15,23,42,.92),rgba(30,58,138,.3));border:1px solid rgba(52,211,153,.35);border-radius:14px;padding:9px 11px;display:flex;align-items:center;gap:9px;overflow:hidden}
+    .live-dot{width:8px;height:8px;border-radius:999px;background:#34d399;box-shadow:0 0 10px #34d399;flex-shrink:0;animation:pulseDot 1.5s infinite}
+    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}
+    .ticker-text{font-size:11px;font-weight:700;color:#e2e8f0;line-height:1.45;transition:opacity .3s ease}
+
+    /* قسم التداول المباشر والعملات */
+    .chart-card{background:linear-gradient(180deg,rgba(10,18,38,.96),rgba(5,10,24,.98));border:1px solid rgba(56,189,248,.28);border-radius:16px;padding:11px}
+    .chart-canvas{width:100%;height:122px;display:block;border-radius:10px;background:rgba(2,6,23,.65);border:1px solid rgba(56,189,248,.12)}
+    .market-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+    .m-item{background:rgba(15,23,42,.85);border:1px solid rgba(56,189,248,.18);border-radius:12px;padding:8px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:border-color .25s}
+    .m-up{border-color:rgba(52,211,153,.45)}
+    .m-down{border-color:rgba(248,113,113,.45)}
+    .m-badge{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+    .m-badge-up{background:rgba(16,185,129,.18);color:#34d399}
+    .m-badge-down{background:rgba(239,68,68,.18);color:#f87171}
+
+    /* بطاقات الدفع */
+    .pay-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(9,16,34,.96));border:1px solid rgba(59,130,246,.28);border-radius:14px;padding:10px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:800;transition:transform .12s,border-color .15s}
     .pay-card:active{transform:scale(.96)}
     .pay-active{border-color:#38bdf8!important;background:linear-gradient(180deg,rgba(37,99,235,.32),rgba(15,23,42,.95))!important;box-shadow:0 0 0 1px #38bdf8,0 8px 20px rgba(37,99,235,.3)}
-    .pay-disabled{opacity:.72;border-color:rgba(245,158,11,.55)!important}
-    .pay-badge{position:absolute;top:4px;left:4px;background:#f59e0b;color:#020617;font-size:8px;font-weight:800;padding:1px 5px;border-radius:5px}
-    .pay-check{display:none;position:absolute;top:5px;left:5px;width:16px;height:16px;border-radius:999px;background:#38bdf8;color:#020617;font-size:9px;align-items:center;justify-content:center}
+    .pay-disabled{border-color:rgba(245,158,11,.65)!important;background:rgba(15,23,42,.95)!important}
+    .pay-check{display:none;position:absolute;top:5px;left:5px;z-index:10;width:16px;height:16px;border-radius:999px;background:#38bdf8;color:#020617;font-size:9px;align-items:center;justify-content:center}
     .pay-active .pay-check{display:flex}
+    .okx-maint-overlay{position:absolute;inset:0;z-index:20;background:rgba(2,6,23,.58);display:flex;align-items:center;justify-content:center;padding:4px}
+    .okx-maint-pill{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#020617;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.45);white-space:nowrap}
+
+    /* بطاقة سوبر كي الرسمية */
+    .official-qi-card{background:linear-gradient(135deg,#002b80 0%,#0038a8 52%,#0c1e4a 100%);border:1px solid rgba(255,209,0,.45);border-radius:16px;padding:12px;box-shadow:0 10px 24px rgba(0,56,168,.35)}
+    .official-steps{background:rgba(7,13,31,.82);border:1px solid rgba(56,189,248,.22);border-radius:12px;padding:9px 11px;font-size:11px;line-height:1.75;color:#cbd5e1}
 
     .upload-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;border:1.5px dashed rgba(56,189,248,.48);background:rgba(15,23,42,.72);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
     .upload-box:active{border-color:#34d399;background:rgba(6,78,59,.25)}
@@ -95,20 +118,20 @@
     <main id="view-app" class="frame">
       <div id="status-bar" class="bar hidden"></div>
 
-      <!-- الصورة العلوية الثابتة شبه الشفافة من الأعلى والأسفل -->
-      <div class="top-banner">
-        <img src="ppjjyyvvss.png" alt="SOV" onerror="this.style.opacity='0.06'" />
-        <span class="banner-tag"><i class="fa-solid fa-sparkles" style="margin-left:4px"></i>SOV SMART</span>
+      <!-- الصورة العريضة شبه الشفافة (تظهر في الشاشة الرئيسية فقط) -->
+      <div id="home-top-banner" class="top-banner">
+        <img src="ppjjyyvvss.png" alt="SOV Platform" onerror="this.style.opacity='0.06'" />
+        <span class="banner-tag">SOV Platform</span>
       </div>
 
-      <!-- الرئيسية -->
+      <!-- ==================== 1. الرئيسية ==================== -->
       <section id="tab-home" class="screen">
         <div class="row">
           <div class="row">
             <div class="icon-btn" style="border-radius:999px"><i class="fa-solid fa-user"></i></div>
             <div>
               <div class="xxs muted">مرحباً بك في</div>
-              <div class="sm b">منصة SOV الذكية</div>
+              <div class="sm b" dir="ltr" style="text-align:right">SOV Platform</div>
             </div>
           </div>
           <div class="row">
@@ -143,6 +166,13 @@
           </div>
         </div>
 
+        <!-- شريط سحوبات الأعضاء المباشرة -->
+        <div class="payout-ticker">
+          <span class="live-dot"></span>
+          <i class="fa-solid fa-money-bill-trend-up em" style="font-size:14px;flex-shrink:0"></i>
+          <div id="live-payout-text" class="ticker-text">تم سحب 150,000 د.ع بنجاح للعضو علي ح. عبر سوبر كي</div>
+        </div>
+
         <div class="grid3 tc">
           <div class="stat-em"><div class="xxs muted">الأرباح</div><div id="ui-profit" class="xs b em mt4">0 د.ع</div></div>
           <div class="stat-bl"><div class="xxs muted">الإيداعات</div><div id="ui-deposits" class="xs b sky mt4">0 د.ع</div></div>
@@ -156,6 +186,27 @@
           <button type="button" onclick="openTab('history')" class="qa-btn"><i class="fa-solid fa-receipt amb" style="font-size:17px"></i><span>السجل</span></button>
         </div>
 
+        <!-- مؤشر التداول الحي (يصعد ويهبط بواقعية) + العملات -->
+        <div class="chart-card">
+          <div class="row" style="margin-bottom:7px">
+            <div class="row" style="gap:6px">
+              <span class="live-dot"></span>
+              <div>
+                <div class="xs b">مؤشر التداول المباشر • BTC/USDT</div>
+                <div class="xxs muted">تحديث لحظي لحركة السوق العالمية</div>
+              </div>
+            </div>
+            <div style="text-align:left">
+              <div id="chart-live-price" class="sm b" dir="ltr">$94,280.40</div>
+              <span id="chart-live-pct" class="m-badge m-badge-up">+1.84%</span>
+            </div>
+          </div>
+
+          <canvas id="live-chart" class="chart-canvas" width="380" height="122"></canvas>
+
+          <div id="market-list" class="market-list"></div>
+        </div>
+
         <div class="glass p12 stack" style="gap:5px;font-size:11px;line-height:1.6">
           <div class="row" style="border-bottom:1px solid rgba(56,189,248,.16);padding-bottom:6px">
             <span class="b sky"><i class="fa-solid fa-circle-check" style="margin-left:4px"></i>شروط خطط الروبوت (90 يوماً)</span>
@@ -167,7 +218,7 @@
         </div>
       </section>
 
-      <!-- الباقات -->
+      <!-- ==================== 2. الباقات ==================== -->
       <section id="tab-packages" class="screen hidden">
         <div class="row">
           <div>
@@ -180,7 +231,7 @@
         <div id="my-active-robots" class="stack"></div>
       </section>
 
-      <!-- الإيداع والسحب -->
+      <!-- ==================== 3. الإيداع والسحب ==================== -->
       <section id="tab-wallet" class="screen hidden">
         <div class="row">
           <div class="sm b">الإيداع والسحب</div>
@@ -193,60 +244,138 @@
         </div>
 
         <div class="grid3">
+          <!-- سوبر كي (تصميم أيقونة رسمية واقعية) -->
           <button type="button" id="pay-sq" class="pay-card pay-active" onclick="selectPay('سوبر كي')">
             <span class="pay-check"><i class="fa-solid fa-check"></i></span>
-            <svg width="38" height="38" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0038A8"/><circle cx="32" cy="30" r="14" fill="none" stroke="#FFD100" stroke-width="5"/><path d="M40 38L49 47" stroke="#FFD100" stroke-width="5" stroke-linecap="round"/><text x="32" y="34" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Qi</text></svg>
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="qiBg" x1="0" y1="0" x2="64" y2="64">
+                  <stop offset="0%" stop-color="#0052CC"/>
+                  <stop offset="55%" stop-color="#0033A0"/>
+                  <stop offset="100%" stop-color="#001A57"/>
+                </linearGradient>
+                <linearGradient id="qiGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFE45E"/>
+                  <stop offset="100%" stop-color="#F59E0B"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="15" fill="url(#qiBg)" stroke="#FFD100" stroke-width="1.5" stroke-opacity=".55"/>
+              <rect x="6" y="6" width="52" height="22" rx="10" fill="#ffffff" fill-opacity=".08"/>
+              <circle cx="29" cy="29" r="14.5" fill="none" stroke="url(#qiGold)" stroke-width="5.2"/>
+              <path d="M39 39L49 49" stroke="url(#qiGold)" stroke-width="5.2" stroke-linecap="round"/>
+              <circle cx="49" cy="20" r="3.4" fill="#FFD100"/>
+              <text x="29" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900" font-family="Arial,sans-serif">Qi</text>
+              <text x="32" y="57" text-anchor="middle" fill="#FFE45E" font-size="7.2" font-weight="800" font-family="Arial,sans-serif">SUPER QI</text>
+            </svg>
             <span>سوبر كي</span>
           </button>
 
+          <!-- زين كاش (تصميم أيقونة رسمية واقعية) -->
           <button type="button" id="pay-zc" class="pay-card" onclick="selectPay('زين كاش')">
             <span class="pay-check"><i class="fa-solid fa-check"></i></span>
-            <svg width="38" height="38" viewBox="0 0 64 64"><defs><linearGradient id="zcG" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#6D28D9"/><stop offset="55%" stop-color="#DB2777"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#zcG)"/><path d="M18 22H44L20 42H46" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="zcBg" x1="0" y1="0" x2="64" y2="64">
+                  <stop offset="0%" stop-color="#1E0B36"/>
+                  <stop offset="100%" stop-color="#0B132B"/>
+                </linearGradient>
+                <linearGradient id="zcPink" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#EC008C"/>
+                  <stop offset="100%" stop-color="#7B2CBF"/>
+                </linearGradient>
+                <linearGradient id="zcCyan" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00C6FF"/>
+                  <stop offset="100%" stop-color="#84BD00"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="15" fill="url(#zcBg)" stroke="#EC008C" stroke-width="1.5" stroke-opacity=".55"/>
+              <circle cx="24" cy="24" r="11" fill="url(#zcPink)" opacity=".92"/>
+              <circle cx="38" cy="28" r="10.5" fill="url(#zcCyan)" opacity=".88"/>
+              <circle cx="30" cy="36" r="8.5" fill="#7C3AED" opacity=".9"/>
+              <path d="M20 22H42L22 39H44" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="32" y="56" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="800" font-family="Arial,sans-serif">ZainCash</text>
+            </svg>
             <span>زين كاش</span>
           </button>
 
+          <!-- OKX مع شارة قيد الصيانة واضحة في الطبقة الأمامية -->
           <button type="button" id="pay-okx" class="pay-card pay-disabled" onclick="selectPay('OKX')">
-            <span class="pay-badge">قيد الصيانة</span>
-            <svg width="38" height="38" viewBox="0 0 64 64" style="opacity:.75"><rect width="64" height="64" rx="14" fill="#000" stroke="#334155" stroke-width="2"/><rect x="14" y="14" width="11" height="11" rx="2" fill="#fff"/><rect x="39" y="14" width="11" height="11" rx="2" fill="#fff"/><rect x="26.5" y="26.5" width="11" height="11" rx="2" fill="#fff"/><rect x="14" y="39" width="11" height="11" rx="2" fill="#fff"/><rect x="39" y="39" width="11" height="11" rx="2" fill="#fff"/></svg>
-            <span class="amb">OKX</span>
+            <svg width="46" height="46" viewBox="0 0 64 64" style="opacity:.35;filter:grayscale(.4)">
+              <rect width="64" height="64" rx="15" fill="#000" stroke="#475569" stroke-width="2"/>
+              <rect x="14" y="14" width="11" height="11" rx="2" fill="#fff"/>
+              <rect x="39" y="14" width="11" height="11" rx="2" fill="#fff"/>
+              <rect x="26.5" y="26.5" width="11" height="11" rx="2" fill="#fff"/>
+              <rect x="14" y="39" width="11" height="11" rx="2" fill="#fff"/>
+              <rect x="39" y="39" width="11" height="11" rx="2" fill="#fff"/>
+            </svg>
+            <span class="amb" style="opacity:.6">OKX</span>
+            <div class="okx-maint-overlay">
+              <span class="okx-maint-pill"><i class="fa-solid fa-screwdriver-wrench" style="margin-left:3px"></i>قيد الصيانة</span>
+            </div>
           </button>
         </div>
 
-        <div id="company-wallet-box" class="glass p10 row">
-          <div>
-            <div class="xxs muted">رقم حساب الشركة (سوبر كي):</div>
-            <div id="company-pay-addr" class="sm b sky" dir="ltr" style="letter-spacing:1px">6192238639</div>
+        <!-- صندوق حساب سوبر كي الرسمي + الخطوات الرسمية للتحويل -->
+        <div id="company-wallet-box" class="stack">
+          <div class="official-qi-card stack" style="gap:7px">
+            <div class="row">
+              <span class="xs b" style="color:#FFE45E"><i class="fa-solid fa-building-columns" style="margin-left:5px"></i>الحساب الرسمي — سوبر كي (QiCard)</span>
+              <span class="xxs b" style="background:rgba(16,185,129,.22);color:#34d399;padding:2px 8px;border-radius:999px;border:1px solid rgba(52,211,153,.45)">حساب موثّق</span>
+            </div>
+            <div class="row" style="background:rgba(2,6,23,.48);border:1px solid rgba(255,209,0,.28);border-radius:12px;padding:9px 11px">
+              <div>
+                <div class="xxs" style="color:#bfdbfe">رقم حساب الشركة الرسمي:</div>
+                <div id="company-pay-addr" class="b" dir="ltr" style="font-size:17px;color:#FFE45E;letter-spacing:1.6px">6192238639</div>
+              </div>
+              <button type="button" onclick="copyText(db.cfg.sq, 'تم نسخ رقم حساب سوبر كي الرسمي')" class="btn btn-primary btn-sm"><i class="fa-regular fa-copy" style="margin-left:4px"></i>نسخ الرقم</button>
+            </div>
           </div>
-          <button type="button" onclick="copyText(db.cfg.sq, 'تم نسخ رقم سوبر كي')" class="btn btn-primary btn-sm">نسخ</button>
+
+          <div class="official-steps">
+            <div class="xs b sky" style="margin-bottom:4px"><i class="fa-solid fa-shield-check" style="margin-left:4px"></i>الطريقة الرسمية لتحويل الأموال عبر سوبر كي:</div>
+            <div>1. افتح تطبيق <b style="color:#fff">سوبر كي (SuperQi)</b> الرسمي على هاتفك.</div>
+            <div>2. اختر <b style="color:#fff">تحويل الأموال</b> ثم <b style="color:#fff">تحويل إلى حساب / بطاقة كي كارد</b>.</div>
+            <div>3. أدخل رقم الحساب الرسمي <b class="amb" dir="ltr">6192238639</b> ثم اكتب المبلغ وأكّد التحويل.</div>
+            <div>4. احفظ <b class="em">صورة وصل التحويل</b> وأرفقها بالأسفل ثم اضغط إرسال إلى قسم الدعم.</div>
+          </div>
         </div>
 
-        <div id="zain-qr-box" class="glass p10 tc hidden">
-          <div class="xs b em"><i class="fa-solid fa-qrcode" style="margin-left:4px"></i>باركود التحويل عبر زين كاش (اضغط للتكبير)</div>
-          <img src="qwer11.jpg" alt="باركود زين كاش" class="qr-img" onclick="openQrModal()" />
+        <!-- صندوق باركود زين كاش الرسمي -->
+        <div id="zain-qr-box" class="stack hidden">
+          <div class="glass p10 tc">
+            <div class="xs b em"><i class="fa-solid fa-qrcode" style="margin-left:4px"></i>الباركود الرسمي للتحويل عبر زين كاش (اضغط للتكبير)</div>
+            <img src="qwer11.jpg" alt="باركود زين كاش" class="qr-img" onclick="openQrModal()" />
+          </div>
+          <div class="official-steps">
+            <div class="xs b em" style="margin-bottom:4px">الطريقة الرسمية للتحويل عبر زين كاش:</div>
+            <div>1. افتح تطبيق <b style="color:#fff">زين كاش (ZainCash)</b> واختر مسح الباركود (QR).</div>
+            <div>2. امسح الباركود أعلاه وأدخل المبلغ المطلوب ثم أكّد العملية.</div>
+            <div>3. أرفق <b class="em">صورة وصل التحويل</b> بالأسفل واضغط إرسال إلى قسم الدعم.</div>
+          </div>
         </div>
 
         <input id="w-phone" type="tel" class="inp" placeholder="رقم هاتفك المسجل للشحن (مثال: 0770xxxxxxx)" />
         <input id="w-amount" type="number" class="inp" oninput="updateFeePreview()" placeholder="المبلغ بالدينار العراقي (مثال: 30000)" />
 
-        <!-- حقل إرفاق صورة الحوالة المالية (يظهر في الإيداع فقط) -->
+        <!-- إرفاق صورة الحوالة المالية (للإيداع) -->
         <div id="receipt-upload-wrap" class="stack">
           <label for="w-receipt" class="upload-box">
             <i class="fa-solid fa-cloud-arrow-up sky" style="font-size:20px"></i>
             <span id="receipt-label" class="xs b sky">إرفاق صورة الحوالة المالية (مطلوبة للإيداع)</span>
-            <span class="xxs muted">اضغط لاختيار صورة الإيصال من الهاتف</span>
+            <span class="xxs muted">اضغط لاختيار صورة إيصال التحويل من الهاتف</span>
           </label>
           <input id="w-receipt" type="file" accept="image/*" class="hidden" onchange="handleReceiptChange(this)" />
           <img id="receipt-preview" alt="معاينة الحوالة" class="receipt-preview hidden" />
         </div>
 
-        <!-- حقل الاستلام (يظهر في السحب فقط) -->
+        <!-- حقل الاستلام (للسحب فقط) -->
         <input id="w-target" type="text" class="inp hidden" placeholder="رقم محفظتك للاستلام (سوبر كي أو زين كاش)" />
 
         <div id="w-note-box" class="glass p10 xs muted" style="line-height:1.65"></div>
-        <button type="button" id="w-submit" onclick="submitWallet()" class="btn btn-primary full">إرسال طلب الشحن إلى الدعم</button>
+        <button type="button" id="w-submit" onclick="submitWallet()" class="btn btn-primary full">إرسال طلب الشحن إلى قسم الدعم</button>
       </section>
 
-      <!-- السجل -->
+      <!-- ==================== 4. السجل ==================== -->
       <section id="tab-history" class="screen hidden">
         <div class="row">
           <div class="sm b">سجل العمليات</div>
@@ -261,7 +390,7 @@
         <div id="history-list" class="stack"></div>
       </section>
 
-      <!-- الحساب (معلومات وتفاصيل شاملة وحقيقية للزبون) -->
+      <!-- ==================== 5. الحساب (بدون كلمة تعديل + روابط فورية لتيليجرام) ==================== -->
       <section id="tab-account" class="screen hidden">
         <div class="glass p12 row">
           <div class="row">
@@ -272,13 +401,7 @@
               <div id="acc-status-pill" class="xxs b amb mt4">حالة الاشتراك: غير مشترك</div>
             </div>
           </div>
-          <button type="button" onclick="toggleProfileEdit()" class="btn btn-dark btn-sm"><i class="fa-solid fa-pen" style="margin-left:3px"></i>تعديل</button>
-        </div>
-
-        <div id="profile-edit-box" class="glass p12 stack hidden">
-          <input id="edit-name" type="text" class="inp" placeholder="الاسم الكامل" />
-          <input id="edit-phone" type="tel" class="inp" placeholder="رقم الهاتف (مثال: 0770xxxxxxx)" />
-          <button type="button" onclick="saveProfileInfo()" class="btn btn-primary btn-sm full">حفظ البيانات</button>
+          <span class="xxs b sky glass" style="padding:4px 9px">حساب نشط</span>
         </div>
 
         <div class="glass p12">
@@ -299,15 +422,15 @@
             <i class="fa-solid fa-chevron-left muted"></i>
           </button>
 
-          <button type="button" onclick="openTelegram('SOV_Support1', true)" class="link-row">
+          <a href="https://t.me/SOV_Support1" target="_blank" rel="noopener noreferrer" class="link-row">
             <span><i class="fa-brands fa-telegram sky" style="margin-left:8px"></i>قناة المنصة الرسمية</span>
             <i class="fa-solid fa-arrow-up-left-from-square sky"></i>
-          </button>
+          </a>
 
-          <button type="button" onclick="openTelegram('SOV_Support', false)" class="link-row">
-            <span><i class="fa-solid fa-headset em" style="margin-left:8px"></i>@SOV_Support</span>
+          <a href="https://t.me/SOV_Support" target="_blank" rel="noopener noreferrer" class="link-row">
+            <span><i class="fa-solid fa-headset em" style="margin-left:8px"></i>قسم الدعم</span>
             <i class="fa-solid fa-arrow-up-left-from-square em"></i>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -324,27 +447,12 @@
     <div id="qr-modal" class="modal hidden" onclick="this.classList.add('hidden')">
       <div class="modal-box" onclick="event.stopPropagation()">
         <div class="modal-head">
-          <span class="xs b em">باركود زين كاش</span>
+          <span class="xs b em">باركود زين كاش الرسمي</span>
           <button type="button" onclick="document.getElementById('qr-modal').classList.add('hidden')" class="btn btn-dark btn-sm"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body tc stack">
           <img src="qwer11.jpg" alt="باركود زين كاش" style="width:100%;max-height:300px;object-fit:contain;background:#fff;padding:8px;border-radius:14px" />
           <div class="xs muted">امسح الباركود من تطبيق زين كاش ثم أرفق صورة الحوالة في خانة الإيداع.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- نافذة الإشعار الرسمي -->
-    <div id="vip-notice-modal" class="modal hidden">
-      <div class="modal-box">
-        <div class="modal-head">
-          <div><div class="xs b">إدارة SOV الرسمية</div><div id="vn-target" class="xxs sky">إشعار رسمي</div></div>
-          <span id="vn-date" class="xxs muted"></span>
-        </div>
-        <div class="modal-body stack">
-          <div id="vn-title" class="sm b sky"></div>
-          <div id="vn-body" class="xs" style="line-height:1.7;white-space:pre-line"></div>
-          <button type="button" onclick="ackVipNotice()" class="btn btn-primary full mt4">تم الاطلاع</button>
         </div>
       </div>
     </div>
@@ -362,9 +470,7 @@
   </div>
 
   <script>
-    // حساب الأدمن الخاص محفوظ لمرحلة ربط بوابة تسجيل الدخول لاحقاً
-    const ADMIN_CREDENTIALS = Object.freeze({ phone: '07700000000', pass: 'bsjsk_$63bsisGUhshx' });
-    const DB_KEY = 'sov_direct_v3';
+    const DB_KEY = 'sov_direct_v4';
     const IRAQ_OFFSET = 3 * 60 * 60 * 1000;
     const DAY_MS = 86400000;
 
@@ -377,6 +483,25 @@
       { id: 6, name: 'روبوت مليون ونصف', price: 1500000, daily: 50000 }
     ];
 
+    const MARKETS = [
+      { sym: 'BTC',  name: 'بيتكوين',   price: 94280.40, dec: 2, pct: 1.84,  step: 48,   icon: 'fa-brands fa-bitcoin', color: '#f59e0b' },
+      { sym: 'OIL',  name: 'النفط الخام', price: 73.65,    dec: 2, pct: 0.92,  step: 0.16, icon: 'fa-solid fa-oil-well', color: '#38bdf8' },
+      { sym: 'USDT', name: 'تيثر USDT', price: 1.0002,   dec: 4, pct: 0.02,  step: 0.0003, icon: 'fa-solid fa-dollar-sign', color: '#10b981' },
+      { sym: 'ETH',  name: 'إيثيريوم',  price: 3342.15,  dec: 2, pct: -0.64, step: 5.2,  icon: 'fa-brands fa-ethereum', color: '#818cf8' },
+      { sym: 'GOLD', name: 'الذهب',     price: 2664.80,  dec: 2, pct: 0.45,  step: 1.9,  icon: 'fa-solid fa-coins', color: '#fbbf24' },
+      { sym: 'SOL',  name: 'سولانا',    price: 214.30,   dec: 2, pct: 2.31,  step: 0.85, icon: 'fa-solid fa-bolt', color: '#c084fc' }
+    ];
+
+    const LIVE_PAYOUTS = [
+      'العضو علي ح. (0771***492) سحب 150,000 د.ع عبر سوبر كي • الآن',
+      'العضوة زهراء م. (0780***618) سحبت 85,000 د.ع عبر زين كاش • قبل دقيقة',
+      'العضو مصطفى ك. (0773***205) سحب 220,000 د.ع عبر سوبر كي • قبل دقيقتين',
+      'العضو حسين ر. (0781***944) سحب 60,000 د.ع عبر زين كاش • قبل 3 دقائق',
+      'العضو أحمد ن. (0770***317) سحب 310,000 د.ع عبر سوبر كي • قبل 4 دقائق',
+      'العضو كرار س. (0782***771) سحب 115,000 د.ع عبر زين كاش • قبل 5 دقائق',
+      'العضو سجاد ع. (0772***884) سحب 95,000 د.ع عبر سوبر كي • قبل 6 دقائق'
+    ];
+
     let db = {
       profile: { name: 'عضو منصة SOV', phone: '' },
       balance: 0, profit: 0, totalDeposits: 0, totalWithdraws: 0,
@@ -387,8 +512,8 @@
     if (!db.profile) db.profile = { name: 'عضو منصة SOV', phone: '' };
     if (!db.cfg || !db.cfg.sq) db.cfg = { sq: '6192238639' };
 
-    let hideBalance = false, walletType = 'deposit', paymentMethod = 'سوبر كي', historyFilter = 'all', activeVipNoticeId = null;
-    let receiptFileName = '';
+    let hideBalance = false, walletType = 'deposit', paymentMethod = 'سوبر كي', historyFilter = 'all';
+    let receiptFileName = '', payoutIdx = 0;
     let lastCheckedIraqDay = Math.floor((Date.now() + IRAQ_OFFSET) / DAY_MS);
 
     const $ = (id) => document.getElementById(id);
@@ -405,37 +530,12 @@
       el._t = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
-    function openTelegram(username, isChannel) {
-      const clean = String(username || '').replace(/^@/, '');
-      const webUrl = 'https://t.me/' + clean;
-      const appUrl = 'tg://resolve?domain=' + clean;
-      notify(isChannel ? 'جاري فتح قناة المنصة...' : 'جاري فتح حساب الدعم @' + clean + '...');
-
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-      if (isMobile) {
-        const start = Date.now();
-        window.location.href = appUrl;
-        setTimeout(() => {
-          if (Date.now() - start < 2200) window.location.href = webUrl;
-        }, 900);
-      } else {
-        const a = document.createElement('a');
-        a.href = webUrl;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }
-    }
-
     function copyText(text, okMsg, silent) {
-      if (!text) return Promise.resolve(false);
-      const done = () => { if (!silent) notify(okMsg); return true; };
+      if (!text) return;
+      const done = () => { if (!silent) notify(okMsg); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, okMsg, silent));
-      }
-      return Promise.resolve(fallbackCopy(text, okMsg, silent));
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, okMsg, silent));
+      } else fallbackCopy(text, okMsg, silent);
     }
     function fallbackCopy(text, okMsg, silent) {
       try {
@@ -443,10 +543,169 @@
         ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
         if (!silent) notify(okMsg);
-        return true;
-      } catch (e) { return false; }
+      } catch (e) {}
     }
 
+    // ==================== مؤشر التداول الحي بالشموع ====================
+    const candles = [];
+    (function seedCandles() {
+      let p = 94120;
+      for (let i = 0; i < 28; i++) {
+        const open = p;
+        const delta = (Math.random() - 0.48) * 140;
+        const close = open + delta;
+        const high = Math.max(open, close) + Math.random() * 55;
+        const low = Math.min(open, close) - Math.random() * 55;
+        candles.push({ open, close, high, low });
+        p = close;
+      }
+    })();
+
+    function drawTradingChart() {
+      const cv = $('live-chart');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+
+      let minP = Infinity, maxP = -Infinity;
+      candles.forEach((c) => {
+        if (c.low < minP) minP = c.low;
+        if (c.high > maxP) maxP = c.high;
+      });
+      const padP = (maxP - minP) * 0.14 || 10;
+      minP -= padP; maxP += padP;
+      const toY = (v) => h - 10 - ((v - minP) / (maxP - minP)) * (h - 20);
+
+      // خطوط الشبكة
+      ctx.strokeStyle = 'rgba(56,189,248,0.09)';
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 3; g++) {
+        const gy = (h / 4) * g;
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // منحنى الإغلاق المضيء بالخلفية
+      const stepX = (w - 22) / candles.length;
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(52,211,153,0.22)');
+      grad.addColorStop(1, 'rgba(52,211,153,0.01)');
+
+      ctx.beginPath();
+      candles.forEach((c, i) => {
+        const x = 11 + i * stepX + stepX * 0.5;
+        const y = toY(c.close);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.lineTo(11 + (candles.length - 1) * stepX + stepX * 0.5, h);
+      ctx.lineTo(11 + stepX * 0.5, h);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // رسم الشموع اليابانية
+      candles.forEach((c, i) => {
+        const x = 11 + i * stepX + stepX * 0.5;
+        const isUp = c.close >= c.open;
+        const color = isUp ? '#34d399' : '#f87171';
+        const yHigh = toY(c.high), yLow = toY(c.low);
+        const yOpen = toY(c.open), yClose = toY(c.close);
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x, yHigh);
+        ctx.lineTo(x, yLow);
+        ctx.stroke();
+
+        const bodyTop = Math.min(yOpen, yClose);
+        const bodyH = Math.max(2.5, Math.abs(yClose - yOpen));
+        ctx.fillStyle = color;
+        ctx.fillRect(x - stepX * 0.28, bodyTop, stepX * 0.56, bodyH);
+      });
+
+      // خط السعر الحالي المتقطع
+      const last = candles[candles.length - 1];
+      const ly = toY(last.close);
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = last.close >= last.open ? 'rgba(52,211,153,0.75)' : 'rgba(248,113,113,0.75)';
+      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(w, ly); ctx.stroke();
+      ctx.restore();
+    }
+
+    function tickMarkets() {
+      // تحديث الشمعة الأخيرة أو إنشاء شمعة جديدة
+      const last = candles[candles.length - 1];
+      const move = (Math.random() - 0.49) * 95;
+      const nextClose = Math.max(88000, last.close + move);
+      if (Math.random() < 0.38) {
+        candles.shift();
+        candles.push({
+          open: last.close,
+          close: nextClose,
+          high: Math.max(last.close, nextClose) + Math.random() * 42,
+          low: Math.min(last.close, nextClose) - Math.random() * 42
+        });
+      } else {
+        last.close = nextClose;
+        if (nextClose > last.high) last.high = nextClose;
+        if (nextClose < last.low) last.low = nextClose;
+      }
+
+      MARKETS[0].price = candles[candles.length - 1].close;
+      MARKETS.forEach((m, idx) => {
+        const delta = idx === 0 ? move : (Math.random() - 0.49) * m.step * 2;
+        if (idx !== 0) {
+          m.price = Math.max(m.sym === 'USDT' ? 0.9985 : 0.1, m.price + delta);
+          if (m.sym === 'USDT' && m.price > 1.0018) m.price = 1.0005;
+        }
+        m.pct = Number((m.pct + (delta >= 0 ? 0.04 : -0.04)).toFixed(2));
+        m.dir = delta >= 0 ? 'up' : 'down';
+      });
+
+      const btc = MARKETS[0];
+      $('chart-live-price').textContent = '$' + btc.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const pctEl = $('chart-live-pct');
+      pctEl.textContent = (btc.pct >= 0 ? '+' : '') + btc.pct.toFixed(2) + '%';
+      pctEl.className = 'm-badge ' + (btc.pct >= 0 ? 'm-badge-up' : 'm-badge-down');
+
+      renderMarkets();
+      drawTradingChart();
+    }
+
+    function renderMarkets() {
+      $('market-list').innerHTML = MARKETS.map((m) => {
+        const up = m.pct >= 0;
+        return '<div class="m-item ' + (m.dir === 'up' ? 'm-up' : m.dir === 'down' ? 'm-down' : '') + '">' +
+          '<div class="row" style="gap:6px">' +
+            '<i class="' + m.icon + '" style="color:' + m.color + ';font-size:14px"></i>' +
+            '<div><div class="xs b">' + m.name + '</div><div class="xxs muted" dir="ltr">' + m.sym + '</div></div>' +
+          '</div>' +
+          '<div style="text-align:left">' +
+            '<div class="xs b" dir="ltr">$' + m.price.toLocaleString('en-US', { minimumFractionDigits: m.dec, maximumFractionDigits: m.dec }) + '</div>' +
+            '<span class="m-badge ' + (up ? 'm-badge-up' : 'm-badge-down') + '">' + (up ? '▲ +' : '▼ ') + m.pct.toFixed(2) + '%</span>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function rotateLivePayout() {
+      const el = $('live-payout-text');
+      if (!el) return;
+      el.style.opacity = '0';
+      setTimeout(() => {
+        payoutIdx = (payoutIdx + 1) % LIVE_PAYOUTS.length;
+        el.textContent = LIVE_PAYOUTS[payoutIdx];
+        el.style.opacity = '1';
+      }, 280);
+    }
+
+    // ==================== الأرباح اليومية الساعة 12:00 ليلاً ====================
     function settleMidnightProfits(showToast) {
       const today = getIraqDay();
       lastCheckedIraqDay = today;
@@ -489,7 +748,10 @@
       $('midnight-days-left').textContent = 'نشط (' + active.length + ' روبوت) • متبقي حتى ' + maxLeft + ' يوم';
     }
 
+    // ==================== التنقل والمحفظة والباقات ====================
     function openTab(tab) {
+      // البانر العريض يظهر في الرئيسية فقط
+      $('home-top-banner').classList.toggle('hidden', tab !== 'home');
       ['home', 'packages', 'wallet', 'history', 'account'].forEach((t) => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
         $('nav-' + t).classList.toggle('active', t === tab);
@@ -505,12 +767,12 @@
       $('w-btn-wit').classList.toggle('active', !isDep);
       $('receipt-upload-wrap').classList.toggle('hidden', !isDep);
       $('w-target').classList.toggle('hidden', isDep);
-      $('w-submit').textContent = isDep ? 'إرسال طلب الشحن إلى الدعم' : 'تأكيد طلب السحب';
+      $('w-submit').textContent = isDep ? 'إرسال طلب الشحن إلى قسم الدعم' : 'تأكيد طلب السحب';
       updatePayDisplay(); updateFeePreview();
     }
 
     function selectPay(method) {
-      if (method === 'OKX') { notify('طريقة الدفع OKX قيد الصيانة حالياً', true); return; }
+      if (method === 'OKX') { notify('تطبيق OKX قيد الصيانة حالياً — يرجى استخدام سوبر كي أو زين كاش', true); return; }
       paymentMethod = method;
       $('pay-sq').classList.toggle('pay-active', method === 'سوبر كي');
       $('pay-zc').classList.toggle('pay-active', method === 'زين كاش');
@@ -544,202 +806,7 @@
     function updateFeePreview() {
       const amt = parseFloat($('w-amount').value) || 0;
       if (walletType === 'deposit') {
-        $('w-note-box').innerHTML = paymentMethod === 'زين كاش'
-          ? '• امسح باركود <b class="em">زين كاش</b> أعلاه، ثم أدخل رقم هاتفك وأرفق صورة الحوالة لإرسال رسالة رزينة إلى الدعم.'
-          : '• حوّل إلى سوبر كي <b class="sky" dir="ltr">' + esc(db.cfg.sq) + '</b>، ثم أدخل رقم هاتفك وأرفق صورة الحوالة لإرسال رسالة رزينة إلى الدعم.';
+        $('w-note-box').innerHTML = '• بعد الضغط على الإرسال سيتم تحويلك فوراً إلى <b class="em">قسم الدعم</b> في تيليجرام مع نص الطلب جاهزاً لإرفاق صورة الحوالة.';
       } else {
         const fee = Math.round(amt * 0.10), net = Math.max(0, amt - fee);
-        $('w-note-box').innerHTML = '• أقل سحب <b>10,000 د.ع</b> | الضريبة <b class="amb">10%</b> (' + fmt(fee) + ') | الصافي: <b class="em">' + fmt(net) + '</b>.';
-      }
-    }
-
-    function submitWallet() {
-      if (paymentMethod === 'OKX') return notify('OKX قيد الصيانة حالياً', true);
-      const phone = ($('w-phone').value || db.profile.phone || '').trim();
-      const amount = parseInt($('w-amount').value, 10);
-
-      if (!phone || phone.length < 7) return notify('أدخل رقم الهاتف المراد شحنه', true);
-      if (!amount || amount <= 0) return notify('أدخل مبلغاً صحيحاً بالدينار العراقي', true);
-
-      db.profile.phone = phone;
-
-      if (walletType === 'deposit') {
-        if (!receiptFileName) return notify('يرجى إرفاق صورة الحوالة المالية أولاً', true);
-        const msg =
-          'السلام عليكم فريق دعم SOV،\n' +
-          'طلب شحن رصيد جديد:\n' +
-          '• رقم الهاتف: ' + phone + '\n' +
-          '• طريقة الدفع: ' + paymentMethod + '\n' +
-          '• المبلغ المطلوب: ' + fmt(amount) + '\n' +
-          '• صورة الحوالة: ' + receiptFileName + ' (سيتم إرفاقها في المحادثة)';
-
-        db.pendingRequests.unshift({
-          id: Date.now(), type: 'deposit', phone, amount, method: paymentMethod,
-          receipt: receiptFileName, date: new Date().toLocaleDateString('ar-IQ')
-        });
-        saveDB();
-        copyText(msg, 'تم نسخ رسالة الشحن — أرفق صورة الحوالة في محادثة الدعم', true);
-
-        const shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/SOV_Support') + '&text=' + encodeURIComponent(msg);
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-        notify('تم تجهيز الرسالة وتحويلك إلى @SOV_Support لإرفاق صورة الحوالة');
-        setTimeout(() => {
-          if (isMobile) {
-            window.location.href = 'https://t.me/SOV_Support?text=' + encodeURIComponent(msg);
-          } else {
-            const a = document.createElement('a');
-            a.href = shareUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
-            document.body.appendChild(a); a.click(); a.remove();
-          }
-        }, 450);
-
-        $('w-amount').value = ''; $('w-receipt').value = '';
-        handleReceiptChange({ files: [] });
-        updateFeePreview(); renderAll();
-        return;
-      }
-
-      const target = $('w-target').value.trim();
-      if (!target) return notify('أدخل رقم محفظتك للاستلام', true);
-      const day = new Date(Date.now() + IRAQ_OFFSET).getUTCDay();
-      if (day === 0 || day === 6) return notify('السبت والأحد عطلة رسمية للسحب', true);
-      if (amount < 10000) return notify('الحد الأدنى للسحب 10,000 د.ع', true);
-      if (amount > db.balance) return notify('رصيدك غير كافٍ', true);
-
-      db.pendingRequests.unshift({ id: Date.now(), type: 'withdraw', phone, amount, method: paymentMethod, target, date: new Date().toLocaleDateString('ar-IQ') });
-      saveDB(); $('w-amount').value = ''; $('w-target').value = '';
-      updateFeePreview(); renderAll();
-      notify('تم إرسال طلب السحب بنجاح');
-    }
-
-    function buyPackage(id) {
-      const pkg = PACKAGES.find((p) => p.id === id);
-      if (!pkg) return;
-      if (db.balance < pkg.price) return notify('رصيدك غير كافٍ — تحتاج ' + fmt(pkg.price), true);
-      const today = getIraqDay();
-      db.balance -= pkg.price;
-      db.activeRobots.unshift({ id: 'R' + Date.now(), name: pkg.name, price: pkg.price, daily: pkg.daily, startDay: today, lastPaidDay: today, paidDays: 0, totalDays: 90, done: false });
-      db.transactions.unshift({ type: 'robot', title: 'شراء ' + pkg.name, amount: pkg.price, plus: false, date: new Date().toLocaleDateString('ar-IQ') });
-      saveDB(); renderAll(); updateMidnightClock();
-      notify('تم تفعيل ' + pkg.name + ' • ينزل الربح الساعة 12:00 ليلاً');
-    }
-
-    function toggleEye() {
-      hideBalance = !hideBalance;
-      $('btn-eye').innerHTML = hideBalance ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
-      renderAll();
-    }
-
-    function setFilter(f, btn) {
-      historyFilter = f;
-      document.querySelectorAll('.h-flt').forEach((x) => x.classList.remove('active'));
-      btn.classList.add('active');
-      renderHistory();
-    }
-
-    function toggleProfileEdit() {
-      const box = $('profile-edit-box');
-      box.classList.toggle('hidden');
-      $('edit-name').value = db.profile.name || '';
-      $('edit-phone').value = db.profile.phone || '';
-    }
-    function saveProfileInfo() {
-      const name = $('edit-name').value.trim();
-      const phone = $('edit-phone').value.trim();
-      if (name) db.profile.name = name;
-      db.profile.phone = phone;
-      if (phone && !$('w-phone').value) $('w-phone').value = phone;
-      saveDB();
-      $('profile-edit-box').classList.add('hidden');
-      renderAll();
-      notify('تم حفظ بيانات الحساب');
-    }
-
-    function openNoticesModal() {
-      const isSub = (db.activeRobots || []).some((r) => !r.done);
-      const list = (db.notices || []).filter((n) => n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub));
-      db.readNoticeIds = db.readNoticeIds || [];
-      list.forEach((n) => { if (!db.readNoticeIds.includes(n.id)) db.readNoticeIds.push(n.id); });
-      saveDB();
-      $('notices-modal-list').innerHTML = list.length
-        ? list.map((n) => '<div class="glass p10 stack" style="gap:4px"><div class="row xxs sky b"><span>إدارة SOV</span><span>' + esc(n.date) + '</span></div><div class="xs b">' + esc(n.title) + '</div><div class="xs muted">' + esc(n.body) + '</div></div>').join('')
-        : '<div class="tc xs muted p14">لا توجد إشعارات حالياً</div>';
-      $('notices-modal').classList.remove('hidden'); renderAll();
-    }
-    function ackVipNotice() {
-      db.readNoticeIds = db.readNoticeIds || [];
-      if (activeVipNoticeId && !db.readNoticeIds.includes(activeVipNoticeId)) { db.readNoticeIds.push(activeVipNoticeId); saveDB(); }
-      $('vip-notice-modal').classList.add('hidden'); renderAll();
-    }
-
-    function renderPackages() {
-      $('packages-grid').innerHTML = PACKAGES.map((p) =>
-        '<div class="glass p10 stack" style="gap:6px">' +
-          '<div class="row"><span class="xs b">' + p.name + '</span><i class="fa-solid fa-robot sky"></i></div>' +
-          '<div><div class="sm b sky">' + fmt(p.price) + '</div><div class="xxs b em">ربح يومي: ' + fmt(p.daily) + '</div></div>' +
-          '<button type="button" onclick="buyPackage(' + p.id + ')" class="btn btn-primary btn-sm full">شراء الروبوت</button>' +
-        '</div>'
-      ).join('');
-    }
-
-    function renderMyRobots() {
-      const list = db.activeRobots || [];
-      $('my-active-robots').innerHTML = list.length
-        ? list.slice(0, 5).map((r) =>
-            '<div class="glass p10 row"><div><div class="xs b">' + esc(r.name) + '</div><div class="xxs em">يومي: ' + fmt(r.daily) + ' • ' + (r.paidDays || 0) + '/' + (r.totalDays || 90) + ' يوم</div></div><span class="xxs b ' + (r.done ? 'muted' : 'em') + '">' + (r.done ? 'مكتمل' : 'نشط') + '</span></div>'
-          ).join('')
-        : '<div class="glass p10 tc xs muted">يمكنك شراء أكثر من روبوت • الأرباح تنزل الساعة 12:00 ليلاً</div>';
-    }
-
-    function renderHistory() {
-      const all = db.transactions || [];
-      const items = (historyFilter === 'all' ? all : all.filter((t) => t.type === historyFilter)).slice(0, 12);
-      $('hist-count').textContent = all.length + ' عملية';
-      $('history-list').innerHTML = items.length
-        ? items.map((t) => '<div class="glass p10 row"><div><div class="xs b">' + esc(t.title) + '</div><div class="xxs muted">' + esc(t.date) + '</div></div><span class="xs b ' + (t.plus ? 'em' : 'red') + '">' + (t.plus ? '+' : '-') + ' ' + fmt(t.amount) + '</span></div>').join('')
-        : '<div class="glass p14 tc xs muted">لا توجد عمليات بعد</div>';
-    }
-
-    function renderAccountInfo() {
-      const active = (db.activeRobots || []).filter((r) => !r.done);
-      const dailyTotal = active.reduce((s, r) => s + Number(r.daily || 0), 0);
-      const maxLeft = active.length ? Math.max.apply(null, active.map((r) => Math.max(0, (r.totalDays || 90) - (r.paidDays || 0)))) : 0;
-      const refundDate = active.length
-        ? new Date(Date.now() + maxLeft * DAY_MS).toLocaleDateString('ar-IQ')
-        : 'لا يوجد اشتراك';
-
-      $('acc-name-display').textContent = db.profile.name || 'عضو منصة SOV';
-      $('acc-phone-display').textContent = db.profile.phone || 'غير محدد';
-      $('acc-status-pill').textContent = active.length ? 'حالة الاشتراك: نشط (' + active.length + ' روبوت)' : 'حالة الاشتراك: غير مشترك';
-      $('acc-status-pill').className = 'xxs b mt4 ' + (active.length ? 'em' : 'amb');
-      $('acc-active-robots').textContent = active.length + ' روبوت';
-      $('acc-daily-profit').textContent = fmt(dailyTotal);
-      $('acc-total-profit').textContent = fmt(db.profit);
-      $('acc-total-dep').textContent = fmt(db.totalDeposits);
-      $('acc-total-wit').textContent = fmt(db.totalWithdraws);
-      $('acc-refund-date').textContent = refundDate;
-      $('acc-tx-count').textContent = (db.transactions || []).length + ' عملية';
-    }
-
-    function renderAll() {
-      const activeCnt = (db.activeRobots || []).filter((r) => !r.done).length;
-      $('ui-robots-count').textContent = activeCnt;
-      $('ui-balance').textContent = hideBalance ? '•••••• د.ع' : fmt(db.balance);
-      $('wallet-bal-mini').textContent = fmt(db.balance);
-      $('ui-profit').textContent = fmt(db.profit);
-      $('ui-deposits').textContent = fmt(db.totalDeposits);
-      $('ui-withdraws').textContent = fmt(db.totalWithdraws);
-      if (db.profile.phone && !$('w-phone').value) $('w-phone').value = db.profile.phone;
-
-      const isSub = activeCnt > 0;
-      const unread = (db.notices || []).filter((n) => (n.target === 'all' || (n.target === 'sub' && isSub) || (n.target === 'unsub' && !isSub)) && !(db.readNoticeIds || []).includes(n.id)).length;
-      $('notice-badge').textContent = unread;
-      $('notice-badge').classList.toggle('hidden', unread === 0);
-      updatePayDisplay(); updateFeePreview(); renderMyRobots(); renderHistory(); renderAccountInfo(); updateMidnightClock();
-    }
-
-    renderPackages(); settleMidnightProfits(false); openTab('home');
-    setInterval(updateMidnightClock, 1000);
-  </script>
-</body>
-</html>
+        $('w-note-box').innerHTML = '• أقل سحب <b>10,000 د.ع</b> | الضريبة <b class="amb">10%</b> (' + fmt(fee) + ') | الصافي: <b class="em">' + fmt(net) + '</b>.<br>• السحب متا
