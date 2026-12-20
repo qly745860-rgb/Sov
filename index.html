@@ -33,9 +33,9 @@
     .xs{font-size:11px}.xxs{font-size:10px}.sm{font-size:13px}.xl{font-size:24px}.b{font-weight:800}
     .p10{padding:10px}.p12{padding:12px}.mt4{margin-top:4px}
 
-    .top-banner{position:relative;width:100%;height:114px;flex-shrink:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(56,189,248,.22),#070d1f 85%);border-bottom:1px solid rgba(56,189,248,.2)}
-    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.62),rgba(7,13,31,.04) 26%,rgba(7,13,31,.06) 74%,rgba(7,13,31,.94))}
-    .top-banner img{width:100%;height:100%;object-fit:cover;display:block;opacity:.84;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),#000 22%,#000 76%,rgba(0,0,0,.08));mask-image:linear-gradient(to bottom,rgba(0,0,0,.12),#000 22%,#000 76%,rgba(0,0,0,.08))}
+    .top-banner{position:relative;width:100%;height:118px;flex-shrink:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(56,189,248,.22),#070d1f 85%);border-bottom:1px solid rgba(56,189,248,.2)}
+    .top-banner::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,31,.58),rgba(7,13,31,.03) 24%,rgba(7,13,31,.06) 74%,rgba(7,13,31,.94))}
+    .top-banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.86;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.14),#000 20%,#000 76%,rgba(0,0,0,.08));mask-image:linear-gradient(to bottom,rgba(0,0,0,.14),#000 20%,#000 76%,rgba(0,0,0,.08))}
     .banner-fallback{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(250,204,21,.22),rgba(37,99,235,.22) 48%,#070d1f 85%)}
     .bf-title{font-size:32px;font-weight:900;letter-spacing:6px;direction:ltr;color:#fde047}
     .bf-sub{font-size:10px;font-weight:800;letter-spacing:3px;color:#bae6fd;direction:ltr}
@@ -117,7 +117,7 @@
       <div id="status-bar" class="bar hidden"></div>
 
       <div id="home-top-banner" class="top-banner">
-        <img id="banner-img" src="1797742968558.png" alt="" />
+        <img id="banner-img" src="1797742968558.png?v=2" alt="" />
         <div id="banner-fallback" class="banner-fallback hidden">
           <div class="bf-title">SOV</div>
           <div class="bf-sub">SOV PLATFORM</div>
@@ -349,7 +349,7 @@
   </div>
 
   <script>
-    var DB_KEY = 'sov_direct_v8';
+    var DB_KEY = 'sov_direct_v9';
     var IRAQ_OFFSET = 10800000;
     var DAY_MS = 86400000;
 
@@ -434,7 +434,7 @@
     function setupImgFallbacks() {
       var bImg = $('banner-img');
       if (bImg) {
-        var bList = ['1797742968558.PNG','1797742968558.jpg','1797742968558.jpeg','1797742968558.webp','ppjjyyvvss.png'];
+        var bList = ['1797742968558.PNG?v=2','1797742968558.jpg?v=2','1797742968558.jpeg?v=2','1797742968558.webp?v=2'];
         var bi = 0;
         bImg.onerror = function () {
           if (bi < bList.length) { bImg.src = bList[bi++]; }
@@ -657,7 +657,7 @@
 
     function submitWallet() {
       if (paymentMethod === 'OKX') return notify('OKX قيد الصيانة حالياً', true);
-      var phone = ($('w-phone') ? $('w-phone').value : '' || (db.profile && db.profile.phone) || '').trim();
+      var phone = (($('w-phone') && $('w-phone').value) || (db.profile && db.profile.phone) || '').trim();
       var amount = parseInt($('w-amount') ? $('w-amount').value : '0', 10);
       if (!phone || phone.length < 7) return notify('أدخل رقم الهاتف المراد شحنه', true);
       if (!amount || amount <= 0) return notify('أدخل مبلغاً صحيحاً بالدينار العراقي', true);
