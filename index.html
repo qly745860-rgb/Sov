@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
 <meta name="google" content="notranslate"/>
-<title>منصة بَلي | منظومة المروجين</title>
+<title>منصة بَلي | بوابة المروجين الخاصة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <style>
@@ -12,13 +12,12 @@
   --bg-outer:#0c1421;
   --bg-frame-top:#131f33;
   --bg-frame-bot:#0d1626;
-  --card-bg:rgba(24,38,60,.90);
-  --card-bg2:rgba(19,31,51,.94);
+  --card-bg:rgba(24,38,60,.92);
+  --card-bg2:rgba(18,30,49,.95);
   --border-matte:rgba(116,158,204,.24);
   --border-soft:rgba(116,158,204,.14);
   --blue-matte:#355f8f;
   --blue-matte-hi:#4a7ab0;
-  --blue-matte-dk:#234164;
   --blue-text:#9ec0e6;
   --text-main:#eef3f9;
   --text-muted:#8fa3bc;
@@ -37,7 +36,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .frame{width:100%;max-width:430px;height:100dvh;max-height:860px;background:linear-gradient(180deg,var(--bg-frame-top),var(--bg-frame-bot));border:1px solid var(--border-matte);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 @media(max-width:640px){.frame{max-width:100%;max-height:none;border-radius:0;border:none}}
 .hidden{display:none!important}
-.bar{flex-shrink:0;text-align:center;font-size:12px;font-weight:700;padding:8px 12px;color:#fff;z-index:40}
+.bar{flex-shrink:0;text-align:center;font-size:12px;font-weight:700;padding:9px 12px;color:#fff;z-index:40}
 .bar-err{background:#9f3d3d}.bar-ok{background:#2d7a61}.bar-info{background:var(--blue-matte)}
 .screen{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;padding:12px 14px;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
@@ -47,7 +46,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .stack{display:flex;flex-direction:column;gap:8px}
-.inp{width:100%;padding:11px 13px;border-radius:13px;border:1px solid var(--border-matte);background:rgba(13,22,38,.92);color:var(--text-main);font-size:13px;outline:none}
+.inp{width:100%;padding:11px 13px;border-radius:13px;border:1px solid var(--border-matte);background:rgba(13,22,38,.94);color:var(--text-main);font-size:13px;outline:none}
 .inp:focus{border-color:var(--blue-matte-hi)}
 .inp::placeholder{color:#6e839e}
 .btn{border:none;border-radius:13px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#f4f8fc;transition:transform .12s,opacity .12s}
@@ -64,17 +63,22 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 
 /* Auth */
 .auth-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px;gap:14px;overflow-y:auto}
-.auth-badge{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,#2a4d77,#3e6e9f);border:1px solid rgba(158,192,230,.35);box-shadow:0 12px 26px rgba(17,34,58,.6);font-size:28px;font-weight:900;color:#eef4fb;margin-bottom:8px}
+.auth-logo-wrap{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:22px;background:#1e3f6e;border:2px solid rgba(158,192,230,.38);box-shadow:0 12px 28px rgba(12,24,44,.65);overflow:hidden;margin-bottom:8px;position:relative}
+.auth-logo-img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) brightness(.95)}
+.auth-logo-fb{font-size:28px;font-weight:900;color:#eef4fb}
 .remember-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#c3d2e3;cursor:pointer;user-select:none}
 .remember-row input{width:16px;height:16px;accent-color:var(--blue-matte-hi)}
+.inline-msg{padding:9px 11px;border-radius:11px;font-size:11px;font-weight:800;text-align:center;line-height:1.5}
+.inline-err{background:var(--red-bg);border:1px solid rgba(217,107,107,.45);color:#f3a8a8}
+.inline-ok{background:var(--em-bg);border:1px solid rgba(79,168,138,.45);color:#8ce0c2}
 
-/* Top Banner - Matte Blue Baly */
-.top-banner{position:relative;width:100%;height:108px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#1d3554,#294a73 55%,#172a45);border-bottom:1px solid var(--border-matte);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.top-banner::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(158,192,230,.12),transparent 55%),radial-gradient(circle at 80% 75%,rgba(79,168,138,.10),transparent 50%);pointer-events:none}
-.banner-logo{font-size:34px;font-weight:900;color:#edf3fa;letter-spacing:1px;line-height:1;position:relative;z-index:2;display:flex;align-items:center;gap:8px}
-.banner-dot-g{width:10px;height:10px;border-radius:3px;background:#4fa88a;display:inline-block}
-.banner-dot-o{width:10px;height:10px;border-radius:3px;background:#d98a5c;display:inline-block}
-.banner-sub{font-size:11px;font-weight:700;color:var(--blue-text);margin-top:4px;position:relative;z-index:2}
+/* Top Banner - Real Baly Delivery Matte Blue */
+.top-banner{position:relative;width:100%;height:112px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#1b3352,#274870 55%,#14263f);border-bottom:1px solid var(--border-matte);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.top-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,31,51,.15),rgba(19,31,51,.55) 60%,rgba(19,31,51,.85));pointer-events:none;z-index:1}
+.banner-brand{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.banner-logo-sq{width:50px;height:50px;border-radius:14px;overflow:hidden;border:1.5px solid rgba(158,192,230,.4);background:#1e3f6e;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.banner-logo-sq img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) brightness(.95)}
+.banner-hero-img{height:104px;width:auto;object-fit:contain;position:relative;z-index:2;opacity:.92;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 
 /* Cards */
 .balance-card{background:linear-gradient(135deg,#223e63,#2e5482 58%,#1c3352);border:1px solid rgba(158,192,230,.32);border-radius:18px;padding:15px 16px}
@@ -86,7 +90,6 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .stat-am{background:var(--amb-bg);border:1px solid rgba(217,171,92,.35);border-radius:13px;padding:9px 6px}
 .qa-btn{background:linear-gradient(180deg,rgba(35,58,92,.78),rgba(20,33,54,.94));border:1px solid var(--border-matte);border-radius:14px;padding:10px 4px;color:#dce9f7;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:800}
 .qa-btn:active{transform:scale(.97)}
-.payout-ticker{background:linear-gradient(90deg,rgba(41,107,85,.24),rgba(19,31,51,.94),rgba(42,79,122,.28));border:1px solid var(--border-matte);border-radius:14px;padding:9px 11px;display:flex;align-items:center;gap:8px;min-height:42px}
 .live-dot{width:8px;height:8px;border-radius:999px;background:var(--em);box-shadow:0 0 8px rgba(79,168,138,.8);flex-shrink:0}
 .chart-card{background:rgba(15,25,42,.95);border:1px solid var(--border-matte);border-radius:16px;padding:11px}
 .chart-canvas{width:100%;height:122px;display:block;border-radius:10px;background:#0d1626;border:1px solid var(--border-soft)}
@@ -99,13 +102,13 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .day-chip.has-cap{background:rgba(53,95,143,.38);border-color:rgba(158,192,230,.45);color:#eef4fb}
 .day-chip.is-tue{border-color:rgba(79,168,138,.65);color:var(--em)}
 .day-chip.is-today{box-shadow:0 0 0 1.5px var(--amb)}
-.cap-item{background:rgba(12,20,35,.75);border:1px solid var(--border-soft);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cap-item{background:rgba(12,20,35,.78);border:1px solid var(--border-soft);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 
 /* Progress Bar */
 .prog-track{width:100%;height:8px;border-radius:999px;background:#0c1421;border:1px solid var(--border-soft);overflow:hidden}
 .prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue-matte),var(--em));transition:width .3s}
 
-/* Payment cards matching SOV */
+/* Payment cards */
 .pay-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(25,40,64,.95),rgba(15,24,40,.98));border:1px solid var(--border-matte);border-radius:16px;padding:10px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:800}
 .pay-active{border-color:var(--blue-matte-hi)!important;background:linear-gradient(180deg,rgba(53,95,143,.36),rgba(17,29,48,.98))!important;box-shadow:0 0 0 1px var(--blue-matte-hi)}
 .pay-check{display:none;position:absolute;top:5px;left:5px;z-index:10;width:17px;height:17px;border-radius:999px;background:var(--blue-matte-hi);color:#0b1320;font-size:9px;align-items:center;justify-content:center}
@@ -138,35 +141,48 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 <div class="shell"><main class="frame">
 <div id="status-bar" class="bar hidden"></div>
 
-<!-- شاشة تسجيل الدخول والتسجيل -->
+<!-- شاشة تسجيل الدخول والتسجيل المحمية (بدون أي أرقام تجريبية) -->
 <section id="view-auth" class="auth-wrap">
   <div class="tc">
-    <div class="auth-badge">بَلي</div>
+    <div class="auth-logo-wrap">
+      <img class="auth-logo-img" src="https://play-lh.googleusercontent.com/Myh1Av0ezFNZr5sNwImTZiCQjaZ4ug-6l4-AaD93PnqP37jU0gHw4GxTXyeyEIobKN3zo81AaI29rGI3SJUp" alt="بَلي" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="auth-logo-fb" style="display:none">بَلي</span>
+    </div>
     <div class="xl b">منصة بَلي للمروجين</div>
-    <div class="xs muted mt4">بوابة تسجيل الكباتن والأرباح الأسبوعية الذكية</div>
+    <div class="xs muted mt4">بوابة خاصة ومغلقة لإدارة وتسجيل كباتن بَلي</div>
   </div>
-  <div class="glass p12 stack">
+  <form id="auth-form" class="glass p12 stack" novalidate>
     <div class="seg grid2">
       <button type="button" id="auth-tab-login" class="active">تسجيل الدخول</button>
-      <button type="button" id="auth-tab-reg">إنشاء حساب مروج</button>
+      <button type="button" id="auth-tab-reg">تفعيل حساب بدعوة</button>
     </div>
-    <input id="auth-name" type="text" class="inp hidden" placeholder="اسم المروج الكامل (مثال: علي حسن)"/>
-    <input id="auth-phone" type="tel" class="inp" placeholder="رقم الهاتف (مثال: 07711111111)"/>
-    <input id="auth-pass" type="password" class="inp" placeholder="كلمة المرور (6 أحرف فأكثر)"/>
-    <input id="auth-ref" type="text" class="inp hidden" placeholder="كود الدعوة (اختياري)"/>
+    <div id="auth-invite-wrap" class="stack hidden">
+      <input id="auth-invite" type="text" class="inp" placeholder="كود الدعوة السري من الإدارة (مطلوب)" autocomplete="off"/>
+      <div class="xxs muted"><i class="fa-solid fa-lock sky" style="margin-left:4px"></i>التسجيل محصور بالمروجين المعتمدين بكود دعوة لمرة واحدة فقط.</div>
+    </div>
+    <input id="auth-name" type="text" class="inp hidden" placeholder="الاسم الكامل للمروج"/>
+    <input id="auth-phone" type="tel" class="inp" placeholder="رقم الهاتف (مثال: 077xxxxxxxx)" autocomplete="tel"/>
+    <input id="auth-pass" type="password" class="inp" placeholder="كلمة المرور (6 أحرف فأكثر)" autocomplete="current-password"/>
     <label class="remember-row"><input id="auth-remember" type="checkbox" checked/><span>تذكر حسابي على هذا الجهاز</span></label>
-    <button type="button" id="auth-submit-btn" class="btn btn-primary full">دخول إلى المنصة</button>
-  </div>
-  <div class="glass p10 xxs muted tc" style="line-height:1.7">
-    تجربة فورية — <b>الأدمن:</b> <span dir="ltr" class="sky">07700000000</span> | <b>مروج:</b> <span dir="ltr" class="sky">07711111111</span> | <b>الرمز:</b> <span dir="ltr" class="amb">123456</span>
-  </div>
+    <div id="auth-msg" class="inline-msg hidden"></div>
+    <button type="submit" id="auth-submit-btn" class="btn btn-primary full">دخول إلى المنصة</button>
+  </form>
+  <div class="tc xxs muted"><i class="fa-solid fa-shield-halved sky" style="margin-left:4px"></i>نظام محمي ومغلق — الدخول للمخولين فقط</div>
 </section>
 
 <!-- التطبيق الرئيسي -->
 <div id="view-app" class="hidden" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
   <div id="home-top-banner" class="top-banner">
-    <div class="banner-logo"><span class="banner-dot-g"></span>بَلي<span class="banner-dot-o"></span></div>
-    <div class="banner-sub">منظومة مروجين الكباتن • بوكسات السبت — الجمعة</div>
+    <div class="banner-brand">
+      <div class="banner-logo-sq">
+        <img src="https://play-lh.googleusercontent.com/Myh1Av0ezFNZr5sNwImTZiCQjaZ4ug-6l4-AaD93PnqP37jU0gHw4GxTXyeyEIobKN3zo81AaI29rGI3SJUp" alt="بَلي" onerror="this.style.display='none';this.parentElement.innerHTML='<b style=color:#fff;font-size:20px>بَلي</b>'"/>
+      </div>
+      <div>
+        <div class="sm b" style="font-size:17px">شركة بَلي للتوصيل</div>
+        <div class="xxs sky">بوكسات السبت ← الجمعة • أرباح الثلاثاء</div>
+      </div>
+    </div>
+    <img class="banner-hero-img" src="https://baly.iq/wp-content/uploads/2025/07/heros.png" alt="تطبيق بَلي للتوصيل" onerror="this.style.display='none'"/>
   </div>
 
   <!-- 1. الرئيسية -->
@@ -212,24 +228,17 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     <!-- تسجيل كابتن فوري (فقط الاسم) -->
     <div class="glass p12 stack" style="border-color:rgba(79,168,138,.45)">
       <div class="row">
-        <span class="xs b sky"><i class="fa-solid fa-bolt amb" style="margin-left:4px"></i>تسجيل كابتن سريع (الاسم فقط يكفي)</span>
+        <span class="xs b sky"><i class="fa-solid fa-bolt amb" style="margin-left:4px"></i>تسجيل كابتن سريع (الاسم فقط)</span>
         <button type="button" id="btn-open-full-add" class="btn btn-dark btn-sm">تفاصيل / دفعة</button>
       </div>
       <div class="row">
         <input id="quick-cap-name" type="text" class="inp" placeholder="اكتب اسم الكابتن هنا واضغط حفظ..."/>
         <button type="button" id="btn-quick-add" class="btn btn-ok" style="white-space:nowrap"><i class="fa-solid fa-plus" style="margin-left:4px"></i>حفظ</button>
       </div>
-      <div class="xxs muted">يُحفظ التاريخ واليوم تلقائياً داخل <b>بوكس الأسبوع الحالي (السبت ← الجمعة)</b>.</div>
+      <div class="xxs muted">يُحفظ التاريخ واليوم تلقائياً داخل <b>بوكس الأسبوع الحالي (السبت ← الجمعة)</b> بخصوصية تامة لحسابك فقط.</div>
     </div>
 
-    <!-- شريط النشاط المباشر -->
-    <div class="payout-ticker">
-      <span class="live-dot"></span>
-      <i class="fa-solid fa-car-side sky"></i>
-      <div id="live-ticker-text" class="xs b">جاري تحميل آخر تسجيلات الكباتن...</div>
-    </div>
-
-    <!-- 3 إحصائيات -->
+    <!-- 3 إحصائيات خاصة بالمروج فقط -->
     <div class="grid3 tc">
       <div class="stat-bl"><div class="xxs muted">كباتن الأسبوع</div><div id="ui-week-caps" class="sm b sky mt4">0</div></div>
       <div class="stat-em"><div class="xxs muted">إجمالي الكباتن</div><div id="ui-total-caps" class="sm b em mt4">0</div></div>
@@ -241,7 +250,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
       <button type="button" id="qa-add" class="qa-btn"><i class="fa-solid fa-user-plus em" style="font-size:17px"></i><span>تسجيل كابتن</span></button>
       <button type="button" data-tab="boxes" class="qa-btn"><i class="fa-solid fa-box-open sky" style="font-size:17px"></i><span>البوكسات</span></button>
       <button type="button" data-tab="wallet" class="qa-btn"><i class="fa-solid fa-money-bill-transfer pur" style="font-size:17px"></i><span>سحب أرباح</span></button>
-      <button type="button" data-tab="history" class="qa-btn"><i class="fa-solid fa-trophy amb" style="font-size:17px"></i><span>المتصدرين</span></button>
+      <button type="button" data-tab="history" class="qa-btn"><i class="fa-solid fa-receipt amb" style="font-size:17px"></i><span>سجلي</span></button>
     </div>
 
     <!-- شريط هدف البونص الأسبوعي -->
@@ -257,28 +266,28 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     <!-- مخطط الأسبوع (السبت -> الجمعة) -->
     <div class="chart-card">
       <div class="row" style="margin-bottom:7px">
-        <div class="row" style="gap:6px"><span class="live-dot"></span><div><div class="xs b">مؤشر تسجيل الكباتن • بوكس الأسبوع</div><div class="xxs muted">توزيع التسجيلات من السبت إلى الجمعة</div></div></div>
+        <div class="row" style="gap:6px"><span class="live-dot"></span><div><div class="xs b">مؤشر تسجيلاتك • بوكس الأسبوع</div><div class="xxs muted">توزيع الكباتن من السبت إلى الجمعة</div></div></div>
         <span class="pill pill-ok">الثلاثاء = أرباح</span>
       </div>
       <canvas id="weekly-chart" class="chart-canvas" width="360" height="122"></canvas>
     </div>
 
-    <!-- شروط وآلية النظام -->
+    <!-- آلية النظام -->
     <div class="glass p12 stack xs" style="gap:5px;line-height:1.65">
       <div class="row" style="border-bottom:1px solid var(--border-soft);padding-bottom:6px"><span class="b sky">نظام بوكسات بَلي الأسبوعية</span><span class="b em">السبت ← الجمعة</span></div>
       <div>• يبدأ بوكس الأسبوع تلقائياً يوم <b class="sky">السبت</b> وينتهي مساء <b class="amb">الجمعة</b> ويُفتح بوكس جديد السبت.</div>
       <div>• تنزل أرباح الكباتن المعتمدين كل يوم <b class="em">ثلاثاء</b> تلقائياً في رصيدك القابل للسحب.</div>
-      <div>• يكفي كتابة <b>اسم الكابتن فقط</b> والمنصة تحفظ اليوم والتاريخ والبوكس تلقائياً.</div>
+      <div>• بياناتك محمية ومستقلة تماماً ولا يطّلع عليها إلا أنت والإدارة.</div>
     </div>
   </section>
 
   <!-- 2. البوكسات الأسبوعية -->
   <section id="tab-boxes" class="screen hidden">
     <div class="row">
-      <div><div class="sm b">بوكسات الأسابيع (السبت ← الجمعة)</div><div class="xxs muted">كل أسبوع بوكس مستقل يحفظ أسماء وتواريخ الكباتن</div></div>
+      <div><div class="sm b">بوكسات الأسابيع (السبت ← الجمعة)</div><div class="xxs muted">كل أسبوع بوكس مستقل يحفظ أسماء وتواريخ كباتنك</div></div>
       <button type="button" id="btn-boxes-add" class="btn btn-ok btn-sm"><i class="fa-solid fa-plus" style="margin-left:3px"></i>كابتن</button>
     </div>
-    <input id="boxes-search" type="text" class="inp" placeholder="ابحث باسم الكابتن أو رقمه داخل البوكسات..."/>
+    <input id="boxes-search" type="text" class="inp" placeholder="ابحث باسم الكابتن أو رقمه داخل بوكساتك..."/>
     <div class="seg grid3">
       <button type="button" class="b-flt active" data-bf="all">كل البوكسات</button>
       <button type="button" class="b-flt" data-bf="current">الأسبوع الحالي</button>
@@ -321,12 +330,11 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     <div id="wallet-log-panel" class="stack hidden"></div>
   </section>
 
-  <!-- 4. السجل والمتصدرين -->
+  <!-- 4. السجل وجدول البونص (خاص بالمروج فقط) -->
   <section id="tab-history" class="screen hidden">
-    <div class="row"><div class="sm b">السجل والمنافسة</div><div id="hist-count" class="xs muted">0 كابتن</div></div>
-    <div class="seg grid3">
+    <div class="row"><div class="sm b">سجلك الخاص والبونص</div><div id="hist-count" class="xs muted">0 كابتن</div></div>
+    <div class="seg grid2">
       <button type="button" class="h-tab active" data-ht="caps">سجل الكباتن</button>
-      <button type="button" class="h-tab" data-ht="board">المتصدرين</button>
       <button type="button" class="h-tab" data-ht="tiers">جدول البونص</button>
     </div>
     <div id="hist-caps-panel" class="stack">
@@ -338,7 +346,6 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
       </div>
       <div id="history-list" class="stack"></div>
     </div>
-    <div id="hist-board-panel" class="stack hidden"></div>
     <div id="hist-tiers-panel" class="stack hidden"></div>
   </section>
 
@@ -357,7 +364,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </div>
 
     <div class="glass p12">
-      <div class="xs b sky" style="margin-bottom:6px">ملخص أداء المروج</div>
+      <div class="xs b sky" style="margin-bottom:6px">ملخص أدائك الخاص</div>
       <div class="info-kv"><span class="muted">كباتن هذا الأسبوع (السبت-الجمعة)</span><b id="acc-week-caps" class="sky">0 كابتن</b></div>
       <div class="info-kv"><span class="muted">إجمالي الكباتن المسجلين</span><b id="acc-total-caps" class="em">0 كابتن</b></div>
       <div class="info-kv"><span class="muted">العمولة المعتمدة لكل كابتن</span><b id="acc-rate" class="amb">5,000 د.ع</b></div>
@@ -368,18 +375,17 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </div>
 
     <div class="stack">
-      <button type="button" id="btn-acc-admin" class="link-row hidden" style="border-color:rgba(217,171,92,.55);background:rgba(120,86,32,.28)"><span><i class="fa-solid fa-shield-halved amb" style="margin-left:8px"></i>لوحة تحكم الأدمن الكاملة</span><i class="fa-solid fa-chevron-left amb"></i></button>
-      <button type="button" id="btn-share-invite" class="link-row"><span><i class="fa-solid fa-share-nodes em" style="margin-left:8px"></i>نسخ رابط دعوة مروج جديد</span><i class="fa-solid fa-copy em"></i></button>
+      <button type="button" id="btn-acc-admin" class="link-row hidden" style="border-color:rgba(217,171,92,.55);background:rgba(120,86,32,.28)"><span><i class="fa-solid fa-shield-halved amb" style="margin-left:8px"></i>لوحة تحكم الأدمن والخصوصية</span><i class="fa-solid fa-chevron-left amb"></i></button>
       <button type="button" id="btn-export-my" class="link-row"><span><i class="fa-solid fa-file-excel sky" style="margin-left:8px"></i>تصدير كباتني إلى ملف Excel (CSV)</span><i class="fa-solid fa-download sky"></i></button>
       <button type="button" id="btn-acc-notices" class="link-row"><span><i class="fa-solid fa-bell sky" style="margin-left:8px"></i>رسائل وإشعارات الإدارة</span><i class="fa-solid fa-chevron-left muted"></i></button>
       <button type="button" id="btn-logout" class="link-row" style="border-color:rgba(217,107,107,.45)"><span class="red"><i class="fa-solid fa-right-from-bracket" style="margin-left:8px"></i>تسجيل الخروج</span><i class="fa-solid fa-chevron-left red"></i></button>
     </div>
   </section>
 
-  <!-- 6. لوحة تحكم الأدمن -->
+  <!-- 6. لوحة تحكم الأدمن والخصوصية -->
   <section id="tab-admin" class="screen hidden">
     <div class="row">
-      <div><div class="sm b amb"><i class="fa-solid fa-crown" style="margin-left:5px"></i>لوحة تحكم إدارة بَلي</div><div class="xxs muted">إدارة المروجين، البوكسات، وأرباح الثلاثاء</div></div>
+      <div><div class="sm b amb"><i class="fa-solid fa-crown" style="margin-left:5px"></i>لوحة إدارة بَلي والخصوصية</div><div class="xxs muted">أكواد الدعوة، الكباتن، المروجين، وأرباح الثلاثاء</div></div>
       <button type="button" data-tab="home" class="btn btn-dark btn-sm">رجوع</button>
     </div>
     <div class="grid3 tc">
@@ -389,21 +395,38 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </div>
     <div class="grid3 tc">
       <div class="stat-pu"><div class="xxs muted">سحوبات معلقة</div><div id="ad-pwit" class="sm b pur mt4">0</div></div>
-      <div class="stat-bl"><div class="xxs muted">كباتن بانتظار صرف</div><div id="ad-unpaid" class="sm b sky mt4">0</div></div>
+      <div class="stat-bl"><div class="xxs muted">بانتظار صرف</div><div id="ad-unpaid" class="sm b sky mt4">0</div></div>
       <div class="stat-em"><div class="xxs muted">أرصدة المروجين</div><div id="ad-tbal" class="xxs b em mt4">0 د.ع</div></div>
     </div>
 
-    <div class="seg grid3">
-      <button type="button" class="ad-sec active" data-adsec="caps">الكباتن والأرباح</button>
-      <button type="button" class="ad-sec" data-adsec="users">المروجين والسحب</button>
-      <button type="button" class="ad-sec" data-adsec="tools">إعدادات وأدوات</button>
+    <div class="seg grid4">
+      <button type="button" class="ad-sec active" data-adsec="invites">الدعوات</button>
+      <button type="button" class="ad-sec" data-adsec="caps">الكباتن</button>
+      <button type="button" class="ad-sec" data-adsec="users">المروجين</button>
+      <button type="button" class="ad-sec" data-adsec="tools">الإعدادات</button>
+    </div>
+
+    <!-- قسم الخصوصية وأكواد الدعوة السرية -->
+    <div id="ad-panel-invites" class="stack">
+      <div class="glass p12 stack" style="border-color:rgba(116,158,204,.45)">
+        <div class="xs b sky"><i class="fa-solid fa-lock" style="margin-left:5px"></i>التحكم بخصوصية التسجيل في المنصة</div>
+        <select id="ad-privacy-mode" class="inp">
+          <option value="invite_only">بكود دعوة سري لمرة واحدة فقط (موصى به)</option>
+          <option value="invite_approve">بكود دعوة + موافقة الأدمن اليدوية</option>
+          <option value="closed">إغلاق التسجيل تماماً (لا يُقبل أي شخص جديد)</option>
+        </select>
+        <button type="button" id="ad-gen-invite" class="btn btn-primary full"><i class="fa-solid fa-key" style="margin-left:5px"></i>توليد كود دعوة جديد لصديق (مرة واحدة)</button>
+      </div>
+      <div id="ad-pending-list" class="stack"></div>
+      <div class="xs b sky">أكواد الدعوة السرية</div>
+      <div id="ad-invites-list" class="stack"></div>
     </div>
 
     <!-- قسم الكباتن وتنزيل أرباح الثلاثاء -->
-    <div id="ad-panel-caps" class="stack">
+    <div id="ad-panel-caps" class="stack hidden">
       <div class="glass p12 stack" style="border-color:rgba(79,168,138,.5)">
         <div class="xs b em"><i class="fa-solid fa-coins" style="margin-left:5px"></i>تنزيل أرباح يوم الثلاثاء تلقائياً</div>
-        <div class="xxs muted">يحسب جميع الكباتن المعتمدين غير المصروفين ويضيف عمولتهم + البونص الأسبوعي لأرصدة المروجين فوراً.</div>
+        <div class="xxs muted">يحسب جميع الكباتن المعتمدين غير المصروفين ويضيف عمولتهم + البونص الأسبوعي لأرصدة المروجين.</div>
         <button type="button" id="ad-run-tuesday" class="btn btn-ok full">تنزيل أرباح الثلاثاء الآن</button>
       </div>
       <input id="ad-cap-search" type="text" class="inp" placeholder="ابحث باسم الكابتن أو المروج..."/>
@@ -419,7 +442,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
       <div id="ad-users-list" class="stack"></div>
     </div>
 
-    <!-- قسم الإعدادات والإشعارات والنسخ الاحتياطي -->
+    <!-- قسم الإعدادات وتغيير بيانات الأدمن -->
     <div id="ad-panel-tools" class="stack hidden">
       <div class="glass p12 stack">
         <div class="xs b sky">إعدادات العمولة والبونص (د.ع)</div>
@@ -434,12 +457,21 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
         </div>
         <button type="button" id="ad-save-set" class="btn btn-primary full">حفظ الإعدادات</button>
       </div>
+
+      <div class="glass p12 stack" style="border-color:rgba(217,171,92,.45)">
+        <div class="xs b amb"><i class="fa-solid fa-user-shield" style="margin-left:5px"></i>تغيير رقم وكلمة مرور الأدمن</div>
+        <input id="ad-new-phone" type="tel" class="inp" placeholder="رقم هاتف الأدمن الجديد"/>
+        <input id="ad-new-pass" type="password" class="inp" placeholder="كلمة مرور الأدمن الجديدة (6 أحرف فأكثر)"/>
+        <button type="button" id="ad-save-cred" class="btn btn-amb full">تحديث بيانات دخول الأدمن</button>
+      </div>
+
       <div class="glass p12 stack">
         <div class="xs b sky">إرسال إشعار لجميع المروجين</div>
-        <input id="ad-nt-title" type="text" class="inp" placeholder="عنوان الإشعار (مثال: نزلت أرباح الثلاثاء!)"/>
+        <input id="ad-nt-title" type="text" class="inp" placeholder="عنوان الإشعار"/>
         <textarea id="ad-nt-body" rows="2" class="inp" placeholder="نص الرسالة..."></textarea>
         <button type="button" id="ad-send-nt" class="btn btn-primary full">إرسال الإشعار الآن</button>
       </div>
+
       <div class="glass p12 stack">
         <div class="xs b amb">النسخ الاحتياطي والتصدير</div>
         <div class="grid2">
@@ -455,7 +487,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     <button type="button" id="nav-home" class="active" data-tab="home"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
     <button type="button" id="nav-boxes" data-tab="boxes"><i class="fa-solid fa-box-open"></i><span>البوكسات</span></button>
     <button type="button" id="nav-wallet" data-tab="wallet"><i class="fa-solid fa-wallet"></i><span>الأرباح</span></button>
-    <button type="button" id="nav-history" data-tab="history"><i class="fa-solid fa-trophy"></i><span>السجل</span></button>
+    <button type="button" id="nav-history" data-tab="history"><i class="fa-solid fa-receipt"></i><span>سجلي</span></button>
     <button type="button" id="nav-account" data-tab="account"><i class="fa-solid fa-user"></i><span>الحساب</span></button>
   </nav>
 </div>
@@ -478,7 +510,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
             <option value="البصرة">البصرة</option><option value="بغداد">بغداد</option><option value="أربيل">أربيل</option><option value="النجف">النجف</option><option value="كربلاء">كربلاء</option><option value="نينوى">نينوى</option><option value="أخرى">محافظة أخرى</option>
           </select>
           <select id="m-cap-veh" class="inp">
-            <option value="صالون">سيارة صالون</option><option value="تاكسي">تاكسي</option><option value="توك توك / ستوتة">توك توك</option><option value="دراجة توصيل">دراجة توصيل</option>
+            <option value="صالون">سيارة صالون</option><option value="تاكسي">تاكسي</option><option value="توك توك">توك توك</option><option value="دراجة توصيل">دراجة توصيل</option>
           </select>
         </div>
         <input id="m-cap-note" type="text" class="inp" placeholder="ملاحظة سريعة (اختياري)"/>
@@ -493,14 +525,14 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
   </div>
 </div>
 
-<!-- نافذة تعديل رصيد مروج للأدمن -->
+<!-- نافذة تعديل رصيد مروج -->
 <div id="ad-bal-modal" class="modal hidden">
   <div class="modal-box">
     <div class="modal-head"><span class="xs b sky">تعديل رصيد المروج</span><button type="button" data-close="ad-bal-modal" class="btn btn-dark btn-sm">✕</button></div>
     <div class="modal-body stack">
       <div id="ad-bal-user" class="xs muted"></div>
       <input id="ad-bal-amt" type="number" class="inp" placeholder="المبلغ بالدينار العراقي"/>
-      <input id="ad-bal-reason" type="text" class="inp" placeholder="السبب (مثال: مكافأة تميز)"/>
+      <input id="ad-bal-reason" type="text" class="inp" placeholder="السبب (اختياري)"/>
       <div class="grid2">
         <button type="button" id="ad-bal-plus" class="btn btn-ok">إضافة (+)</button>
         <button type="button" id="ad-bal-minus" class="btn btn-red">خصم (-)</button>
@@ -520,11 +552,23 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 
 <script>
 (function(){
-var STORE_KEY='baly_matte_platform_v1';
+var STORE_KEY='baly_private_v2';
+var SESS_KEY='baly_session_v2';
+var MEM={};
 var DAYS_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-var WEEK_ORDER=[6,0,1,2,3,4,5]; // السبت -> الجمعة
+var WEEK_ORDER=[6,0,1,2,3,4,5];
 var DAY_SHORT={6:'سبت',0:'أحد',1:'اثنين',2:'ثلاثاء',3:'أربعاء',4:'خميس',5:'جمعة'};
-var DB=null,CU=null,authMode='login',hideB=false,payM='سوبر كي',bFlt='all',hFlt='all',selUid=null,tickerIdx=0;
+var DB=null,CU=null,authMode='login',hideB=false,payM='سوبر كي',bFlt='all',hFlt='all',selUid=null;
+
+function safeGet(k){try{return window.localStorage.getItem(k);}catch(e){return MEM[k]||null;}}
+function safeSet(k,v){MEM[k]=v;try{window.localStorage.setItem(k,v);}catch(e){}}
+function safeDel(k){delete MEM[k];try{window.localStorage.removeItem(k);}catch(e){}}
+
+// تحويل الأرقام العربية والفارسية إلى إنجليزية لمنع تجمّد الإدخال
+function normDigits(s){
+  return String(s||'').replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-1632);})
+                      .replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-1776);});
+}
 
 var $=function(id){return document.getElementById(id);};
 var txt=function(id,v){var e=$(id);if(e)e.textContent=v;};
@@ -537,10 +581,15 @@ function notify(m,type){
   var b=$('status-bar');if(!b)return;
   b.textContent=m;
   b.className='bar '+(type==='err'?'bar-err':(type==='info'?'bar-info':'bar-ok'));
-  clearTimeout(b._t);b._t=setTimeout(function(){b.classList.add('hidden');},4000);
+  clearTimeout(b._t);b._t=setTimeout(function(){b.classList.add('hidden');},4200);
+}
+function showAuthMsg(m,ok){
+  var box=$('auth-msg');if(!box)return;
+  if(!m){box.classList.add('hidden');return;}
+  box.textContent=m;
+  box.className='inline-msg '+(ok?'inline-ok':'inline-err');
 }
 
-// توقيت بغداد UTC+3
 function nowBG(){
   var d=new Date();
   var utc=d.getTime()+(d.getTimezoneOffset()*60000);
@@ -552,25 +601,21 @@ function fmtTime(iso){
   var d=new Date(iso);
   return DAYS_AR[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' • '+pad(d.getHours())+':'+pad(d.getMinutes());
 }
-
-// حساب بوكس الأسبوع: يبدأ السبت وينتهي الجمعة والأرباح الثلاثاء
 function getWeekInfo(dateObj){
   var d=new Date(dateObj.getFullYear(),dateObj.getMonth(),dateObj.getDate());
-  var offset=(d.getDay()+1)%7; // السبت=0، الأحد=1، الاثنين=2، الثلاثاء=3، الأربعاء=4، الخميس=5، الجمعة=6
+  var offset=(d.getDay()+1)%7;
   var sat=new Date(d.getFullYear(),d.getMonth(),d.getDate()-offset);
   var tue=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+3);
   var fri=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+6);
   return {key:toDateStr(sat),sat:sat,tue:tue,fri:fri,label:toShortAr(sat)+' ← '+toShortAr(fri)};
 }
-
 function getRank(cnt){
   if(cnt>=50)return {name:'نجم بَلي VIP',cls:'pill-ok'};
   if(cnt>=25)return {name:'مروج ذهبي',cls:'pill-warn'};
   if(cnt>=10)return {name:'مروج فضي',cls:'pill-bl'};
   if(cnt>=3)return {name:'مروج برونزي',cls:'pill-bl'};
-  return {name:'مروج مبتدئ',cls:'pill-bl'};
+  return {name:'مروج معتمد',cls:'pill-bl'};
 }
-
 function calcBonus(weekCount){
   var s=DB.settings;
   if(weekCount>=20)return s.bonus20;
@@ -578,71 +623,95 @@ function calcBonus(weekCount){
   if(weekCount>=5)return s.bonus5;
   return 0;
 }
+function genCode(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',out='BLY-';
+  for(var i=0;i<5;i++)out+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return out;
+}
 
 function seedDB(){
-  var now=nowBG();
-  var cw=getWeekInfo(now);
-  var prevDate=new Date(cw.sat.getFullYear(),cw.sat.getMonth(),cw.sat.getDate()-3);
-  var pw=getWeekInfo(prevDate);
+  var now=nowBG().toISOString();
   return {
-    settings:{ratePerCaptain:5000,bonus5:5000,bonus10:15000,bonus20:40000,minWithdraw:10000},
+    settings:{ratePerCaptain:5000,bonus5:5000,bonus10:15000,bonus20:40000,minWithdraw:10000,privacyMode:'invite_only'},
+    invites:[
+      {code:genCode(),used:false,usedBy:'',createdAt:now},
+      {code:genCode(),used:false,usedBy:'',createdAt:now}
+    ],
     users:[
-      {id:'u_admin',name:'إدارة منصة بَلي',phone:'07700000000',pass:'123456',code:'BLY-ADM',isAdmin:true,banned:false,balance:0,totalPaid:0,createdAt:now.toISOString()},
-      {id:'u_demo1',name:'علي حسن',phone:'07711111111',pass:'123456',code:'BLY-101',isAdmin:false,banned:false,balance:35000,totalPaid:35000,createdAt:now.toISOString()},
-      {id:'u_demo2',name:'مصطفى كريم',phone:'07722222222',pass:'123456',code:'BLY-102',isAdmin:false,banned:false,balance:20000,totalPaid:20000,createdAt:now.toISOString()}
+      {id:'u_admin',name:'إدارة منصة بَلي',phone:'07700000000',pass:'123456',code:'BLY-ADM',isAdmin:true,banned:false,pending:false,balance:0,totalPaid:0,createdAt:now}
     ],
-    captains:[
-      {id:'c1',promoterId:'u_demo1',promoterName:'علي حسن',name:'كرار ناظم',phone:'07701234567',city:'البصرة',vehicle:'صالون',note:'جاهز للعمل',weekKey:cw.key,dayIdx:cw.sat.getDay(),createdAt:cw.sat.toISOString(),status:'approved',paid:false,amount:5000},
-      {id:'c2',promoterId:'u_demo1',promoterName:'علي حسن',name:'حيدر جاسم',phone:'',city:'البصرة',vehicle:'تاكسي',note:'',weekKey:cw.key,dayIdx:now.getDay(),createdAt:now.toISOString(),status:'approved',paid:false,amount:5000},
-      {id:'c3',promoterId:'u_demo2',promoterName:'مصطفى كريم',name:'سجاد محسن',phone:'',city:'بغداد',vehicle:'صالون',note:'',weekKey:cw.key,dayIdx:now.getDay(),createdAt:now.toISOString(),status:'approved',paid:false,amount:5000},
-      {id:'c4',promoterId:'u_demo1',promoterName:'علي حسن',name:'أحمد عادل',phone:'',city:'البصرة',vehicle:'صالون',note:'بوكس سابق',weekKey:pw.key,dayIdx:pw.sat.getDay(),createdAt:pw.sat.toISOString(),status:'approved',paid:true,amount:5000},
-      {id:'c5',promoterId:'u_demo1',promoterName:'علي حسن',name:'محمد فاضل',phone:'',city:'البصرة',vehicle:'تاكسي',note:'بوكس سابق',weekKey:pw.key,dayIdx:pw.tue.getDay(),createdAt:pw.tue.toISOString(),status:'approved',paid:true,amount:5000}
-    ],
+    captains:[],
     withdraws:[],
     notices:[
-      {id:'n1',title:'أهلاً بكم في منصة بَلي الجديدة',body:'كل أسبوع يبدأ يوم السبت وينتهي الجمعة، وتنزل أرباح الكباتن المعتمدين كل يوم ثلاثاء تلقائياً.',createdAt:now.toISOString()}
+      {id:'n1',title:'أهلاً بكم في منصة بَلي الخاصة',body:'كل أسبوع يبدأ السبت وينتهي الجمعة، وتنزل أرباح الكباتن المعتمدين يوم الثلاثاء تلقائياً.',createdAt:now}
     ]
   };
 }
-
 function loadDB(){
   try{
-    var raw=localStorage.getItem(STORE_KEY);
+    var raw=safeGet(STORE_KEY);
     DB=raw?JSON.parse(raw):seedDB();
-    if(!DB||!DB.users)DB=seedDB();
+    if(!DB||!DB.users||!DB.settings)DB=seedDB();
+    if(!DB.invites)DB.invites=[];
+    if(!DB.settings.privacyMode)DB.settings.privacyMode='invite_only';
     saveDB();
-  }catch(e){DB=seedDB();}
+  }catch(e){DB=seedDB();saveDB();}
 }
-function saveDB(){try{localStorage.setItem(STORE_KEY,JSON.stringify(DB));}catch(e){}}
+function saveDB(){safeSet(STORE_KEY,JSON.stringify(DB));}
 
 function setAuthMode(m){
   authMode=m;var r=m==='register';
   $('auth-tab-login').classList.toggle('active',!r);
   $('auth-tab-reg').classList.toggle('active',r);
   $('auth-name').classList.toggle('hidden',!r);
-  $('auth-ref').classList.toggle('hidden',!r);
-  txt('auth-submit-btn',r?'إنشاء حساب مروج والدخول':'دخول إلى المنصة');
+  $('auth-invite-wrap').classList.toggle('hidden',!r);
+  txt('auth-submit-btn',r?'تفعيل الحساب والدخول':'دخول إلى المنصة');
+  showAuthMsg('');
 }
 
 function submitAuth(){
-  var ph=($('auth-phone').value||'').replace(/\D/g,'');
-  var ps=($('auth-pass').value||'').trim();
+  showAuthMsg('');
+  var ph=normDigits($('auth-phone').value).replace(/\D/g,'');
+  var ps=normDigits($('auth-pass').value).trim();
   var nm=($('auth-name').value||'').trim();
+  var inv=normDigits($('auth-invite').value).trim().toUpperCase();
   var rem=$('auth-remember').checked;
-  if(ph.length<10)return notify('أدخل رقم هاتف صحيح (10-11 رقم)','err');
-  if(ps.length<6)return notify('كلمة المرور 6 أحرف فأكثر','err');
+
+  if(ph.length<10){showAuthMsg('أدخل رقم هاتف صحيح مكون من 10 إلى 11 رقماً');return;}
+  if(ps.length<6){showAuthMsg('كلمة المرور يجب أن تكون 6 أحرف أو أرقام فأكثر');return;}
+
   if(authMode==='register'){
-    if(nm.length<2)return notify('أدخل اسم المروج الكامل','err');
-    if(DB.users.some(function(u){return u.phone===ph;}))return notify('رقم الهاتف مسجل مسبقاً — سجل دخولك','err');
-    var nu={id:'u_'+Date.now(),name:nm,phone:ph,pass:ps,code:'BLY-'+Math.floor(100+Math.random()*899),refBy:($('auth-ref').value||'').trim(),isAdmin:false,banned:false,balance:0,totalPaid:0,createdAt:nowBG().toISOString()};
-    DB.users.push(nu);saveDB();CU=nu;
-    if(rem)localStorage.setItem('baly_session',nu.id);
-    enterApp();notify('تم إنشاء حسابك كمروج في بَلي بنجاح');
+    if(DB.settings.privacyMode==='closed'){
+      showAuthMsg('التسجيل مغلق حالياً من قِبل الإدارة للخصوصية.');return;
+    }
+    if(!inv){showAuthMsg('التسجيل متاح فقط بكود دعوة سري من الإدارة.');return;}
+    var invObj=DB.invites.find(function(x){return x.code.toUpperCase()===inv&&!x.used;});
+    if(!invObj){showAuthMsg('كود الدعوة غير صحيح أو تم استخدامه مسبقاً!');return;}
+    if(nm.length<2){showAuthMsg('أدخل اسم المروج الكامل');return;}
+    if(DB.users.some(function(u){return u.phone===ph;})){showAuthMsg('رقم الهاتف مسجل مسبقاً — انتقل لتسجيل الدخول');return;}
+
+    var needApprove=(DB.settings.privacyMode==='invite_approve');
+    var nu={
+      id:'u_'+Date.now(),name:nm,phone:ph,pass:ps,code:genCode(),
+      isAdmin:false,banned:false,pending:needApprove,
+      balance:0,totalPaid:0,createdAt:nowBG().toISOString()
+    };
+    invObj.used=true;invObj.usedBy=nm+' ('+ph+')';
+    DB.users.push(nu);saveDB();
+
+    if(needApprove){
+      showAuthMsg('تم إنشاء حسابك بنجاح وهو الآن بانتظار موافقة الإدارة لتفعيله.',true);
+      $('auth-invite').value='';$('auth-pass').value='';
+      return;
+    }
+    CU=nu;if(rem)safeSet(SESS_KEY,nu.id);
+    enterApp();notify('تم تفعيل حسابك بنجاح');
   }else{
     var u=DB.users.find(function(x){return x.phone===ph&&x.pass===ps;});
-    if(!u)return notify('رقم الهاتف أو كلمة المرور غير صحيحة','err');
-    if(u.banned)return notify('هذا الحساب موقوف من الإدارة','err');
-    CU=u;if(rem)localStorage.setItem('baly_session',u.id);
+    if(!u){showAuthMsg('رقم الهاتف أو كلمة المرور غير صحيحة');return;}
+    if(u.banned){showAuthMsg('تم إيقاف هذا الحساب من قِبل الإدارة');return;}
+    if(u.pending){showAuthMsg('حسابك بانتظار موافقة الإدارة — حاول بعد التفعيل');return;}
+    CU=u;if(rem)safeSet(SESS_KEY,u.id);
     enterApp();notify('أهلاً بك، '+u.name);
   }
 }
@@ -671,11 +740,11 @@ function addCaptainRecord(name,phone,city,veh,note){
   if(clean.length<2)return {ok:false,msg:'اكتب اسم الكابتن أولاً'};
   var now=nowBG(),wk=getWeekInfo(now);
   var dup=DB.captains.some(function(c){return c.weekKey===wk.key&&c.name.trim().toLowerCase()===clean.toLowerCase();});
-  if(dup)return {ok:false,msg:'تنبيه: الكابتن "'+clean+'" مسجل بالفعل في بوكس هذا الأسبوع!'};
+  if(dup)return {ok:false,msg:'الكابتن "'+clean+'" مسجل بالفعل في بوكس هذا الأسبوع!'};
   var rec={
     id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999),
     promoterId:CU.id,promoterName:CU.name,
-    name:clean,phone:(phone||'').trim(),city:city||'البصرة',vehicle:veh||'صالون',note:(note||'').trim(),
+    name:clean,phone:normDigits(phone).trim(),city:city||'البصرة',vehicle:veh||'صالون',note:(note||'').trim(),
     weekKey:wk.key,dayIdx:now.getDay(),createdAt:now.toISOString(),
     status:'approved',paid:false,amount:DB.settings.ratePerCaptain
   };
@@ -683,13 +752,8 @@ function addCaptainRecord(name,phone,city,veh,note){
   return {ok:true,rec:rec,wk:wk};
 }
 
-function myCaptains(){
-  return DB.captains.filter(function(c){return CU.isAdmin?true:c.promoterId===CU.id;});
-}
-
 function renderAll(){
   if(!CU)return;
-  // إعادة قراءة أحدث بيانات المستخدم
   CU=DB.users.find(function(u){return u.id===CU.id;})||CU;
   var now=nowBG(),cw=getWeekInfo(now);
   var mine=DB.captains.filter(function(c){return c.promoterId===CU.id;});
@@ -699,7 +763,7 @@ function renderAll(){
   var rk=getRank(mine.length);
 
   txt('home-user-name',CU.name);
-  var rkp=$('home-rank-pill');rkp.textContent=rk.name;rkp.className='pill '+rk.cls;
+  var rkp=$('home-rank-pill');rkp.textContent=CU.isAdmin?'المدير العام':rk.name;rkp.className='pill '+(CU.isAdmin?'pill-warn':rk.cls);
   txt('ui-balance',hideB?'••••••':fmt(CU.balance));
   txt('ui-week-est',fmt(weekEst));
   txt('ui-rate-pill',fmt(DB.settings.ratePerCaptain)+' / كابتن');
@@ -708,7 +772,6 @@ function renderAll(){
   txt('ui-total-earn',fmt((CU.totalPaid||0)+weekEst));
   txt('wallet-bal-mini',fmt(CU.balance));
 
-  // هدف البونص الأسبوعي
   var wc=weekCaps.length,nextTarget=wc<5?5:(wc<10?10:20);
   var nextBonus=nextTarget===5?DB.settings.bonus5:(nextTarget===10?DB.settings.bonus10:DB.settings.bonus20);
   var pct=Math.min(100,Math.round((wc/nextTarget)*100));
@@ -716,7 +779,6 @@ function renderAll(){
   $('ui-goal-bar').style.width=pct+'%';
   txt('ui-goal-hint',wc>=20?'ممتاز! حققت أعلى بونص أسبوعي ('+fmt(DB.settings.bonus20)+')':'متبقي '+(nextTarget-wc)+' كابتن للحصول على بونص '+fmt(nextBonus));
 
-  // الإشعارات
   txt('notice-badge',DB.notices.length);
   $('notice-badge').classList.toggle('hidden',!DB.notices.length);
 
@@ -740,10 +802,10 @@ function drawWeeklyChart(weekCaps){
     var barH=Math.max(6,Math.round((val/maxV)*(h-44)));
     var x=12+i*colW+colW*0.18,bw=colW*0.64,y=h-24-barH;
     ctx.fillStyle=dIdx===2?'#4fa88a':(val>0?'#4a7ab0':'#1c2e47');
-    ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,bw,barH,5):ctx.fillRect(x,y,bw,barH);ctx.fill();
-    ctx.fillStyle='#eef3f9';ctx.font='bold 11px Cairo';ctx.textAlign='center';
+    ctx.fillRect(x,y,bw,barH);
+    ctx.fillStyle='#eef3f9';ctx.font='bold 11px Cairo,sans-serif';ctx.textAlign='center';
     ctx.fillText(String(val),x+bw/2,y-5);
-    ctx.fillStyle=dIdx===2?'#4fa88a':'#8fa3bc';ctx.font='bold 10px Cairo';
+    ctx.fillStyle=dIdx===2?'#4fa88a':'#8fa3bc';ctx.font='bold 10px Cairo,sans-serif';
     ctx.fillText(DAY_SHORT[dIdx],x+bw/2,h-8);
   }
 }
@@ -754,19 +816,16 @@ function renderBoxes(mine,cw){
   groups[cw.key]={info:cw,caps:[]};
   mine.forEach(function(c){
     if(!groups[c.weekKey]){
-      var parts=c.weekKey.split('-');
-      var sd=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
-      groups[c.weekKey]={info:getWeekInfo(sd),caps:[]};
+      var p=c.weekKey.split('-');
+      groups[c.weekKey]={info:getWeekInfo(new Date(Number(p[0]),Number(p[1])-1,Number(p[2]))),caps:[]};
     }
     groups[c.weekKey].caps.push(c);
   });
-
   var keys=Object.keys(groups).sort().reverse().filter(function(k){
     if(bFlt==='current')return k===cw.key;
     if(bFlt==='past')return k!==cw.key;
     return true;
   });
-
   var todayIdx=nowBG().getDay();
   $('boxes-list').innerHTML=keys.map(function(k){
     var g=groups[k],isCur=k===cw.key;
@@ -776,19 +835,4 @@ function renderBoxes(mine,cw){
     var paidCnt=g.caps.filter(function(c){return c.paid;}).length;
     var earn=g.caps.filter(function(c){return c.status==='approved';}).reduce(function(a,b){return a+Number(b.amount||0);},0)+calcBonus(validCnt);
     var daysHtml=WEEK_ORDER.map(function(d){
-      var dc=g.caps.filter(function(c){return c.dayIdx===d;}).length;
-      return '<div class="day-chip '+(dc?'has-cap':'')+' '+(d===2?'is-tue':'')+' '+(isCur&&d===todayIdx?'is-today':'')+'">'+DAY_SHORT[d]+'<div class="xxs">'+(dc||'-')+'</div></div>';
-    }).join('');
-    var capsHtml=filtered.map(function(c){
-      var stCls=c.paid?'pill-ok':(c.status==='rejected'?'pill-err':(c.status==='approved'?'pill-bl':'pill-warn'));
-      var stTxt=c.paid?'تم الصرف':(c.status==='rejected'?'مرفوض':(c.status==='approved'?'معتمد للثلاثاء':'معلق'));
-      return '<div class="cap-item"><div><div class="xs b">'+esc(c.name)+(c.phone?' <span class="xxs sky" dir="ltr">('+esc(c.phone)+')</span>':'')+'</div><div class="xxs muted">'+fmtTime(c.createdAt)+' • '+esc(c.city)+' / '+esc(c.vehicle)+'</div></div><div style="text-align:left"><span class="pill '+stCls+'">'+stTxt+'</span><div class="xxs em b mt4">'+fmt(c.amount)+'</div></div></div>';
-    }).join('')||'<div class="tc xxs muted p10">لا يوجد كباتن في هذا البوكس بعد — أضف أول كابتن!</div>';
-
-    return '<div class="week-box '+(isCur?'week-box-active':'')+'">'+
-      '<div class="row"><div><div class="xs b '+(isCur?'em':'sky')+'"><i class="fa-solid fa-box" style="margin-left:5px"></i>'+(isCur?'بوكس الأسبوع الحالي':'بوكس أسبوع سابق')+'</div><div class="xxs muted" dir="ltr" style="text-align:right">'+g.info.label+' (السبت ← الجمعة)</div></div>'+
-      '<span class="pill '+(isCur?'pill-ok':(paidCnt&&paidCnt===validCnt?'pill-bl':'pill-warn'))+'">'+(isCur?'مفتوح الآن':(paidCnt&&paidCnt===validCnt?'تم الصرف':'مغلق'))+'</span></div>'+
-      '<div class="days-strip">'+daysHtml+'</div>'+
-      '<div class="grid3 tc"><div class="stat-bl"><div class="xxs muted">الكباتن</div><div class="xs b sky">'+validCnt+'</div></div><div class="stat-em"><div class="xxs muted">أرباح البوكس</div><div class="xxs b em">'+fmt(earn)+'</div></div><div class="stat-am"><div class="xxs muted">يوم الأرباح</div><div class="xxs b amb">ثلاثاء '+toShortAr(g.info.tue)+'</div></div></div>'+
-      '<div class="stack" style="gap:6px">'+capsHtml+'</div>'+
-      '<button type="button" data-copywk="'+k+'" class="btn btn-dark btn-sm full copy-wk-btn"><i class="fa-brands fa-whatsapp em" style="margin-left:5px"></i>نسخ تقرير هذا ا
+      var dc=g.caps.filter(function(c){return
