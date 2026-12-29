@@ -1,1 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="google" content="notranslate"/>
+<title>منصة بَلي | بوابة المروجين الخاصة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<style>
+:root{
+  --bg1:#131f33;--bg2:#0d1626;--c1:rgba(24,38,60,.95);--c2:rgba(18,30,49,.97);
+  --bd:rgba(116,158,204,.26);--bds:rgba(116,158,204,.14);--bl:#355f8f;--blh:#4a7ab0;
+  --sky:#9ec0e6;--tx:#eef3f9;--mu:#8fa3bc;--em:#4fa88a;--emb:rgba(46,115,92,.28);
+  --am:#d9ab5c;--amb:rgba(153,110,41,.28);--rd:#d96b6b;--rdb:rgba(148,54,54,.30);
+  --pu:#9e8cd6;--pub:rgba(82,68,128,.30);
+}
+*{font-family:'Cairo',Tahoma,Arial,sans-serif;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{touch-action:manipulation;font-family:inherit}
+input:-webkit-autofill,input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 100px #0d1626 inset!important;
+  -webkit-text-fill-color:#eef3f9!important;caret-color:#eef3f9;
+}
+html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:radial-gradient(circle at top,#1a2b46,#0e1726 62%,#09101b);color:var(--tx)}
+.shell{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.frame{width:100%;max-width:430px;height:100%;max-height:860px;background:linear-gradient(180deg,var(--bg1),var(--bg2));border:1px solid var(--bd);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media(max-width:640px){.frame{max-width:100%;max-height:none;border-radius:0;border:none}}
+.hidden{display:none!important}
+.bar{flex-shrink:0;text-align:center;font-size:12px;font-weight:700;padding:9px 12px;color:#fff;z-index:90}
+.bar-err{background:#9f3d3d}.bar-ok{background:#2d7a61}.bar-info{background:var(--bl)}
+.scr{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;padding:12px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.gls{background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--bd);border-radius:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stk{display:flex;flex-direction:column;gap:8px}
+.inp{width:100%;padding:11px 13px;border-radius:13px;border:1px solid var(--bd);background:#0d1626;color:var(--tx);font-size:13px;outline:none}
+.inp:focus{border-color:var(--blh)}.inp::placeholder{color:#6e839e}
+.btn{border:none;border-radius:13px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#f4f8fc;user-select:none}
+.btn:active{transform:scale(.97);opacity:.9}
+.bp{background:linear-gradient(135deg,#2a4f7a,#3a699c 60%,#4c7db3);border:1px solid rgba(158,192,230,.24)}
+.bd{background:rgba(30,49,77,.92);border:1px solid var(--bd);color:var(--sky)}
+.bo{background:linear-gradient(135deg,#296b55,#38876d)}
+.br{background:linear-gradient(135deg,#8c3737,#ad4747)}
+.ba{background:linear-gradient(135deg,#9c7432,#c49647);color:#0d1522}
+.bsm{padding:7px 10px;font-size:11px;border-radius:10px}
+.full{width:100%}.tc{text-align:center}.mu{color:var(--mu)}.sky{color:var(--sky)}.em{color:var(--em)}.am{color:var(--am)}.rd{color:var(--rd)}.pu{color:var(--pu)}
+.xs{font-size:11px}.xxs{font-size:10px}.sm{font-size:13px}.xl{font-size:23px}.b{font-weight:800}.p10{padding:10px}.p12{padding:12px}.mt4{margin-top:4px}
+.auth-w{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column}
+.auth-i{margin:auto 0;display:flex;flex-direction:column;gap:14px}
+.logo-lg{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:22px;background:#1e3f6e;border:2px solid rgba(158,192,230,.38);box-shadow:0 12px 28px rgba(12,24,44,.65);overflow:hidden;margin-bottom:8px;position:relative;font-size:26px;font-weight:900;color:#fff}
+.logo-lg img,.logo-sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78) brightness(.95)}
+.rem-r{display:flex;align-items:center;gap:8px;font-size:12px;color:#c3d2e3;cursor:pointer;user-select:none}
+.rem-r input{width:17px;height:17px;accent-color:var(--blh)}
+.imsg{padding:9px 11px;border-radius:11px;font-size:11px;font-weight:800;text-align:center;line-height:1.5}
+.ierr{background:var(--rdb);border:1px solid rgba(217,107,107,.45);color:#f3a8a8}
+.iok{background:var(--emb);border:1px solid rgba(79,168,138,.45);color:#8ce0c2}
+.ban{position:relative;width:100%;height:104px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#1b3352,#274870 55%,#14263f);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo-sq{width:50px;height:50px;border-radius:14px;overflow:hidden;border:1.5px solid rgba(158,192,230,.4);background:#1e3f6e;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff}
+.hero-i{height:96px;width:auto;object-fit:contain;opacity:.92}
+.bal-c{background:linear-gradient(135deg,#223e63,#2e5482 58%,#1c3352);border:1px solid rgba(158,192,230,.32);border-radius:18px;padding:15px 16px}
+.tue-c{background:linear-gradient(135deg,rgba(41,107,85,.34),rgba(19,31,51,.95) 58%,rgba(42,79,122,.38));border:1px solid rgba(79,168,138,.42);border-radius:16px;padding:11px 12px}
+.tm-p{background:#0c1421;border:1px solid rgba(79,168,138,.42);border-radius:11px;padding:5px 10px;font-size:13px;font-weight:800;letter-spacing:1px;color:var(--em);direction:ltr;white-space:nowrap}
+.s-em{background:var(--emb);border:1px solid rgba(79,168,138,.32);border-radius:13px;padding:9px 6px}
+.s-bl{background:rgba(42,79,122,.32);border:1px solid rgba(116,158,204,.34);border-radius:13px;padding:9px 6px}
+.s-pu{background:var(--pub);border:1px solid rgba(158,140,214,.32);border-radius:13px;padding:9px 6px}
+.s-am{background:var(--amb);border:1px solid rgba(217,171,92,.35);border-radius:13px;padding:9px 6px}
+.qa{background:linear-gradient(180deg,rgba(35,58,92,.82),rgba(20,33,54,.96));border:1px solid var(--bd);border-radius:14px;padding:10px 4px;color:#dce9f7;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800}
+.qa:active{transform:scale(.96)}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--em);box-shadow:0 0 8px rgba(79,168,138,.8);flex-shrink:0}
+.cv{width:100%;height:118px;display:block;border-radius:10px;background:#0d1626;border:1px solid var(--bds)}
+.wb{background:linear-gradient(160deg,rgba(28,45,71,.94),rgba(17,29,48,.96));border:1px solid rgba(116,158,204,.30);border-radius:17px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.wb-a{border-color:rgba(79,168,138,.55);box-shadow:0 0 0 1px rgba(79,168,138,.2)}
+.ds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dc{background:#0e1829;border:1px solid var(--bds);border-radius:9px;padding:5px 2px;text-align:center;font-size:10px;font-weight:800;color:var(--mu)}
+.dc.on{background:rgba(53,95,143,.38);border-color:rgba(158,192,230,.45);color:#eef4fb}
+.dc.tu{border-color:rgba(79,168,138,.65);color:var(--em)}.dc.td{box-shadow:0 0 0 1.5px var(--am)}
+.ci{background:rgba(12,20,35,.78);border:1px solid var(--bds);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pt{width:100%;height:8px;border-radius:99px;background:#0c1421;border:1px solid var(--bds);overflow:hidden}
+.pf{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--bl),var(--em));transition:width .3s}
+.pc{position:relative;background:linear-gradient(180deg,rgba(25,40,64,.95),rgba(15,24,40,.98));border:1px solid var(--bd);border-radius:16px;padding:10px 6px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:800}
+.pc.on{border-color:var(--blh);background:linear-gradient(180deg,rgba(53,95,143,.36),rgba(17,29,48,.98));box-shadow:0 0 0 1px var(--blh)}
+.pck{display:none;position:absolute;top:5px;left:5px;width:17px;height:17px;border-radius:99px;background:var(--blh);color:#0b1320;font-size:10px;font-weight:900;align-items:center;justify-content:center}
+.pc.on .pck{display:flex}
+.pib{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900}
+.seg{background:#0e1828;border:1px solid var(--bds);border-radius:13px;padding:4px;display:grid;gap:4px}
+.seg button{border:none;border-radius:10px;padding:8px 4px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:var(--mu)}
+.seg button.active{background:linear-gradient(90deg,#2a4f7a,#3e6ea1);color:#fff}
+.nav{flex-shrink:0;background:rgba(11,18,31,.98);border-top:1px solid var(--bd);padding:8px 6px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.nav button{background:none;border:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;cursor:pointer;padding:5px 2px;border-radius:10px}
+.nav button.active{color:var(--sky);background:rgba(53,95,143,.24)}
+.ib{width:38px;height:38px;border-radius:12px;background:rgba(24,38,60,.94);border:1px solid var(--bd);color:var(--sky);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:15px}
+.bdg{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--blh);color:#0b1320;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lr{width:100%;color:var(--tx);background:linear-gradient(135deg,rgba(24,38,60,.94),rgba(31,51,80,.78));border:1px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;cursor:pointer}
+.kv{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bds);font-size:11px}
+.kv:last-child{border-bottom:none;padding-bottom:0}
+.pl{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800}
+.po{background:var(--emb);color:var(--em)}.pw{background:var(--amb);color:var(--am)}.pe{background:var(--rdb);color:var(--rd)}.pb{background:rgba(53,95,143,.35);color:var(--sky)}
+.mod{position:fixed;inset:0;z-index:80;background:rgba(5,10,18,.84);display:flex;align-items:center;justify-content:center;padding:16px}
+.mbx{width:100%;max-width:365px;background:#132036;border:1px solid var(--bd);border-radius:22px;overflow:hidden}
+.mhd{padding:12px 14px;background:rgba(53,95,143,.22);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.mbd{padding:14px;max-height:74vh;overflow-y:auto}
+</style>
+</head>
+<body translate="no">
+<div class="shell"><main class="frame">
+<div id="sbar" class="bar hidden"></div>
 
+<section id="v-auth" class="auth-w">
+  <div class="auth-i">
+    <div class="tc">
+      <div class="logo-lg">بَلي
+        <img src="https://play-lh.googleusercontent.com/Myh1Av0ezFNZr5sNwImTZiCQjaZ4ug-6l4-AaD93PnqP37jU0gHw4GxTXyeyEIobKN3zo81AaI29rGI3SJUp" alt="بَلي" onerror="this.style.display='none'"/>
+      </div>
+      <div class="xl b">منصة بَلي للمروجين</div>
+      <div class="xs mu mt4">بوابة خاصة ومغلقة لإدارة وتسجيل كباتن بَلي</div>
+    </div>
+    <div class="gls p12 stk">
+      <div class="seg g2">
+        <button type="button" id="t-log" class="active" data-act="mode" data-v="login">تسجيل الدخول</button>
+        <button type="button" id="t-reg" data-act="mode" data-v="reg">تفعيل حساب بدعوة</button>
+      </div>
+      <div id="a-inv-box" class="stk hidden">
+        <input id="a-inv" type="text" class="inp" placeholder="كود الدعوة السري من الإدارة (مطلوب)" autocomplete="off"/>
+        <div class="xxs mu">🔒 التسجيل محصور بالمروجين المعتمدين بكود دعوة لمرة واحدة فقط.</div>
+      </div>
+      <input id="a-nm" type="text" class="inp hidden" placeholder="الاسم الكامل للمروج"/>
+      <input id="a-ph" type="tel" class="inp" placeholder="رقم الهاتف" autocomplete="off"/>
+      <input id="a-ps" type="password" class="inp" placeholder="كلمة المرور (6 أحرف فأكثر)" autocomplete="new-password"/>
+      <label class="rem-r"><input id="a-rem" type="checkbox" checked/><span>تذكر حسابي على هذا الجهاز</span></label>
+      <div id="a-msg" class="imsg hidden"></div>
+      <button type="button" id="a-go" class="btn bp full" data-act="auth">دخول إلى المنصة</button>
+    </div>
+    <div class="tc xxs mu">🛡️ نظام محمي ومغلق — الدخول للمخولين فقط</div>
+  </div>
+</section>
+
+<div id="v-app" class="hidden" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+  <div id="ban" class="ban">
+    <div class="row">
+      <div class="logo-sq">بَلي
+        <img src="https://play-lh.googleusercontent.com/Myh1Av0ezFNZr5sNwImTZiCQjaZ4ug-6l4-AaD93PnqP37jU0gHw4GxTXyeyEIobKN3zo81AaI29rGI3SJUp" alt="بَلي" onerror="this.style.display='none'"/>
+      </div>
+      <div>
+        <div class="b" style="font-size:17px">شركة بَلي للتوصيل</div>
+        <div class="xxs sky">بوكسات السبت ← الجمعة • أرباح الثلاثاء</div>
+      </div>
+    </div>
+    <img class="hero-i" src="https://baly.iq/wp-content/uploads/2025/07/heros.png" alt="بَلي" onerror="this.style.display='none'"/>
+  </div>
+
+  <section id="p-home" class="scr">
+    <div class="row">
+      <div class="row">
+        <div class="ib" style="border-radius:99px">👤</div>
+        <div>
+          <div class="xxs mu">مرحباً، <span id="h-nm" class="sky b">المروج</span></div>
+          <div class="sm b">منصة بَلي <span id="h-rk" class="pl pb">مروج معتمد</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" id="b-adm1" class="btn ba bsm hidden" data-tab="admin">👑 الأدمن</button>
+        <button type="button" class="ib" data-act="openNt">🔔<span id="nt-c" class="bdg hidden">0</span></button>
+      </div>
+    </div>
+
+    <div class="bal-c row">
+      <div>
+        <div class="xs" style="color:rgba(220,235,250,.85)">رصيد أرباحك القابل للسحب</div>
+        <div id="u-bal" class="xl b mt4">0 د.ع</div>
+        <div class="xxs sky mt4">أرباح بوكس هذا الأسبوع: <b id="u-wk" class="em">0 د.ع</b></div>
+      </div>
+      <button type="button" id="b-eye" class="ib" style="border-radius:99px;background:rgba(255,255,255,.14);border:none;color:#fff" data-act="eye">👁️</button>
+    </div>
+
+    <div class="tue-c stk" style="gap:6px">
+      <div class="row"><span class="xs b em">📅 نزول الأرباح كل يوم ثلاثاء</span><span id="u-rt" class="pl po">5,000 د.ع / كابتن</span></div>
+      <div class="row">
+        <div>
+          <div class="xxs mu">المتبقي لنزول أرباح الثلاثاء:</div>
+          <div id="u-fri" class="xxs sky b mt4">إغلاق البوكس: الجمعة 12 ليلاً</div>
+        </div>
+        <div id="tue-tm" class="tm-p">00ي 00:00:00</div>
+      </div>
+    </div>
+
+    <div class="gls p12 stk" style="border-color:rgba(79,168,138,.45)">
+      <div class="row">
+        <span class="xs b sky">⚡ تسجيل كابتن سريع (الاسم فقط)</span>
+        <button type="button" class="btn bd bsm" data-act="openAdd">تفاصيل / دفعة</button>
+      </div>
+      <div class="row">
+        <input id="q-nm" type="text" class="inp" placeholder="اكتب اسم الكابتن واضغط حفظ..."/>
+        <button type="button" class="btn bo" style="white-space:nowrap" data-act="qAdd">+ حفظ</button>
+      </div>
+      <div class="xxs mu">يُحفظ التاريخ تلقائياً داخل <b>بوكس الأسبوع الحالي (السبت ← الجمعة)</b>.</div>
+    </div>
+
+    <div class="g3 tc">
+      <div class="s-bl"><div class="xxs mu">كباتن الأسبوع</div><div id="u-wc" class="sm b sky mt4">0</div></div>
+      <div class="s-em"><div class="xxs mu">إجمالي الكباتن</div><div id="u-tc" class="sm b em mt4">0</div></div>
+      <div class="s-am"><div class="xxs mu">إجمالي الأرباح</div><div id="u-te" class="xs b am mt4">0 د.ع</div></div>
+    </div>
+
+    <div class="g4">
+      <button type="button" class="qa" data-act="openAdd"><span style="font-size:18px">➕</span><span>تسجيل كابتن</span></button>
+      <button type="button" class="qa" data-tab="boxes"><span style="font-size:18px">📦</span><span>البوكسات</span></button>
+      <button type="button" class="qa" data-tab="wallet"><span style="font-size:18px">💵</span><span>سحب أرباح</span></button>
+      <button type="button" class="qa" data-tab="history"><span style="font-size:18px">📋</span><span>سجلي</span></button>
+    </div>
+
+    <div class="gls p12 stk" style="gap:6px">
+      <div class="row"><span class="xs b">هدف المكافأة الأسبوعية (بونص)</span><span id="g-lbl" class="xxs b em">0 / 5 كباتن</span></div>
+      <div class="pt"><div id="g-bar" class="pf" style="width:0%"></div></div>
+      <div id="g-hnt" class="xxs mu">سجّل 5 كباتن هذا الأسبوع لتربح مكافأة إضافية!</div>
+    </div>
+
+    <div class="gls p10">
+      <div class="row" style="margin-bottom:7px">
+        <div class="row" style="gap:6px"><span class="dot"></span><div><div class="xs b">مؤشر تسجيلاتك • بوكس الأسبوع</div><div class="xxs mu">من السبت إلى الجمعة</div></div></div>
+        <span class="pl po">الثلاثاء = أرباح</span>
+      </div>
+      <canvas id="wk-cv" class="cv" width="360" height="118"></canvas>
+    </div>
+
+    <div class="gls p12 stk" style="gap:6px">
+      <div class="row"><span class="xs b sky">🧮 حاسبة أرباح الثلاثاء السريعة</span><span id="c-out" class="xs b em">0 د.ع</span></div>
+      <input id="c-in" type="number" class="inp" placeholder="كم كابتن ناوي تسجل هذا الأسبوع؟"/>
+    </div>
+  </section>
+
+  <section id="p-boxes" class="scr hidden">
+    <div class="row">
+      <div><div class="sm b">بوكسات الأسابيع (السبت ← الجمعة)</div><div class="xxs mu">كل أسبوع بوكس مستقل بأسماء وتواريخ كباتنك</div></div>
+      <button type="button" class="btn bo bsm" data-act="openAdd">+ كابتن</button>
+    </div>
+    <input id="bx-q" type="text" class="inp" placeholder="ابحث باسم الكابتن..."/>
+    <div class="seg g3">
+      <button type="button" class="bf active" data-act="bflt" data-v="all">الكل</button>
+      <button type="button" class="bf" data-act="bflt" data-v="cur">الحالي</button>
+      <button type="button" class="bf" data-act="bflt" data-v="past">السابقة</button>
+    </div>
+    <div id="bx-l" class="stk"></div>
+  </section>
+
+  <section id="p-wallet" class="scr hidden">
+    <div class="row"><div class="sm b">أرباح الثلاثاء والسحب</div><div class="xs mu">المتاح: <b id="w-mn" class="em">0 د.ع</b></div></div>
+    <div class="seg g2">
+      <button type="button" id="wt-1" class="active" data-act="wtab" data-v="1">طلب سحب</button>
+      <button type="button" id="wt-2" data-act="wtab" data-v="2">سجل السحوبات</button>
+    </div>
+    <div id="wp-1" class="stk">
+      <div class="g3">
+        <button type="button" class="pc on" data-act="pay" data-v="سوبر كي"><span class="pck">✓</span><div class="pib" style="background:linear-gradient(135deg,#2a4f7a,#d9ab5c);color:#0c1421">Qi</div><span>سوبر كي</span></button>
+        <button type="button" class="pc" data-act="pay" data-v="زين كاش"><span class="pck">✓</span><div class="pib" style="background:linear-gradient(135deg,#355f8f,#4fa88a);color:#fff">ZC</div><span>زين كاش</span></button>
+        <button type="button" class="pc" data-act="pay" data-v="نقدي"><span class="pck">✓</span><div class="pib" style="background:linear-gradient(135deg,#296b55,#355f8f);color:#fff">💵</div><span>نقدي</span></button>
+      </div>
+      <input id="w-ph" type="tel" class="inp" placeholder="رقم هاتفك للتواصل"/>
+      <input id="w-tg" type="text" class="inp" placeholder="رقم محفظة الاستلام أو العنوان"/>
+      <input id="w-am" type="number" class="inp" placeholder="المبلغ بالدينار العراقي"/>
+      <div id="w-nt" class="gls p10 xs mu" style="line-height:1.65"></div>
+      <button type="button" class="btn bp full" data-act="wit">تأكيد طلب السحب</button>
+    </div>
+    <div id="wp-2" class="stk hidden"></div>
+  </section>
+
+  <section id="p-history" class="scr hidden">
+    <div class="row"><div class="sm b">سجلك الخاص والبونص</div><div id="h-ct" class="xs mu">0 كابتن</div></div>
+    <div class="seg g2">
+      <button type="button" id="ht-1" class="active" data-act="htab" data-v="1">سجل الكباتن</button>
+      <button type="button" id="ht-2" data-act="htab" data-v="2">جدول البونص</button>
+    </div>
+    <div id="hp-1" class="stk">
+      <div class="seg g4">
+        <button type="button" class="hf active" data-act="hflt" data-v="all">الكل</button>
+        <button type="button" class="hf" data-act="hflt" data-v="approved">معتمد</button>
+        <button type="button" class="hf" data-act="hflt" data-v="pending">معلق</button>
+        <button type="button" class="hf" data-act="hflt" data-v="paid">مصروف</button>
+      </div>
+      <div id="h-l" class="stk"></div>
+    </div>
+    <div id="hp-2" class="stk hidden"></div>
+  </section>
+
+  <section id="p-account" class="scr hidden">
+    <div class="gls p12 row">
+      <div class="row">
+        <div class="ib" style="width:46px;height:46px;border-radius:14px;font-size:20px">🪪</div>
+        <div>
+          <div id="ac-nm" class="sm b">مروج بَلي</div>
+          <div id="ac-ph" class="xs sky" dir="ltr">-</div>
+          <div id="ac-rk" class="xxs b em mt4">الرتبة: مروج معتمد</div>
+        </div>
+      </div>
+      <span id="ac-cd" class="xxs b sky gls" style="padding:4px 9px" dir="ltr">BLY-000</span>
+    </div>
+    <div class="gls p12">
+      <div class="xs b sky" style="margin-bottom:6px">ملخص أدائك الخاص</div>
+      <div class="kv"><span class="mu">كباتن هذا الأسبوع</span><b id="ac-wc" class="sky">0 كابتن</b></div>
+      <div class="kv"><span class="mu">إجمالي الكباتن</span><b id="ac-tc" class="em">0 كابتن</b></div>
+      <div class="kv"><span class="mu">عمولة الكابتن</span><b id="ac-rt" class="am">5,000 د.ع</b></div>
+      <div class="kv"><span class="mu">الرصيد المتاح</span><b id="ac-bl" class="em">0 د.ع</b></div>
+      <div class="kv"><span class="mu">الأرباح المصروفة</span><b id="ac-pd" class="pu">0 د.ع</b></div>
+      <div class="kv"><span class="mu">عدد البوكسات</span><b id="ac-bx">0 بوكس</b></div>
+    </div>
+    <div class="stk">
+      <button type="button" id="b-adm2" class="lr hidden" style="border-color:rgba(217,171,92,.55);background:rgba(120,86,32,.28)" data-tab="admin"><span>👑 لوحة تحكم الأدمن والخصوصية</span><span class="am">←</span></button>
+      <button type="button" class="lr" data-act="csv" data-v="0"><span>📊 تصدير كباتني إلى Excel (CSV)</span><span class="sky">⬇</span></button>
+      <button type="button" class="lr" data-act="openNt"><span>🔔 رسائل وإشعارات الإدارة</span><span class="mu">←</span></button>
+      <button type="button" class="lr" style="border-color:rgba(217,107,107,.45)" data-act="logout"><span class="rd">🚪 تسجيل الخروج</span><span class="rd">←</span></button>
+    </div>
+  </section>
+
+  <section id="p-admin" class="scr hidden">
+    <div class="row">
+      <div><div class="sm b am">👑 لوحة إدارة بَلي والخصوصية</div><div class="xxs mu">الدعوات، الكباتن، المروجين، وأرباح الثلاثاء</div></div>
+      <button type="button" class="btn bd bsm" data-tab="home">رجوع</button>
+    </div>
+    <div class="g3 tc">
+      <div class="s-bl"><div class="xxs mu">المروجين</div><div id="d-pr" class="sm b sky mt4">0</div></div>
+      <div class="s-em"><div class="xxs mu">كباتن الأسبوع</div><div id="d-wc" class="sm b em mt4">0</div></div>
+      <div class="s-am"><div class="xxs mu">كل الكباتن</div><div id="d-ac" class="sm b am mt4">0</div></div>
+    </div>
+    <div class="g3 tc">
+      <div class="s-pu"><div class="xxs mu">سحوبات معلقة</div><div id="d-pw" class="sm b pu mt4">0</div></div>
+      <div class="s-bl"><div class="xxs mu">بانتظار صرف</div><div id="d-up" class="sm b sky mt4">0</div></div>
+      <div class="s-em"><div class="xxs mu">الأرصدة</div><div id="d-tb" class="xxs b em mt4">0 د.ع</div></div>
+    </div>
+    <div class="seg g4">
+      <button type="button" class="dsb active" data-act="dsec" data-v="inv">الدعوات</button>
+      <button type="button" class="dsb" data-act="dsec" data-v="cap">الكباتن</button>
+      <button type="button" class="dsb" data-act="dsec" data-v="usr">المروجين</button>
+      <button type="button" class="dsb" data-act="dsec" data-v="set">الإعدادات</button>
+    </div>
+
+    <div id="dp-inv" class="stk">
+      <div class="gls p12 stk">
+        <div class="xs b sky">🔒 التحكم بخصوصية التسجيل</div>
+        <select id="d-priv" class="inp">
+          <option value="invite_only">بكود دعوة سري لمرة واحدة فقط</option>
+          <option value="invite_approve">بكود دعوة + موافقة الأدمن اليدوية</option>
+          <option value="closed">إغلاق التسجيل تماماً</option>
+        </select>
+        <button type="button" class="btn bp full" data-act="genInv">🔑 توليد كود دعوة جديد لصديق</button>
+      </div>
+      <div id="d-pnd" class="stk"></div>
+      <div class="xs b sky">أكواد الدعوة السرية</div>
+      <div id="d-invs" class="stk"></div>
+    </div>
+
+    <div id="dp-cap" class="stk hidden">
+      <div class="gls p12 stk" style="border-color:rgba(79,168,138,.5)">
+        <div class="xs b em">💰 تنزيل أرباح يوم الثلاثاء</div>
+        <div class="xxs mu">يحسب الكباتن المعتمدين غير المصروفين ويضيف عمولتهم + البونص لأرصدة المروجين.</div>
+        <button type="button" class="btn bo full" data-act="tue">تنزيل أرباح الثلاثاء الآن</button>
+      </div>
+      <input id="d-cq" type="text" class="inp" placeholder="ابحث باسم الكابتن أو المروج..."/>
+      <div id="d-caps" class="stk"></div>
+    </div>
+
+    <div id="dp-usr" class="stk hidden">
+      <div class="xs b pu">طلبات السحب</div>
+      <div id="d-wits" class="stk"></div>
+      <div class="xs b sky mt4">قائمة المروجين</div>
+      <input id="d-uq" type="text" class="inp" placeholder="ابحث باسم المروج أو رقمه..."/>
+      <div id="d-usrs" class="stk"></div>
+    </div>
+
+    <div id="dp-set" class="stk hidden">
+      <div class="gls p12 stk">
+        <div class="xs b sky">العمولة والبونص (د.ع)</div>
+        <div class="g2">
+          <div><div class="xxs mu">عمولة الكابتن</div><input id="s-rt" type="number" class="inp mt4"/></div>
+          <div><div class="xxs mu">أقل سحب</div><input id="s-mw" type="number" class="inp mt4"/></div>
+        </div>
+        <div class="g3">
+          <div><div class="xxs mu">بونص 5</div><input id="s-b5" type="number" class="inp mt4"/></div>
+          <div><div class="xxs mu">بونص 10</div><input id="s-b10" type="number" class="inp mt4"/></div>
+          <div><div class="xxs mu">بونص 20</div><input id="s-b20" type="number" class="inp mt4"/></div>
+        </div>
+        <button type="button" class="btn bp full" data-act="saveSet">حفظ الإعدادات</button>
+      </div>
+      <div class="gls p12 stk" style="border-color:rgba(217,171,92,.45)">
+        <div class="xs b am">🛡️ تغيير رقم وكلمة مرور الأدمن</div>
+        <input id="d-np" type="tel" class="inp" placeholder="رقم هاتف الأدمن الجديد"/>
+        <input id="d-nw" type="password" class="inp" placeholder="كلمة المرور الجديدة (6 أحرف فأكثر)"/>
+        <button type="button" class="btn ba full" data-act="saveAdm">تحديث بيانات الأدمن</button>
+      </div>
+      <div class="gls p12 stk">
+        <div class="xs b sky">إرسال إشعار للمروجين</div>
+        <input id="nt-t" type="text" class="inp" placeholder="عنوان الإشعار"/>
+        <textarea id="nt-b" rows="2" class="inp" placeholder="نص الرسالة..."></textarea>
+        <button type="button" class="btn bp full" data-act="sendNt">إرسال الإشعار</button>
+      </div>
+      <div class="gls p12 stk">
+        <div class="xs b am">النسخ الاحتياطي والتصدير</div>
+        <div class="g3">
+          <button type="button" class="btn bd bsm" data-act="csv" data-v="1">Excel</button>
+          <button type="button" class="btn bd bsm" data-act="expJ">حفظ JSON</button>
+          <button type="button" class="btn bd bsm" data-act="impBtn">استعادة</button>
+        </div>
+        <input id="imp-f" type="file" accept=".json" class="hidden"/>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button type="button" id="nv-home" class="active" data-tab="home"><span>🏠</span><span>الرئيسية</span></button>
+    <button type="button" id="nv-boxes" data-tab="boxes"><span>📦</span><span>البوكسات</span></button>
+    <button type="button" id="nv-wallet" data-tab="wallet"><span>💵</span><span>الأرباح</span></button>
+    <button type="button" id="nv-history" data-tab="history"><span>📋</span><span>سجلي</span></button>
+    <button type="button" id="nv-account" data-tab="account"><span>👤</span><span>الحساب</span></button>
+  </nav>
+</div>
+</main>
+
+<div id="m-add" class="mod hidden">
+  <div class="mbx">
+    <div class="mhd"><span class="xs b sky">إضافة كابتن لبوكس الأسبوع</span><button type="button" class="btn bd bsm" data-act="cls" data-v="m-add">✕</button></div>
+    <div class="mbd stk">
+      <div class="seg g2">
+        <button type="button" id="cm-1" class="active" data-act="cmode" data-v="1">كابتن واحد</button>
+        <button type="button" id="cm-2" data-act="cmode" data-v="2">دفعة أسماء</button>
+      </div>
+      <div id="c-p1" class="stk">
+        <input id="mc-nm" type="text" class="inp" placeholder="اسم الكابتن (مطلوب)"/>
+        <input id="mc-ph" type="tel" class="inp" placeholder="هاتف الكابتن (اختياري)"/>
+        <div class="g2">
+          <select id="mc-ct" class="inp">
+            <option value="البصرة">البصرة</option><option value="بغداد">بغداد</option>
+            <option value="أربيل">أربيل</option><option value="النجف">النجف</option>
+            <option value="كربلاء">كربلاء</option><option value="أخرى">أخرى</option>
+          </select>
+          <select id="mc-vh" class="inp">
+            <option value="صالون">صالون</option><option value="تاكسي">تاكسي</option>
+            <option value="توك توك">توك توك</option><option value="دراجة">دراجة</option>
+          </select>
+        </div>
+        <button type="button" class="btn bo full" data-act="sCap">حفظ الكابتن</button>
+      </div>
+      <div id="c-p2" class="stk hidden">
+        <textarea id="mc-blk" rows="5" class="inp" placeholder="اكتب كل اسم كابتن في سطر..."></textarea>
+        <button type="button" class="btn bp full" data-act="sBlk">حفظ جميع الأسماء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="m-bal" class="mod hidden">
+  <div class="mbx">
+    <div class="mhd"><span class="xs b sky">تعديل رصيد المروج</span><button type="button" class="btn bd bsm" data-act="cls" data-v="m-bal">✕</button></div>
+    <div class="mbd stk">
+      <div id="mb-u" class="xs mu"></div>
+      <input id="mb-a" type="number" class="inp" placeholder="المبلغ بالدينار العراقي"/>
+      <div class="g2">
+        <button type="button" class="btn bo" data-act="adj" data-v="1">إضافة (+)</button>
+        <button type="button" class="btn br" data-act="adj" data-v="-1">خصم (-)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="m-nt" class="mod hidden">
+  <div class="mbx">
+    <div class="mhd"><span class="xs b">إشعارات بَلي</span><button type="button" class="btn bd bsm" data-act="cls" data-v="m-nt">✕</button></div>
+    <div id="mn-l" class="mbd stk"></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+var SK='baly_v7',SS='baly_u7',MEM={};
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var WO=[6,0,1,2,3,4,5];
+var DS={6:'سبت',0:'أحد',1:'اثنين',2:'ثلاثاء',3:'أربعاء',4:'خميس',5:'جمعة'};
+var DB=null,CU=null,aMode='login',hideB=false,payM='سوبر كي',bf='all',hf='all',selU=null;
+
+function $(id){return document.getElementById(id);}
+function tx(id,v){var e=$(id);if(e)e.textContent=v;}
+function p2(n){return n<10?'0'+n:''+n;}
+function fm(n){return Number(n||0).toLocaleString('en-US')+' د.ع';}
+function es(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function findUp(el,attr){
+  var cur=el;
+  while(cur&&cur.nodeType===1){
+    if(cur.hasAttribute&&cur.hasAttribute(attr))return cur;
+    cur=cur.parentElement||cur.parentNode;
+  }
+  return null;
+}
+function gS(k){try{return window.localStorage.getItem(k);}catch(e){return MEM[k]||null;}}
+function sS(k,v){MEM[k]=v;try{window.localStorage.setItem(k,v);}catch(e){}}
+function dS(k){delete MEM[k];try{window.localStorage.removeItem(k);}catch(e){}}
+function nd(s){
+  return String(s||'')
+    .replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);})
+    .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});
+}
+function msg(m,t){
+  var b=$('sbar');if(!b)return;
+  b.textContent=m;
+  b.className='bar '+(t==='err'?'bar-err':(t==='info'?'bar-info':'bar-ok'));
+  clearTimeout(b._t);
+  b._t=setTimeout(function(){b.classList.add('hidden');},4000);
+}
+function aMsg(m,ok){
+  var b=$('a-msg');if(!b)return;
+  if(!m){b.classList.add('hidden');return;}
+  b.textContent=m;
+  b.className='imsg '+(ok?'iok':'ierr');
+}
+function bg(){
+  var d=new Date();
+  return new Date(d.getTime()+(d.getTimezoneOffset()*60000)+10800000);
+}
+function dSt(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function sAr(d){return p2(d.getDate())+'/'+p2(d.getMonth()+1);}
+function fT(iso){
+  var d=new Date(iso);
+  return DAYS[d.getDay()]+' '+sAr(d)+' • '+p2(d.getHours())+':'+p2(d.getMinutes());
+}
+function wk(dt){
+  var d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
+  var off=(d.getDay()+1)%7;
+  var sat=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off);
+  var tue=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+3);
+  var fri=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+6);
+  return {key:dSt(sat),sat:sat,tue:tue,fri:fri,lbl:sAr(sat)+' ← '+sAr(fri)};
+}
+function rk(n){
+  if(n>=50)return {n:'نجم VIP',c:'po'};
+  if(n>=25)return {n:'ذهبي',c:'pw'};
+  if(n>=10)return {n:'فضي',c:'pb'};
+  if(n>=3)return {n:'برونزي',c:'pb'};
+  return {n:'مروج معتمد',c:'pb'};
+}
+function bn(wc){
+  var s=DB.st;
+  return wc>=20?s.b20:(wc>=10?s.b10:(wc>=5?s.b5:0));
+}
+function gCd(){
+  var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='BLY-',i;
+  for(i=0;i<5;i++)o+=c.charAt(Math.floor(Math.random()*c.length));
+  return o;
+}
+function seed(){
+  var now=bg().toISOString();
+  return {
+    st:{rate:5000,b5:5000,b10:15000,b20:40000,minW:10000,priv:'invite_only'},
+    inv:[{code:gCd(),used:false,by:'',at:now}],
+    usr:[{id:'u_adm',name:'إدارة منصة بَلي',phone:'07700000000',pass:'123456',code:'BLY-ADM',adm:true,ban:false,pnd:false,bal:0,paid:0,at:now}],
+    cap:[],wit:[],
+    nts:[{id:'n1',t:'أهلاً بكم في منصة بَلي',b:'البوكس يبدأ السبت وينتهي الجمعة، والأرباح تنزل كل ثلاثاء.',at:now}]
+  };
+}
+function load(){
+  try{
+    var r=gS(SK);
+    DB=r?JSON.parse(r):seed();
+    if(!DB||!DB.usr||!DB.st)DB=seed();
+  }catch(e){DB=seed();}
+  save();
+}
+function save(){sS(SK,JSON.stringify(DB));}
+function fU(fn){
+  for(var i=0;i<DB.usr.length;i++){if(fn(DB.usr[i]))return DB.usr[i];}
+  return null;
+}
+function cp(s,ok){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s);}
+    else{
+      var t=document.createElement('textarea');
+      t.value=s;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();document.execCommand('copy');
+      document.body.removeChild(t);
+    }
+    msg(ok);
+  }catch(e){msg(ok,'info');}
+}
+
+function addCap(nm,ph,ct,vh){
+  var cl=String(nm||'').trim();
+  if(cl.length<2)return {ok:false,m:'اكتب اسم الكابتن أولاً'};
+  var now=bg(),w=wk(now),i;
+  for(i=0;i<DB.cap.length;i++){
+    if(DB.cap[i].wk===w.key&&DB.cap[i].nm.trim().toLowerCase()===cl.toLowerCase()){
+      return {ok:false,m:'الكابتن "'+cl+'" مسجل بالفعل هذا الأسبوع!'};
+    }
+  }
+  var r={
+    id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999),
+    pid:CU.id,pnm:CU.name,nm:cl,ph:nd(ph).trim(),ct:ct||'البصرة',vh:vh||'صالون',
+    wk:w.key,di:now.getDay(),at:now.toISOString(),st:'approved',pd:false,amt:DB.st.rate
+  };
+  DB.cap.unshift(r);save();
+  return {ok:true,r:r,w:w};
+}
+
+function chart(wc){
+  var cv=$('wk-cv');if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d'),w=cv.width,h=cv.height,cn=[],i,j,mx=4,cw=(w-24)/7;
+  ctx.clearRect(0,0,w,h);
+  for(i=0;i<7;i++){
+    var c=0;for(j=0;j<wc.length;j++){if(wc[j].di===WO[i])c++;}
+    cn.push(c);if(c>mx)mx=c;
+  }
+  for(i=0;i<7;i++){
+    var d=WO[i],v=cn[i],bh=Math.max(6,Math.round((v/mx)*(h-44)));
+    var x=12+i*cw+cw*0.18,bw=cw*0.64,y=h-24-bh;
+    ctx.fillStyle=d===2?'#4fa88a':(v>0?'#4a7ab0':'#1c2e47');
+    ctx.fillRect(x,y,bw,bh);
+    ctx.fillStyle='#eef3f9';ctx.font='bold 11px Arial';ctx.textAlign='center';
+    ctx.fillText(String(v),x+bw/2,y-5);
+    ctx.fillStyle=d===2?'#4fa88a':'#8fa3bc';ctx.font='bold 10px Arial';
+    ctx.fillText(DS[d],x+bw/2,h-8);
+  }
+}
+
+function rWal(){
+  if(!CU)return;
+  var a=Number(nd($('w-am').value)||0);
+  $('w-nt').innerHTML='• أقل سحب: <b>'+fm(DB.st.minW)+'</b> | الطريقة: <b class="sky">'+es(payM)+'</b> | الصافي: <b class="em">'+fm(a)+'</b>.';
+  var h='',i;
+  for(i=0;i<DB.wit.length;i++){
+    var w=DB.wit[i];if(w.uid!==CU.id)continue;
+    var sc=w.st==='approved'?'po':(w.st==='rejected'?'pe':'pw');
+    var sl=w.st==='approved'?'تم التحويل':(w.st==='rejected'?'مرفوض':'قيد المراجعة');
+    h+='<div class="gls p10 row"><div><div class="xs b">'+es(w.m)+' • '+fm(w.amt)+'</div>';
+    h+='<div class="xxs mu">'+es(w.tg)+' • '+fT(w.at)+'</div></div>';
+    h+='<span class="pl '+sc+'">'+sl+'</span></div>';
+  }
+  $('wp-2').innerHTML=h||'<div class="gls p12 tc xs mu">لا توجد طلبات سحب سابقة</div>';
+}
+
+function rBox(mine,cw){
+  var q=String($('bx-q').value||'').trim().toLowerCase(),grp={},i,j,m;
+  grp[cw.key]={i:cw,c:[]};
+  for(i=0;i<mine.length;i++){
+    var c=mine[i];
+    if(!grp[c.wk]){
+      var p=c.wk.split('-');
+      grp[c.wk]={i:wk(new Date(+p[0],+p[1]-1,+p[2])),c:[]};
+    }
+    grp[c.wk].c.push(c);
+  }
+  var ks=Object.keys(grp).sort().reverse(),td=bg().getDay(),out='';
+  for(i=0;i<ks.length;i++){
+    var k=ks[i],isC=(k===cw.key);
+    if(bf==='cur'&&!isC)continue;
+    if(bf==='past'&&isC)continue;
+    var g=grp[k],flt=[],vc=0,pc=0,en=0;
+    for(j=0;j<g.c.length;j++){
+      var x=g.c[j];
+      if(x.st!=='rejected')vc++;
+      if(x.pd)pc++;
+      if(x.st==='approved')en+=Number(x.amt||0);
+      if(!q||(x.nm+' '+(x.ph||'')+' '+(x.ct||'')).toLowerCase().indexOf(q)>=0)flt.push(x);
+    }
+    if(q&&!flt.length)continue;
+    en+=bn(vc);
+    var dh='';
+    for(j=0;j<7;j++){
+      var d=WO[j],dc=0;
+      for(m=0;m<g.c.length;m++){if(g.c[m].di===d)dc++;}
+      dh+='<div class="dc '+(dc?'on':'')+' '+(d===2?'tu':'')+' '+(isC&&d===td?'td':'')+'">'+DS[d]+'<div class="xxs">'+(dc||'-')+'</div></div>';
+    }
+    var ch='';
+    for(j=0;j<flt.length;j++){
+      var cc=flt[j];
+      var sc=cc.pd?'po':(cc.st==='rejected'?'pe':(cc.st==='approved'?'pb':'pw'));
+      var st=cc.pd?'تم الصرف':(cc.st==='rejected'?'مرفوض':(cc.st==='approved'?'معتمد للثلاثاء':'معلق'));
+      ch+='<div class="ci"><div><div class="xs b">'+es(cc.nm)+(cc.ph?' <span class="xxs sky" dir="ltr">('+es(cc.ph)+')</span>':'')+'</div>';
+      ch+='<div class="xxs mu">'+fT(cc.at)+' • '+es(cc.ct)+'</div></div>';
+      ch+='<div style="text-align:left"><span class="pl '+sc+'">'+st+'</span><div class="xxs em b mt4">'+fm(cc.amt)+'</div></div></div>';
+    }
+    out+='<div class="wb '+(isC?'wb-a':'')+'">';
+    out+='<div class="row"><div><div class="xs b '+(isC?'em':'sky')+'">📦 '+(isC?'بوكس الأسبوع الحالي':'بوكس أسبوع سابق')+'</div>';
+    out+='<div class="xxs mu" dir="ltr" style="text-align:right">'+g.i.lbl+' (السبت ← الجمعة)</div></div>';
+    out+='<span class="pl '+(isC?'po':(pc&&pc===vc?'pb':'pw'))+'">'+(isC?'مفتوح الآن':(pc&&pc===vc?'تم الصرف':'مغلق'))+'</span></div>';
+    out+='<div class="ds">'+dh+'</div>';
+    out+='<div class="g3 tc"><div class="s-bl"><div class="xxs mu">الكباتن</div><div class="xs b sky">'+vc+'</div></div>';
+    out+='<div class="s-em"><div class="xxs mu">أرباح البوكس</div><div class="xxs b em">'+fm(en)+'</div></div>';
+    out+='<div class="s-am"><div class="xxs mu">يوم الأرباح</div><div class="xxs b am">ثلاثاء '+sAr(g.i.tue)+'</div></div></div>';
+    out+='<div class="stk" style="gap:6px">'+(ch||'<div class="tc xxs mu p10">لا يوجد كباتن في هذا البوكس بعد</div>')+'</div>';
+    out+='<div class="g2"><button type="button" class="btn bd bsm" data-act="cpBx" data-v="'+k+'">📋 نسخ التقرير</button>';
+    out+='<button type="button" class="btn bo bsm" data-act="waBx" data-v="'+k+'">📲 إرسال واتساب</button></div></div>';
+  }
+  $('bx-l').innerHTML=out||'<div class="gls p12 tc xs mu">لا توجد نتائج</div>';
+}
+
+function rAdm(cw){
+  var pros=[],wkC=0,unp=0,pw=0,tb=0,i,j;
+  for(i=0;i<DB.usr.length;i++){if(!DB.usr[i].adm){pros.push(DB.usr[i]);tb+=Number(DB.usr[i].bal||0);}}
+  for(i=0;i<DB.cap.length;i++){
+    if(DB.cap[i].wk===cw.key)wkC++;
+    if(DB.cap[i].st==='approved'&&!DB.cap[i].pd)unp++;
+  }
+  for(i=0;i<DB.wit.length;i++){if(DB.wit[i].st==='pending')pw++;}
+  tx('d-pr',pros.length);tx('d-wc',wkC);tx('d-ac',DB.cap.length);
+  tx('d-pw',pw);tx('d-up',unp);tx('d-tb',fm(tb));
+  $('d-priv').value=DB.st.priv||'invite_only';
+
+  var ph='';
+  for(i=0;i<pros.length;i++){
+    if(pros[i].pnd){
+      ph+='<div class="gls p10 row"><div><div class="xs b">'+es(pros[i].name)+'</div><div class="xxs sky" dir="ltr">'+es(pros[i].phone)+'</div></div>';
+      ph+='<button type="button" class="btn bo bsm" data-act="aprU" data-v="'+pros[i].id+'">تفعيل</button></div>';
+    }
+  }
+  $('d-pnd').innerHTML=ph?('<div class="xs b am">حسابات بانتظار موافقتك</div>'+ph):'';
+
+  var ih='';
+  for(i=0;i<DB.inv.length;i++){
+    var v=DB.inv[i];
+    ih+='<div class="gls p10 row"><div><div class="xs b '+(v.used?'mu':'em')+'" dir="ltr" style="text-align:right">'+es(v.code)+'</div>';
+    ih+='<div class="xxs mu">'+(v.used?'مستخدم: '+es(v.by):'جاهز لمرة واحدة')+'</div></div><div class="row">';
+    if(v.used){ih+='<span class="pl pe">منتهي</span>';}
+    else{
+      ih+='<button type="button" class="btn bd bsm" data-act="cpInv" data-v="'+es(v.code)+'">نسخ</button>';
+      ih+='<button type="button" class="btn br bsm" data-act="dlInv" data-v="'+es(v.code)+'">حذف</button>';
+    }
+    ih+='</div></div>';
+  }
+  $('d-invs').innerHTML=ih||'<div class="gls p10 tc xxs mu">اضغط توليد كود جديد</div>';
+
+  var cq=String($('d-cq').value||'').trim().toLowerCase(),ch='',sh=0;
+  for(i=0;i<DB.cap.length&&sh<50;i++){
+    var c=DB.cap[i];
+    if(cq&&(c.nm+' '+c.pnm).toLowerCase().indexOf(cq)<0)continue;
+    sh++;
+    ch+='<div class="gls p10 stk" style="gap:6px"><div class="row"><span class="xs b">'+es(c.nm)+'</span>';
+    ch+='<span class="pl '+(c.pd?'po':(c.st==='rejected'?'pe':'pb'))+'">'+(c.pd?'مصروف':(c.st==='rejected'?'مرفوض':'معتمد'))+'</span></div>';
+    ch+='<div class="xxs mu">المروج: <b class="sky">'+es(c.pnm)+'</b> • '+fT(c.at)+'</div>';
+    if(!c.pd){
+      ch+='<div class="g3"><button type="button" class="btn bo bsm" data-act="capSt" data-v="'+c.id+'|approved">اعتماد</button>';
+      ch+='<button type="button" class="btn ba bsm" data-act="capSt" data-v="'+c.id+'|rejected">رفض</button>';
+      ch+='<button type="button" class="btn br bsm" data-act="delCap" data-v="'+c.id+'">حذف</button></div>';
+    }
+    ch+='</div>';
+  }
+  $('d-caps').innerHTML=ch||'<div class="gls p12 tc xs mu">لا يوجد كباتن بعد</div>';
+
+  var wh='';
+  for(i=0;i<DB.wit.length;i++){
+    var w=DB.wit[i];
+    var sc=w.st==='approved'?'po':(w.st==='rejected'?'pe':'pw');
+    var sl=w.st==='approved'?'مقبول':(w.st==='rejected'?'مرفوض':'معلق');
+    wh+='<div class="gls p10 stk" style="gap:6px"><div class="row"><span class="xs b">'+es(w.unm)+' • '+es(w.m)+'</span><span class="pl '+sc+'">'+sl+'</span></div>';
+    wh+='<div class="xs em b">'+fm(w.amt)+' <span class="xxs sky">('+es(w.tg)+')</span></div>';
+    if(w.st==='pending'){
+      wh+='<div class="g2"><button type="button" class="btn bo bsm" data-act="witSt" data-v="'+w.id+'|approved">تم التحويل</button>';
+      wh+='<button type="button" class="btn br bsm" data-act="witSt" data-v="'+w.id+'|rejected">رفض</button></div>';
+    }
+    wh+='</div>';
+  }
+  $('d-wits').innerHTML=wh||'<div class="gls p10 tc xxs mu">لا توجد طلبات سحب</div>';
+
+  var uq=String($('d-uq').value||'').trim().toLowerCase(),uh='';
+  for(i=0;i<pros.length;i++){
+    var u=pros[i];
+    if(uq&&(u.name+' '+u.phone).toLowerCase().indexOf(uq)<0)continue;
+    var cn=0;for(j=0;j<DB.cap.length;j++){if(DB.cap[j].pid===u.id&&DB.cap[j].st!=='rejected')cn++;}
+    uh+='<div class="gls p10 stk" style="gap:6px"><div class="row"><span class="xs b">'+es(u.name)+' (<span dir="ltr">'+es(u.phone)+'</span>)</span>';
+    uh+='<span class="pl '+(u.ban?'pe':(u.pnd?'pw':'po'))+'">'+(u.ban?'موقوف':(u.pnd?'معلق':cn+' كابتن'))+'</span></div>';
+    uh+='<div class="row xxs mu"><span>الرصيد: <b class="em">'+fm(u.bal)+'</b></span><span>الكود: <b class="sky">'+es(u.code)+'</b></span></div>';
+    uh+='<div class="g2"><button type="button" class="btn bp bsm" data-act="oBal" data-v="'+u.id+'">تعديل رصيد</button>';
+    uh+='<button type="button" class="btn '+(u.ban?'bo':'br')+' bsm" data-act="ban" data-v="'+u.id+'">'+(u.ban?'فك الإيقاف':'إيقاف')+'</button></div></div>';
+  }
+  $('d-usrs').innerHTML=uh||'<div class="gls p10 tc xxs mu">لا يوجد مروجون بعد</div>';
+
+  $('s-rt').value=DB.st.rate;$('s-mw').value=DB.st.minW;
+  $('s-b5').value=DB.st.b5;$('s-b10').value=DB.st.b10;$('s-b20').value=DB.st.b20;
+  $('d-np').value=CU.phone;
+}
+
+function render(){
+  if(!CU)return;
+  var fr=fU(function(u){return u.id===CU.id;});if(fr)CU=fr;
+  var cw=wk(bg()),mine=[],wkC=[],wkE=0,bks={},i;
+  for(i=0;i<DB.cap.length;i++){
+    var c=DB.cap[i];
+    if(c.pid===CU.id){
+      mine.push(c);bks[c.wk]=1;
+      if(c.wk===cw.key&&c.st!=='rejected'){
+        wkC.push(c);
+        if(c.st==='approved'&&!c.pd)wkE+=Number(c.amt||0);
+      }
+    }
+  }
+  wkE+=bn(wkC.length);
+  var r=rk(mine.length);
+  tx('h-nm',CU.name);
+  var rp=$('h-rk');rp.textContent=CU.adm?'المدير العام':r.n;rp.className='pl '+(CU.adm?'pw':r.c);
+  tx('u-bal',hideB?'••••••':fm(CU.bal));tx('u-wk',fm(wkE));tx('u-rt',fm(DB.st.rate)+' / كابتن');
+  tx('u-wc',wkC.length);tx('u-tc',mine.length);tx('u-te',fm((CU.paid||0)+wkE));tx('w-mn',fm(CU.bal));
+
+  var wc=wkC.length,nt=wc<5?5:(wc<10?10:20);
+  var nb=nt===5?DB.st.b5:(nt===10?DB.st.b10:DB.st.b20);
+  tx('g-lbl',wc+' / '+nt+' كباتن');
+  $('g-bar').style.width=Math.min(100,Math.round((wc/nt)*100))+'%';
+  tx('g-hnt',wc>=20?'حققت أعلى بونص أسبوعي ('+fm(DB.st.b20)+')':'متبقي '+(nt-wc)+' كابتن لبونص '+fm(nb));
+  tx('nt-c',DB.nts.length);$('nt-c').classList.toggle('hidden',!DB.nts.length);
+
+  chart(wkC);rBox(mine,cw);rWal();
+
+  var hh='';
+  for(i=0;i<mine.length;i++){
+    var mc=mine[i];
+    if(hf==='paid'&&!mc.pd)continue;
+    if(hf!=='all'&&hf!=='paid'&&mc.st!==hf)continue;
+    hh+='<div class="gls p10 row"><div><div class="xs b">'+es(mc.nm)+'</div><div class="xxs mu">'+fT(mc.at)+' • '+mc.wk+'</div></div>';
+    hh+='<div class="xs b '+(mc.pd?'em':'sky')+'">'+fm(mc.amt)+'</div></div>';
+  }
+  tx('h-ct',mine.length+' كابتن');
+  $('h-l').innerHTML=hh||'<div class="gls p12 tc xs mu">لا توجد سجلات</div>';
+
+  var s=DB.st;
+  $('hp-2').innerHTML='<div class="gls p12 stk"><div class="xs b sky">جدول مكافآت بَلي (تُصرف كل ثلاثاء)</div>'+
+    '<div class="kv"><span>عمولة الكابتن</span><b class="em">'+fm(s.rate)+'</b></div>'+
+    '<div class="kv"><span>5 كباتن بالأسبوع</span><b class="am">+ '+fm(s.b5)+'</b></div>'+
+    '<div class="kv"><span>10 كباتن بالأسبوع</span><b class="am">+ '+fm(s.b10)+'</b></div>'+
+    '<div class="kv"><span>20 كابتن بالأسبوع</span><b class="em">+ '+fm(s.b20)+'</b></div></div>';
+
+  tx('ac-nm',CU.name);tx('ac-ph',CU.phone);tx('ac-rk','الرتبة: '+(CU.adm?'المدير العام':r.n));
+  tx('ac-cd',CU.code||'BLY-000');tx('ac-wc',wkC.length+' كابتن');tx('ac-tc',mine.length+' كابتن');
+  tx('ac-rt',fm(s.rate));tx('ac-bl',fm(CU.bal));tx('ac-pd',fm(CU.paid||0));
+  tx('ac-bx',Object.keys(bks).length+' بوكس');
+  if(CU.adm)rAdm(cw);
+}
+
+function openTab(t){
+  $('ban').classList.toggle('hidden',t!=='home');
+  var tabs=['home','boxes','wallet','history','account','admin'],i;
+  for(i=0;i<tabs.length;i++){
+    var k=tabs[i],s=$('p-'+k),n=$('nv-'+k);
+    if(s)s.classList.toggle('hidden',k!==t);
+    if(n)n.classList.toggle('active',k===t);
+  }
+  render();
+}
+function enter(){
+  $('v-auth').classList.add('hidden');
+  $('v-app').classList.remove('hidden');
+  $('b-adm1').classList.toggle('hidden',!CU.adm);
+  $('b-adm2').classList.toggle('hidden',!CU.adm);
+  if(CU.phone&&!$('w-ph').value)$('w-ph').value=CU.phone;
+  openTab('home');
+}
+function boxTxt(wkKey){
+  var cp=DB.cap.filter(function(c){return c.pid===CU.id&&c.wk===wkKey;});
+  var ls=['📦 تقرير بوكس بَلي ('+wkKey+')','👤 المروج: '+CU.name,'🚗 العدد: '+cp.length+' كابتن'];
+  for(var i=0;i<cp.length;i++)ls.push((i+1)+'. '+cp[i].nm+' ('+fT(cp[i].at)+')');
+  return ls.join('\n');
+}
+function doAuth(){
+  aMsg('');
+  var ph=nd($('a-ph').value).replace(/\D/g,'');
+  var ps=nd($('a-ps').value).trim();
+  var nm=String($('a-nm').value||'').trim();
+  var inv=nd($('a-inv').value).trim().toUpperCase();
+  var rem=$('a-rem').checked;
+  if(ph.length<10)return aMsg('أدخل رقم هاتف صحيح (10-11 رقماً)');
+  if(ps.length<6)return aMsg('كلمة المرور 6 أحرف فأكثر');
+  if(aMode==='reg'){
+    if(DB.st.priv==='closed')return aMsg('التسجيل مغلق حالياً من الإدارة.');
+    if(!inv)return aMsg('أدخل كود الدعوة السري من الإدارة.');
+    var iv=null,i;
+    for(i=0;i<DB.inv.length;i++){if(DB.inv[i].code.toUpperCase()===inv&&!DB.inv[i].used){iv=DB.inv[i];break;}}
+    if(!iv)return aMsg('كود الدعوة غير صحيح أو مستخدم مسبقاً!');
+    if(nm.length<2)return aMsg('أدخل اسم المروج الكامل');
+    if(fU(function(u){return u.phone===ph;}))return aMsg('الرقم مسجل مسبقاً — سجل دخولك');
+    var pnd=(DB.st.priv==='invite_approve');
+    var nu={id:'u_'+Date.now(),name:nm,phone:ph,pass:ps,code:gCd(),adm:false,ban:false,pnd:pnd,bal:0,paid:0,at:bg().toISOString()};
+    iv.used=true;iv.by=nm+' ('+ph+')';DB.usr.push(nu);save();
+    if(pnd){$('a-inv').value='';$('a-ps').value='';return aMsg('تم إ
