@@ -12,7 +12,7 @@
   --bg-top:#132034;--bg-bot:#0c1524;--card1:rgba(24,38,60,.94);--card2:rgba(16,27,45,.96);
   --bd:rgba(116,158,204,.26);--bds:rgba(116,158,204,.14);--bl:#335d8c;--blh:#497bb2;
   --sky:#9ec0e6;--tx:#eef4fb;--mu:#8ea3bc;--em:#49a889;--emb:rgba(41,107,85,.28);
-  --am:#deb05d;--amb:rgba(153,110,41,.28);--rd:#de6f6f;--rdb:rgba(148,54,54,.30);
+  --am:#deb05d;--amb:rgba(153,110,41,.28);--rd:#f87171;--rdb:rgba(153,41,41,.30);
 }
 *{font-family:'Cairo',Tahoma,Arial,sans-serif;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{touch-action:manipulation;font-family:inherit}
@@ -29,60 +29,75 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .stack{display:flex;flex-direction:column;gap:8px}
-.inp{width:100%;padding:11px 13px;border-radius:13px;border:1px solid var(--bd);background:rgba(12,21,36,.95);color:var(--tx);font-size:13px;outline:none;transition:border-color .15s}
+.inp{width:100%;padding:11px 13px;border-radius:13px;border:1px solid var(--bd);background:rgba(12,21,36,.95);color:var(--tx);font-size:13px;outline:none}
 .inp:focus{border-color:var(--blh)}.inp::placeholder{color:#6f849f}
-.btn{border:none;border-radius:13px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#f4f8fc;transition:transform .12s,opacity .12s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{border:none;border-radius:13px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#f4f8fc;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:active{transform:scale(.97);opacity:.92}
-.btn-primary{background:linear-gradient(135deg,#284e78,#39689b 58%,#4c7eb3);border:1px solid rgba(158,192,230,.24)}
+.btn-primary{background:linear-gradient(135deg,#284e78,#39689b 58%,#4c7eb3)}
 .btn-dark{background:rgba(28,47,75,.9);border:1px solid var(--bd);color:var(--sky)}
 .btn-ok{background:linear-gradient(135deg,#276b54,#378c70)}
 .btn-red{background:linear-gradient(135deg,#8f3838,#b34848)}
 .btn-amb{background:linear-gradient(135deg,#9f7631,#c99a49);color:#0b1320}
-.btn-sm{padding:6px 10px;font-size:11px;border-radius:10px}
+.btn-sm{padding:6px 9px;font-size:11px;border-radius:10px}
 .full{width:100%}.tc{text-align:center}.muted{color:var(--mu)}.sky{color:var(--sky)}.em{color:var(--em)}.amb{color:var(--am)}.red{color:var(--rd)}
-.xs{font-size:11px}.xxs{font-size:10px}.sm{font-size:13px}.xl{font-size:24px}.b{font-weight:800}.p10{padding:10px}.p12{padding:12px}.mt4{margin-top:4px}
+.xs{font-size:11px}.xxs{font-size:10px}.sm{font-size:13px}.xl{font-size:23px}.b{font-weight:800}.p10{padding:10px}.p12{padding:12px}.mt4{margin-top:4px}
 
-.top-banner{position:relative;width:100%;height:110px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#19314f,#26466d 55%,#13243c);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.top-banner{position:relative;width:100%;height:106px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#19314f,#26466d 55%,#13243c);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
 .ban-brand{display:flex;align-items:center;gap:11px;position:relative;z-index:2}
-.ban-logo{width:52px;height:52px;border-radius:15px;overflow:hidden;border:1.5px solid rgba(158,192,230,.42);background:#1e3f6e;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:20px}
+.ban-logo{width:50px;height:50px;border-radius:15px;overflow:hidden;border:1.5px solid rgba(158,192,230,.42);background:#1e3f6e;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:19px}
 .ban-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.96)}
-.ban-hero{height:100px;width:auto;object-fit:contain;position:relative;z-index:2;opacity:.92}
+.ban-hero{height:96px;width:auto;object-fit:contain;position:relative;z-index:2;opacity:.92}
 
-.balance-card{background:linear-gradient(135deg,#213e63,#2e5685 55%,#1b3352);border:1px solid rgba(158,192,230,.34);border-radius:18px;padding:15px 16px}
+.balance-card{background:linear-gradient(135deg,#213e63,#2e5685 55%,#1b3352);border:1px solid rgba(158,192,230,.34);border-radius:18px;padding:14px 15px}
 .midnight-card{background:linear-gradient(135deg,rgba(39,107,84,.36),rgba(18,30,49,.95) 58%,rgba(40,78,120,.38));border:1px solid rgba(73,168,137,.44);border-radius:16px;padding:11px 12px}
-.timer-pill{background:#0b1320;border:1px solid rgba(73,168,137,.45);border-radius:11px;padding:5px 10px;font-size:14px;font-weight:800;letter-spacing:1.2px;color:var(--em);direction:ltr;white-space:nowrap}
+.timer-box{display:flex;align-items:center;gap:6px;background:#0b1320;border:1px solid rgba(73,168,137,.45);border-radius:11px;padding:5px 10px;color:var(--em);font-weight:800;white-space:nowrap}
 .smart-alert{background:linear-gradient(135deg,rgba(153,110,41,.30),rgba(24,36,56,.96));border:1px solid rgba(222,176,93,.55);border-radius:16px;padding:11px 12px}
-.stat-em{background:var(--emb);border:1px solid rgba(73,168,137,.34);border-radius:13px;padding:9px 6px}
-.stat-bl{background:rgba(40,78,120,.34);border:1px solid rgba(116,158,204,.34);border-radius:13px;padding:9px 6px}
-.stat-am{background:var(--amb);border:1px solid rgba(222,176,93,.38);border-radius:13px;padding:9px 6px}
+.stat-em{background:var(--emb);border:1px solid rgba(73,168,137,.34);border-radius:13px;padding:8px 5px}
+.stat-bl{background:rgba(40,78,120,.34);border:1px solid rgba(116,158,204,.34);border-radius:13px;padding:8px 5px}
+.stat-am{background:var(--amb);border:1px solid rgba(222,176,93,.38);border-radius:13px;padding:8px 5px}
+.stat-rd{background:var(--rdb);border:1px solid rgba(248,113,113,.40);border-radius:13px;padding:8px 5px}
 .qa-btn{background:linear-gradient(180deg,rgba(33,55,88,.82),rgba(18,30,49,.96));border:1px solid var(--bd);border-radius:14px;padding:10px 4px;color:#dfecf9;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:800}
-.qa-btn:active{transform:scale(.96)}
-.live-dot{width:8px;height:8px;border-radius:999px;background:var(--em);box-shadow:0 0 8px rgba(73,168,137,.85);flex-shrink:0}
-.chart-card{background:rgba(14,24,40,.96);border:1px solid var(--bd);border-radius:16px;padding:11px}
-.chart-canvas{width:100%;height:118px;display:block;border-radius:10px;background:#0b1320;border:1px solid var(--bds)}
 
-.veh-btn{border:1px solid var(--bd);background:rgba(14,24,40,.92);color:var(--mu);border-radius:12px;padding:9px 8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.veh-btn.active{background:linear-gradient(135deg,rgba(51,93,140,.45),rgba(28,47,75,.95));border-color:var(--blh);color:#fff;box-shadow:0 0 0 1px var(--blh)}
+.veh-btn{border:1px solid var(--bd);background:rgba(14,24,40,.92);color:var(--mu);border-radius:12px;padding:8px 6px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.veh-btn.active{background:linear-gradient(135deg,rgba(51,93,140,.48),rgba(28,47,75,.95));border-color:var(--blh);color:#fff;box-shadow:0 0 0 1px var(--blh)}
 .su-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;cursor:pointer;user-select:none;border:1px solid rgba(73,168,137,.42);background:rgba(41,107,85,.18)}
 .su-toggle.off{border-color:rgba(222,176,93,.55);background:rgba(153,110,41,.20)}
-.su-toggle input{width:18px;height:18px;accent-color:var(--em);cursor:pointer}
+.su-toggle input{width:18px;height:18px;accent-color:var(--em)}
 .su-warn-inline{background:rgba(153,110,41,.22);border:1px solid rgba(222,176,93,.48);border-radius:11px;padding:8px 10px;font-size:11px;line-height:1.6;color:#f5d595}
 
+/* شعارات شركات الاتصالات العراقية */
+.phone-wrap{position:relative}
+.carrier-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.cr-asia{background:rgba(225,29,72,.22);border:1px solid rgba(244,63,94,.55);color:#fda4af}
+.cr-zain{background:rgba(147,51,234,.25);border:1px solid rgba(192,132,252,.55);color:#e9d5ff}
+.cr-korek{background:rgba(37,99,235,.25);border:1px solid rgba(96,165,250,.55);color:#bfdbfe}
+.cr-oth{background:rgba(217,119,6,.22);border:1px solid rgba(251,191,36,.5);color:#fde68a}
+
 .file-card{background:linear-gradient(160deg,rgba(26,42,67,.95),rgba(15,26,44,.97));border:1px solid rgba(116,158,204,.30);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:9px}
-.file-active{border-color:rgba(73,168,137,.55);box-shadow:0 0 0 1px rgba(73,168,137,.18)}
+.file-active{border-color:rgba(73,168,137,.55)}
 .days-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .day-chip{background:#0c1524;border:1px solid var(--bds);border-radius:9px;padding:5px 2px;text-align:center;font-size:10px;font-weight:800;color:var(--mu)}
 .day-chip.has{background:rgba(51,93,140,.38);border-color:rgba(158,192,230,.45);color:#eef4fb}
-.day-chip.tue{border-color:rgba(73,168,137,.65);color:var(--em)}
-.day-chip.today{box-shadow:0 0 0 1.5px var(--am)}
+.day-chip.tue{border-color:rgba(73,168,137,.65);color:var(--em)}.day-chip.today{box-shadow:0 0 0 1.5px var(--am)}
 
-.cap-card{background:rgba(11,19,33,.84);border:1px solid var(--bds);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.cap-card.no-su{border-color:rgba(222,176,93,.45)}
-.su-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:11px;font-size:11px;font-weight:700}
+.cap-card{background:rgba(11,19,33,.86);border:1px solid var(--bds);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.cap-card.no-su{border-color:rgba(222,176,93,.48)}
+.su-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:11px;font-size:11px;font-weight:700}
 .su-bar-ok{background:rgba(41,107,85,.22);border:1px solid rgba(73,168,137,.35);color:#7ed6b8}
 .su-bar-warn{background:rgba(153,110,41,.24);border:1px solid rgba(222,176,93,.50);color:#f3cf85}
+
+.pay-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.pm-btn{border:1px solid var(--bd);background:rgba(18,30,49,.92);color:var(--sky);border-radius:9px;padding:5px 3px;font-size:10px;font-weight:800;cursor:pointer;text-align:center}
+.pm-btn:active{transform:scale(.95)}
+.pm-cash{border-color:rgba(248,113,113,.45);color:#fca5a5}
+.pm-asia{border-color:rgba(244,63,94,.45);color:#fda4af}
+.pm-zain{border-color:rgba(192,132,252,.45);color:#e9d5ff}
+.pm-korek{border-color:rgba(96,165,250,.45);color:#bfdbfe}
+.debt-badge{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:9px;font-size:10px;font-weight:800}
+.debt-neg{background:var(--rdb);border:1px solid rgba(248,113,113,.45);color:#fca5a5}
+.debt-co{background:rgba(51,93,140,.22);border:1px solid rgba(116,158,204,.35);color:var(--sky)}
 
 .seg{background:#0d1727;border:1px solid var(--bds);border-radius:13px;padding:4px;display:grid;gap:4px}
 .seg button{border:none;border-radius:10px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:var(--mu)}
@@ -90,14 +105,13 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .nav{flex-shrink:0;background:rgba(10,17,30,.98);border-top:1px solid var(--bd);padding:8px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .nav button{background:none;border:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;cursor:pointer;padding:5px 2px;border-radius:11px}
 .nav button i{font-size:15px}.nav button.active{color:var(--sky);background:rgba(51,93,140,.24)}
-.icon-btn{width:36px;height:36px;border-radius:12px;background:rgba(22,36,58,.94);border:1px solid var(--bd);color:var(--sky);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
-.icon-btn:active{transform:scale(.94)}
+.icon-btn{width:35px;height:35px;border-radius:11px;background:rgba(22,36,58,.94);border:1px solid var(--bd);color:var(--sky);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
 .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--am);color:#0b1320;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .link-row{width:100%;color:var(--tx);background:linear-gradient(135deg,rgba(24,38,60,.94),rgba(30,49,77,.8));border:1px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;cursor:pointer}
 .info-kv{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bds);font-size:11px}
 .info-kv:last-child{border-bottom:none;padding-bottom:0}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800}
-.pill-ok{background:var(--emb);color:var(--em)}.pill-warn{background:var(--amb);color:var(--am)}.pill-bl{background:rgba(51,93,140,.36);color:var(--sky)}
+.pill-ok{background:var(--emb);color:var(--em)}.pill-warn{background:var(--amb);color:var(--am)}.pill-err{background:var(--rdb);color:#fca5a5}.pill-bl{background:rgba(51,93,140,.36);color:var(--sky)}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(4,9,17,.84);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal-box{width:100%;max-width:360px;background:#122035;border:1px solid rgba(116,158,204,.45);border-radius:22px;overflow:hidden}
 .modal-head{padding:12px 14px;background:rgba(51,93,140,.22);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
@@ -115,7 +129,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </div>
     <div>
       <div class="b" style="font-size:19px">هيروز بَلي</div>
-      <div class="xxs sky">مفكرة المروج الذكية • دراجة وتكتك</div>
+      <div class="xxs sky">مفكرة المروج الذكية • دراجة، تكتك، سيارة</div>
     </div>
   </div>
   <img class="ban-hero" src="https://baly.iq/wp-content/uploads/2025/07/heros.png" alt="هيروز بَلي" onerror="this.style.display='none'"/>
@@ -136,96 +150,108 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </div>
   </div>
 
-  <div class="balance-card row">
-    <div>
-      <div class="xs" style="color:rgba(220,235,250,.85)">حساب مستحقات ملف هذا الأسبوع</div>
-      <div id="ui-week-total" class="xl b mt4">0 د.ع</div>
-      <div id="ui-week-split" class="xxs sky mt4">ساين آب (10 آلاف): 0 • بدون (5 آلاف): 0</div>
+  <div class="balance-card stack" style="gap:6px">
+    <div class="row">
+      <div>
+        <div class="xs" style="color:rgba(220,235,250,.85)">حساب مستحقات ملف هذا الأسبوع</div>
+        <div id="ui-week-total" class="xl b mt4">0 د.ع</div>
+      </div>
+      <button type="button" id="btn-eye" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.15);border:none;color:#fff"><i class="fa-regular fa-eye"></i></button>
     </div>
-    <button type="button" id="btn-eye" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.15);border:none;color:#fff"><i class="fa-regular fa-eye"></i></button>
+    <div class="row xxs">
+      <span class="sky" id="ui-week-split">مفعّل (10 آلاف): 0 • غير مفعّل (5 آلاف): 0</span>
+      <span id="ui-week-debt" class="pill pill-err hidden">ديونك على الشركة: 0 د.ع</span>
+    </div>
   </div>
 
   <div id="smart-warn-card" class="smart-alert stack hidden" style="gap:7px">
     <div class="row">
-      <span class="xs b amb"><i class="fa-solid fa-triangle-exclamation" style="margin-left:5px"></i>تحذير ذكي — تحقق من الساين آب!</span>
+      <span class="xs b amb"><i class="fa-solid fa-triangle-exclamation" style="margin-left:5px"></i>تحذير — هل تم تفعيل التطبيق؟</span>
       <span id="sw-loss-pill" class="pill pill-warn">-0 د.ع</span>
     </div>
     <div id="sw-text" class="xs" style="line-height:1.65;color:#f5dfb0"></div>
     <div class="grid2">
-      <button type="button" id="btn-fix-nosu" class="btn btn-amb btn-sm"><i class="fa-solid fa-magnifying-glass"></i>عرض الناقصين</button>
-      <button type="button" id="btn-confirm-all-su" class="btn btn-ok btn-sm"><i class="fa-solid fa-check-double"></i>تأكيد الكل</button>
+      <button type="button" id="btn-fix-nosu" class="btn btn-amb btn-sm"><i class="fa-solid fa-magnifying-glass"></i>عرض غير المفعّلين</button>
+      <button type="button" id="btn-confirm-all-su" class="btn btn-ok btn-sm"><i class="fa-solid fa-check-double"></i>تفعيل الكل</button>
     </div>
   </div>
 
+  <!-- العداد الدقيق والمفصول -->
   <div class="midnight-card stack" style="gap:6px">
     <div class="row">
       <span class="xs b em"><i class="fa-solid fa-calendar-check" style="margin-left:4px"></i>نزول الأرباح كل يوم ثلاثاء</span>
-      <span class="pill pill-ok">10 آلاف / ساين آب</span>
+      <span class="pill pill-ok">10 آلاف للمفعّل</span>
     </div>
     <div class="row">
       <div>
-        <div class="xxs muted">الوقت المتبقي ليوم الثلاثاء (توقيت بغداد):</div>
-        <div id="ui-friday-left" class="xxs b sky mt4">السبت بداية ملف جديد • الجمعة إغلاق</div>
+        <div class="xxs muted">الوقت المتبقي ليوم الثلاثاء (بغداد):</div>
+        <div id="ui-friday-left" class="xxs b sky mt4">السبت ملف جديد • الجمعة إغلاق</div>
       </div>
-      <div id="tuesday-timer" class="timer-pill">00ي 00:00:00</div>
+      <div class="timer-box">
+        <span id="tm-days" class="xs amb">0 يوم</span>
+        <span style="opacity:.4">|</span>
+        <span id="tm-hms" dir="ltr" style="font-size:14px;letter-spacing:1px">00:00:00</span>
+      </div>
     </div>
   </div>
 
+  <!-- بطاقة التسجيل السريع (اسم + هاتف 11 رقم إجباري + 3 مركبات) -->
   <div class="glass p12 stack" style="border-color:rgba(73,168,137,.42)">
     <div class="row">
-      <span class="xs b sky"><i class="fa-solid fa-bolt amb" style="margin-left:4px"></i>تقييد كابتن جديد في ملف الأسبوع</span>
-      <button type="button" id="btn-open-modal-add" class="btn btn-dark btn-sm"><i class="fa-solid fa-layer-group"></i>تفاصيل / دفعة</button>
+      <span class="xs b sky"><i class="fa-solid fa-bolt amb" style="margin-left:4px"></i>تقييد كابتن جديد (الاسم والهاتف إجباري)</span>
+      <button type="button" id="btn-open-modal-add" class="btn btn-dark btn-sm"><i class="fa-solid fa-layer-group"></i>دفعة</button>
     </div>
     <div class="row">
-      <input id="q-name" type="text" class="inp" placeholder="اكتب اسم الكابتن (مثال: علي حسين)"/>
-      <button type="button" id="btn-voice" class="icon-btn" title="تسجيل بالصوت"><i class="fa-solid fa-microphone"></i></button>
+      <input id="q-name" type="text" class="inp" placeholder="اسم الكابتن الكامل (إجباري)"/>
+      <button type="button" id="btn-voice" class="icon-btn" title="إملاء بالصوت"><i class="fa-solid fa-microphone"></i></button>
     </div>
-    <div class="grid2">
-      <button type="button" id="qv-moto" class="veh-btn active" data-qveh="دراجة"><i class="fa-solid fa-motorcycle sky"></i>دراجة</button>
-      <button type="button" id="qv-tuk" class="veh-btn" data-qveh="تكتك"><i class="fa-solid fa-car-side amb"></i>تكتك</button>
+    <div class="stack" style="gap:4px">
+      <input id="q-phone" type="tel" maxlength="11" class="inp" placeholder="رقم الهاتف — 11 رقماً (077 / 078 / 075)"/>
+      <div id="q-carrier-row" class="row xxs hidden">
+        <span id="q-carrier-badge"></span>
+        <span id="q-ph-len" class="muted">0 / 11 رقم</span>
+      </div>
+    </div>
+    <div class="grid3">
+      <button type="button" class="veh-btn active" data-qveh="دراجة"><i class="fa-solid fa-motorcycle sky"></i>دراجة</button>
+      <button type="button" class="veh-btn" data-qveh="توك توك"><i class="fa-solid fa-shuttle-van amb"></i>توك توك</button>
+      <button type="button" class="veh-btn" data-qveh="سيارة"><i class="fa-solid fa-car em"></i>سيارة</button>
     </div>
     <label id="q-su-wrap" class="su-toggle">
       <div>
-        <div class="xs b"><i class="fa-solid fa-mobile-screen-button em" style="margin-left:5px"></i>تم الساين آب (فتح التطبيق عند التسجيل)</div>
-        <div id="q-su-sub" class="xxs em mt4">مؤكد ✓ يُحسب لك 10,000 د.ع</div>
+        <div class="xs b"><i class="fa-solid fa-mobile-screen-button em" style="margin-left:5px"></i>هل تم تفعيل التطبيق للكابتن بعد التسجيل؟</div>
+        <div id="q-su-sub" class="xxs em mt4">مفعّل ✓ يُحسب لك 10,000 د.ع</div>
       </div>
       <input id="q-su-check" type="checkbox" checked/>
     </label>
     <div id="q-su-warn" class="su-warn-inline hidden">
       <i class="fa-solid fa-triangle-exclamation amb" style="margin-left:4px"></i>
-      <b>تحذير ذكي:</b> الكابتن بدون ساين آب سيُحسب لك <b>5,000 د.ع فقط بدلاً من 10,000 د.ع</b> — تأكد من فتح تطبيقه!
+      <b>تحذير:</b> عدم تفعيل التطبيق للكابتن الجديد بعد التسجيل يعني احتساب <b>5,000 د.ع فقط بدلاً من 10,000 د.ع</b>!
     </div>
     <button type="button" id="btn-quick-save" class="btn btn-ok full"><i class="fa-solid fa-floppy-disk"></i>حفظ الكابتن في ملف الأسبوع</button>
   </div>
 
-  <div class="grid3 tc">
-    <div class="stat-bl"><div class="xxs muted">كباتن الأسبوع</div><div id="ui-st-wk" class="sm b sky mt4">0</div></div>
-    <div class="stat-em"><div class="xxs muted">ساين آب (10 آلاف)</div><div id="ui-st-ok" class="sm b em mt4">0</div></div>
-    <div class="stat-am"><div class="xxs muted">بدون (5 آلاف)</div><div id="ui-st-no" class="sm b amb mt4">0</div></div>
+  <div class="grid4 tc">
+    <div class="stat-bl"><div class="xxs muted">الأسبوع</div><div id="ui-st-wk" class="sm b sky mt4">0</div></div>
+    <div class="stat-em"><div class="xxs muted">مفعّل</div><div id="ui-st-ok" class="sm b em mt4">0</div></div>
+    <div class="stat-am"><div class="xxs muted">غير مفعّل</div><div id="ui-st-no" class="sm b amb mt4">0</div></div>
+    <div class="stat-rd"><div class="xxs muted">ديونك</div><div id="ui-st-dt" class="xxs b red mt4">0</div></div>
   </div>
 
   <div class="grid4">
     <button type="button" id="qa-bulk" class="qa-btn"><i class="fa-solid fa-layer-group sky" style="font-size:17px"></i><span>إضافة دفعة</span></button>
     <button type="button" data-tab="files" class="qa-btn"><i class="fa-solid fa-folder-open em" style="font-size:17px"></i><span>الملفات</span></button>
-    <button type="button" id="qa-nosu" class="qa-btn"><i class="fa-solid fa-triangle-exclamation amb" style="font-size:17px"></i><span>ناقص ساين</span></button>
+    <button type="button" id="qa-nosu" class="qa-btn"><i class="fa-solid fa-triangle-exclamation amb" style="font-size:17px"></i><span>غير مفعّل</span></button>
     <button type="button" id="qa-wa" class="qa-btn"><i class="fa-brands fa-whatsapp em" style="font-size:17px"></i><span>واتساب</span></button>
-  </div>
-
-  <div class="chart-card">
-    <div class="row" style="margin-bottom:7px">
-      <div class="row" style="gap:6px"><span class="live-dot"></span><div><div class="xs b">نشاط ملف هذا الأسبوع • السبت ← الجمعة</div><div class="xxs muted">توزيع تسجيلات الدراجات والتكتك يومياً</div></div></div>
-      <span class="pill pill-ok">الثلاثاء = تصفية</span>
-    </div>
-    <canvas id="weekly-chart" class="chart-canvas" width="360" height="118"></canvas>
   </div>
 </section>
 
 <section id="tab-files" class="screen hidden">
   <div class="row">
-    <div><div class="sm b"><i class="fa-solid fa-folder-tree sky" style="margin-left:6px"></i>ملفات الأسابيع (السبت ← الجمعة)</div><div class="xxs muted">كل أسبوع ملف مستقل محفوظ بالتاريخ</div></div>
+    <div><div class="sm b"><i class="fa-solid fa-folder-tree sky" style="margin-left:6px"></i>ملفات الأسابيع (السبت ← الجمعة)</div><div class="xxs muted">كل أسبوع ملف مستقل بالتاريخ والديون</div></div>
     <button type="button" id="btn-files-add" class="btn btn-ok btn-sm"><i class="fa-solid fa-plus"></i>كابتن</button>
   </div>
-  <input id="files-search" type="text" class="inp" placeholder="ابحث باسم الكابتن أو رقمه داخل الملفات..."/>
+  <input id="files-search" type="text" class="inp" placeholder="ابحث باسم الكابتن أو رقمه..."/>
   <div class="seg grid3">
     <button type="button" class="f-flt active" data-ff="all">كل الملفات</button>
     <button type="button" class="f-flt" data-ff="current">الأسبوع الحالي</button>
@@ -236,15 +262,15 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 
 <section id="tab-history" class="screen hidden">
   <div class="row">
-    <div><div class="sm b"><i class="fa-solid fa-list-check sky" style="margin-left:6px"></i>سجل الكباتن الكامل</div><div class="xxs muted">تعديل البيانات وحالة الساين آب والتدقيق</div></div>
+    <div><div class="sm b"><i class="fa-solid fa-list-check sky" style="margin-left:6px"></i>سجل الكباتن الكامل</div><div class="xxs muted">التعديل، التفعيل، والنقد/الرصيد</div></div>
     <span id="hist-count" class="pill pill-bl">0 كابتن</span>
   </div>
-  <input id="hist-search" type="text" class="inp" placeholder="ابحث بالاسم أو الهاتف أو الملاحظة..."/>
+  <input id="hist-search" type="text" class="inp" placeholder="ابحث بالاسم أو الهاتف أو المركبة..."/>
   <div class="seg grid4">
     <button type="button" class="h-flt active" data-hf="all">الكل</button>
-    <button type="button" class="h-flt" data-hf="nosu">بدون ساين</button>
-    <button type="button" class="h-flt" data-hf="su">ساين آب ✓</button>
-    <button type="button" class="h-flt" data-hf="tuk">تكتك فقط</button>
+    <button type="button" class="h-flt" data-hf="nosu">غير مفعّل</button>
+    <button type="button" class="h-flt" data-hf="debt">عليه دين</button>
+    <button type="button" class="h-flt" data-hf="tuk">توك توك</button>
   </div>
   <div id="history-list" class="stack"></div>
 </section>
@@ -252,17 +278,17 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 <section id="tab-tools" class="screen hidden">
   <div class="glass p12 row">
     <div class="row">
-      <div class="icon-btn" style="width:46px;height:46px;border-radius:14px;font-size:19px"><i class="fa-solid fa-id-card"></i></div>
+      <div class="icon-btn" style="width:44px;height:44px;border-radius:14px;font-size:18px"><i class="fa-solid fa-id-card"></i></div>
       <div>
         <div id="tl-name-disp" class="sm b">مروج هيروز بَلي</div>
-        <div class="xxs muted mt4">مفكرة عمل ميدانية مستقلة • حفظ تلقائي على جهازك</div>
+        <div class="xxs muted mt4">مفكرة ميدانية • حفظ تلقائي على جهازك</div>
       </div>
     </div>
     <span class="pill pill-ok">نشط</span>
   </div>
 
   <div class="glass p12 stack">
-    <div class="xs b sky"><i class="fa-solid fa-user-pen" style="margin-left:5px"></i>اسمك في التقارير</div>
+    <div class="xs b sky">اسمك في التقارير</div>
     <div class="row">
       <input id="tl-my-name" type="text" class="inp" placeholder="اكتب اسمك كمروج"/>
       <button type="button" id="btn-save-name" class="btn btn-primary btn-sm" style="white-space:nowrap">حفظ</button>
@@ -270,30 +296,20 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
   </div>
 
   <div class="glass p12">
-    <div class="xs b sky" style="margin-bottom:6px"><i class="fa-solid fa-chart-pie" style="margin-left:5px"></i>ملخص مفكرتك الكامل</div>
+    <div class="xs b sky" style="margin-bottom:6px">ملخص مفكرتك الكامل</div>
     <div class="info-kv"><span class="muted">إجمالي الكباتن</span><b id="tl-all-caps" class="sky">0 كابتن</b></div>
-    <div class="info-kv"><span class="muted">ساين آب (10,000 د.ع)</span><b id="tl-su-caps" class="em">0 كابتن</b></div>
-    <div class="info-kv"><span class="muted">بدون ساين آب (5,000 د.ع)</span><b id="tl-nosu-caps" class="amb">0 كابتن</b></div>
-    <div class="info-kv"><span class="muted">دراجات / تكتك</span><b id="tl-veh-split">0 دراجة • 0 تكتك</b></div>
-    <div class="info-kv"><span class="muted">مجموع المستحقات</span><b id="tl-grand-sum" class="em">0 د.ع</b></div>
-    <div class="info-kv"><span class="muted">مبالغ ناقصة بسبب الساين آب</span><b id="tl-lost-sum" class="red">0 د.ع</b></div>
-  </div>
-
-  <div class="glass p12 stack">
-    <div class="xs b sky"><i class="fa-solid fa-calculator" style="margin-left:5px"></i>حاسبة الثلاثاء الذكية</div>
-    <div class="grid2">
-      <div><div class="xxs muted">ساين آب (10 آلاف)</div><input id="calc-su" type="number" class="inp mt4" placeholder="مثلاً 6"/></div>
-      <div><div class="xxs muted">بدون ساين (5 آلاف)</div><input id="calc-no" type="number" class="inp mt4" placeholder="مثلاً 2"/></div>
-    </div>
-    <div id="calc-res" class="glass p10 xs tc b em">الإجمالي المتوقع: 0 د.ع</div>
+    <div class="info-kv"><span class="muted">مفعّل (10,000 د.ع)</span><b id="tl-su-caps" class="em">0 كابتن</b></div>
+    <div class="info-kv"><span class="muted">غير مفعّل (5,000 د.ع)</span><b id="tl-nosu-caps" class="amb">0 كابتن</b></div>
+    <div class="info-kv"><span class="muted">إجمالي مستحقات الكباتن</span><b id="tl-grand-sum" class="em">0 د.ع</b></div>
+    <div class="info-kv"><span class="muted">إجمالي ديونك على الشركة (سالب)</span><b id="tl-debt-sum" class="red">0 د.ع</b></div>
   </div>
 
   <div class="stack">
     <button type="button" id="btn-exp-csv" class="link-row"><span><i class="fa-solid fa-file-excel em" style="margin-left:8px"></i>تصدير جميع الملفات إلى Excel (CSV)</span><i class="fa-solid fa-download em"></i></button>
-    <button type="button" id="btn-exp-json" class="link-row"><span><i class="fa-solid fa-cloud-arrow-down sky" style="margin-left:8px"></i>حفظ نسخة احتياطية كاملة (JSON)</span><i class="fa-solid fa-chevron-left sky"></i></button>
+    <button type="button" id="btn-exp-json" class="link-row"><span><i class="fa-solid fa-cloud-arrow-down sky" style="margin-left:8px"></i>حفظ نسخة احتياطية (JSON)</span><i class="fa-solid fa-chevron-left sky"></i></button>
     <button type="button" id="btn-imp-json" class="link-row"><span><i class="fa-solid fa-cloud-arrow-up amb" style="margin-left:8px"></i>استعادة نسخة احتياطية (JSON)</span><i class="fa-solid fa-chevron-left amb"></i></button>
     <input id="imp-file" type="file" accept=".json" class="hidden"/>
-    <button type="button" id="btn-open-clear" class="link-row" style="border-color:rgba(222,111,111,.45)"><span class="red"><i class="fa-solid fa-trash-can" style="margin-left:8px"></i>تصفير ومسح كل البيانات</span><i class="fa-solid fa-chevron-left red"></i></button>
+    <button type="button" id="btn-open-clear" class="link-row" style="border-color:rgba(248,113,113,.45)"><span class="red"><i class="fa-solid fa-trash-can" style="margin-left:8px"></i>تصفير ومسح كل البيانات</span><i class="fa-solid fa-chevron-left red"></i></button>
   </div>
 </section>
 
@@ -305,39 +321,38 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 </nav>
 </main>
 
-<!-- نافذة إضافة / دفعة -->
+<!-- نافذة إضافة كابتن أو دفعة (إجباري الاسم + 11 رقم) -->
 <div id="add-modal" class="modal hidden">
   <div class="modal-box">
-    <div class="modal-head"><span class="xs b sky"><i class="fa-solid fa-user-plus" style="margin-left:5px"></i>إضافة إلى ملف الأسبوع</span><button type="button" data-close="add-modal" class="btn btn-dark btn-sm">✕</button></div>
+    <div class="modal-head"><span class="xs b sky">إضافة دفعة أسماء وأرقام</span><button type="button" data-close="add-modal" class="btn btn-dark btn-sm">✕</button></div>
     <div class="modal-body stack">
-      <div class="seg grid2">
-        <button type="button" id="m-tab-one" class="active">كابتن واحد</button>
-        <button type="button" id="m-tab-bulk">إضافة دفعة أسماء</button>
+      <div class="xxs muted">كل سطر يجب أن يحتوي على <b>الاسم + رقم هاتف من 11 رقماً</b> (مثال: <b>علي حسن 07701234567</b>).</div>
+      <textarea id="m-bulk-txt" rows="6" class="inp" placeholder="علي حسن 07701234567&#10;حسين كريم 07801234567&#10;أحمد عادل 07501234567"></textarea>
+      <div class="grid2">
+        <select id="m-bulk-veh" class="inp"><option value="دراجة">الكل: دراجة</option><option value="توك توك">الكل: توك توك</option><option value="سيارة">الكل: سيارة</option></select>
+        <select id="m-bulk-su" class="inp"><option value="1">مفعّل ✓ (10 آلاف)</option><option value="0">غير مفعّل (5 آلاف)</option></select>
       </div>
-      <div id="m-one-box" class="stack">
-        <input id="m-name" type="text" class="inp" placeholder="اسم الكابتن (مطلوب)"/>
-        <input id="m-phone" type="tel" class="inp" placeholder="رقم هاتف الكابتن (اختياري)"/>
+      <button type="button" id="btn-m-bulk" class="btn btn-primary full"><i class="fa-solid fa-layer-group"></i>حفظ الدفعة الآن</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تأكيد النقد / الرصيد (دين من المروج أم من الشركة) -->
+<div id="pay-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head"><span id="pm-title" class="xs b sky">تسجيل دفعة للكابتن</span><button type="button" data-close="pay-modal" class="btn btn-dark btn-sm">✕</button></div>
+    <div class="modal-body stack">
+      <div id="pm-cap-lbl" class="xs b"></div>
+      <input id="pm-amt" type="number" class="inp" value="5000" placeholder="المبلغ (مثال: 5000)"/>
+      <div id="pm-source-wrap" class="stack hidden">
+        <div class="xxs muted">اختر مصدر الرصيد:</div>
         <div class="grid2">
-          <button type="button" id="mv-moto" class="veh-btn active" data-mveh="دراجة"><i class="fa-solid fa-motorcycle sky"></i>دراجة</button>
-          <button type="button" id="mv-tuk" class="veh-btn" data-mveh="تكتك"><i class="fa-solid fa-car-side amb"></i>تكتك</button>
+          <button type="button" id="pm-src-me" class="btn btn-red btn-sm">من المروج (دين سالب)</button>
+          <button type="button" id="pm-src-co" class="btn btn-dark btn-sm">من الشركة (لا يُخصم)</button>
         </div>
-        <input id="m-note" type="text" class="inp" placeholder="ملاحظة (اختياري)"/>
-        <label id="m-su-wrap" class="su-toggle">
-          <div><div class="xs b">تم فتح التطبيق (ساين آب)</div><div id="m-su-sub" class="xxs em mt4">مؤكد ✓ يُحسب 10,000 د.ع</div></div>
-          <input id="m-su-check" type="checkbox" checked/>
-        </label>
-        <div id="m-su-warn" class="su-warn-inline hidden">بدون ساين آب سيُحسب <b>5,000 د.ع فقط</b> بدل 10,000 د.ع!</div>
-        <button type="button" id="btn-m-save" class="btn btn-ok full"><i class="fa-solid fa-check"></i>حفظ الكابتن</button>
       </div>
-      <div id="m-bulk-box" class="stack hidden">
-        <div class="xxs muted">اكتب اسم كل كابتن في سطر مستقل:</div>
-        <textarea id="m-bulk-txt" rows="5" class="inp" placeholder="علي حسن&#10;حسين كريم&#10;مصطفى جاسم"></textarea>
-        <div class="grid2">
-          <select id="m-bulk-veh" class="inp"><option value="دراجة">الكل: دراجة</option><option value="تكتك">الكل: تكتك</option></select>
-          <select id="m-bulk-su" class="inp"><option value="1">ساين آب ✓ (10 آلاف)</option><option value="0">بدون ساين (5 آلاف)</option></select>
-        </div>
-        <button type="button" id="btn-m-bulk" class="btn btn-primary full"><i class="fa-solid fa-layer-group"></i>حفظ الدفعة الآن</button>
-      </div>
+      <div id="pm-note" class="su-warn-inline"></div>
+      <button type="button" id="pm-confirm" class="btn btn-ok full"><i class="fa-solid fa-check"></i>تأكيد وحفظ</button>
     </div>
   </div>
 </div>
@@ -345,14 +360,13 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 <!-- نافذة تعديل كابتن -->
 <div id="edit-modal" class="modal hidden">
   <div class="modal-box">
-    <div class="modal-head"><span class="xs b sky"><i class="fa-solid fa-pen" style="margin-left:5px"></i>تعديل بيانات الكابتن</span><button type="button" data-close="edit-modal" class="btn btn-dark btn-sm">✕</button></div>
+    <div class="modal-head"><span class="xs b sky">تعديل بيانات الكابتن</span><button type="button" data-close="edit-modal" class="btn btn-dark btn-sm">✕</button></div>
     <div class="modal-body stack">
       <input id="e-name" type="text" class="inp" placeholder="اسم الكابتن"/>
-      <input id="e-phone" type="tel" class="inp" placeholder="رقم الهاتف (اختياري)"/>
-      <select id="e-veh" class="inp"><option value="دراجة">دراجة</option><option value="تكتك">تكتك</option></select>
-      <input id="e-note" type="text" class="inp" placeholder="ملاحظة"/>
-      <label class="su-toggle"><span class="xs b">تم فتح التطبيق (ساين آب)</span><input id="e-su" type="checkbox"/></label>
-      <button type="button" id="btn-e-save" class="btn btn-primary full"><i class="fa-solid fa-floppy-disk"></i>حفظ التعديلات</button>
+      <input id="e-phone" type="tel" maxlength="11" class="inp" placeholder="رقم الهاتف (11 رقماً)"/>
+      <select id="e-veh" class="inp"><option value="دراجة">دراجة</option><option value="توك توك">توك توك</option><option value="سيارة">سيارة</option></select>
+      <label class="su-toggle"><span class="xs b">هل تم تفعيل التطبيق للكابتن؟</span><input id="e-su" type="checkbox"/></label>
+      <button type="button" id="btn-e-save" class="btn btn-primary full">حفظ التعديلات</button>
     </div>
   </div>
 </div>
@@ -360,17 +374,17 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 <!-- نافذة التنبيهات -->
 <div id="alerts-modal" class="modal hidden">
   <div class="modal-box">
-    <div class="modal-head"><span class="xs b amb"><i class="fa-solid fa-bell" style="margin-left:5px"></i>تنبيهات هيروز بَلي الذكية</span><button type="button" data-close="alerts-modal" class="btn btn-dark btn-sm">✕</button></div>
+    <div class="modal-head"><span class="xs b amb">تنبيهات هيروز بَلي الذكية</span><button type="button" data-close="alerts-modal" class="btn btn-dark btn-sm">✕</button></div>
     <div id="alerts-modal-body" class="modal-body stack"></div>
   </div>
 </div>
 
-<!-- نافذة تأكيد المسح -->
+<!-- تأكيد المسح -->
 <div id="clear-modal" class="modal hidden">
   <div class="modal-box">
     <div class="modal-head"><span class="xs b red">تأكيد تصفير المفكرة</span><button type="button" data-close="clear-modal" class="btn btn-dark btn-sm">✕</button></div>
     <div class="modal-body stack">
-      <div class="xs" style="line-height:1.7">هل أنت متأكد من مسح جميع الملفات والكباتن المحفوظة على هذا الجهاز؟</div>
+      <div class="xs" style="line-height:1.7">هل أنت متأكد من مسح جميع الملفات والكباتن؟</div>
       <div class="grid2">
         <button type="button" id="btn-confirm-clear" class="btn btn-red">نعم، امسح الكل</button>
         <button type="button" data-close="clear-modal" class="btn btn-dark">إلغاء</button>
@@ -382,11 +396,12 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 
 <script>
 (function(){
-var STORE_KEY='heroes_baly_v2',MEM={},RATE_SU=10000,RATE_NO=5000;
+var STORE_KEY='heroes_baly_v3',MEM={},RATE_SU=10000,RATE_NO=5000;
 var DAYS_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var WEEK_ORDER=[6,0,1,2,3,4,5];
 var DAY_SHORT={6:'سبت',0:'أحد',1:'اثنين',2:'ثلاثاء',3:'أربعاء',4:'خميس',5:'جمعة'};
-var DB={promoter:'مروج هيروز بَلي',caps:[]},hideB=false,qVeh='دراجة',mVeh='دراجة',fFlt='all',hFlt='all',editId=null;
+var DB={promoter:'مروج هيروز بَلي',caps:[]},hideB=false,qVeh='دراجة',fFlt='all',hFlt='all';
+var editId=null,payCtx={cid:null,type:'',src:'me'};
 
 function $(id){return document.getElementById(id);}
 function txt(id,v){var e=$(id);if(e)e.textContent=v;}
@@ -405,61 +420,96 @@ function sAr(d){return pad(d.getDate())+'/'+pad(d.getMonth()+1);}
 function fTime(iso){var d=new Date(iso);return DAYS_AR[d.getDay()]+' '+sAr(d)+' • '+pad(d.getHours())+':'+pad(d.getMinutes());}
 function wkInfo(dt){var d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()),off=(d.getDay()+1)%7,sat=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off),tue=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+3),fri=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+6);return{key:dStr(sat),sat:sat,tue:tue,fri:fri,label:sAr(sat)+' ← '+sAr(fri)};}
 function capVal(c){return c.signup?RATE_SU:RATE_NO;}
-function loadDB(){try{var r=gS(STORE_KEY)||gS('heroes_baly_v1');if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.caps))DB=p;}}catch(e){}saveDB();}
+
+// كشف شركة الاتصالات العراقية من رقم الهاتف
+function getCarrier(ph){
+  var p=nd(ph).replace(/\D/g,'');
+  if(p.indexOf('077')===0)return{name:'آسيا سيل',cls:'cr-asia',icon:'fa-signal'};
+  if(p.indexOf('078')===0||p.indexOf('079')===0)return{name:'زين (أثير)',cls:'cr-zain',icon:'fa-tower-cell'};
+  if(p.indexOf('075')===0)return{name:'كورك',cls:'cr-korek',icon:'fa-wifi'};
+  if(p.indexOf('076')===0)return{name:'أمنية / أخرى',cls:'cr-oth',icon:'fa-sim-card'};
+  return null;
+}
+function carrierBadge(ph){
+  var c=getCarrier(ph);
+  if(!c)return '';
+  return '<span class="carrier-tag '+c.cls+'"><i class="fa-solid '+c.icon+'"></i>'+c.name+'</span>';
+}
+
+function loadDB(){
+  try{
+    var r=gS(STORE_KEY)||gS('heroes_baly_v2')||gS('heroes_baly_v1');
+    if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.caps))DB=p;}
+  }catch(e){}
+  saveDB();
+}
 function saveDB(){sS(STORE_KEY,JSON.stringify(DB));}
 function copyText(s,ok){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s);else{var t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}notify(ok);}catch(e){notify(ok);}}
 
-function addCaptain(name,phone,veh,note,signup){
-  var clean=String(name||'').trim();if(clean.length<2)return{ok:false,msg:'اكتب اسم الكابتن أولاً'};
+function addCaptain(name,phone,veh,signup){
+  var clean=String(name||'').trim();
+  var ph=nd(phone).replace(/\D/g,'');
+  if(clean.length<2)return{ok:false,msg:'اكتب اسم الكابتن أولاً (إجباري)'};
+  if(ph.length!==11||ph.indexOf('07')!==0)return{ok:false,msg:'رقم الهاتف إجباري ويجب أن يكون 11 رقماً يبدأ بـ 07'};
   var now=nowBG(),wk=wkInfo(now),i;
-  for(i=0;i<DB.caps.length;i++){if(DB.caps[i].wk===wk.key&&DB.caps[i].name.trim().toLowerCase()===clean.toLowerCase())return{ok:false,msg:'الكابتن "'+clean+'" مسجل بالفعل في ملف هذا الأسبوع!'};}
-  var rec={id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999),name:clean,phone:nd(phone).trim(),veh:veh||'دراجة',note:String(note||'').trim(),signup:!!signup,wk:wk.key,di:now.getDay(),at:now.toISOString()};
+  for(i=0;i<DB.caps.length;i++){
+    if(DB.caps[i].wk===wk.key&&DB.caps[i].phone===ph)return{ok:false,msg:'رقم الهاتف هذا مسجل بالفعل في ملف هذا الأسبوع!'};
+  }
+  var rec={id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999),name:clean,phone:ph,veh:veh||'دراجة',signup:!!signup,wk:wk.key,di:now.getDay(),at:now.toISOString(),pay:null};
   DB.caps.unshift(rec);saveDB();return{ok:true,rec:rec,wk:wk};
 }
 
 function renderCapCard(c){
-  var vIc=c.veh==='تكتك'?'fa-car-side amb':'fa-motorcycle sky';
+  var vIc=c.veh==='توك توك'?'fa-shuttle-van amb':(c.veh==='سيارة'?'fa-car em':'fa-motorcycle sky');
   var h='<div class="cap-card '+(c.signup?'':'no-su')+'"><div class="row">';
-  h+='<div><div class="xs b">'+esc(c.name)+(c.phone?' <span class="xxs sky" dir="ltr">('+esc(c.phone)+')</span>':'')+'</div>';
-  h+='<div class="xxs muted mt4"><i class="fa-solid '+vIc+'" style="margin-left:4px"></i>'+esc(c.veh)+' • '+fTime(c.at)+(c.note?' • '+esc(c.note):'')+'</div></div>';
-  h+='<div class="row" style="gap:5px"><div style="text-align:left"><div class="xs b '+(c.signup?'em':'amb')+'">'+fmt(capVal(c))+'</div><span class="pill '+(c.signup?'pill-ok':'pill-warn')+'">'+(c.signup?'ساين آب ✓':'ناقص ساين')+'</span></div>';
-  h+='<button type="button" class="icon-btn" style="width:29px;height:29px" data-editcap="'+c.id+'" title="تعديل"><i class="fa-solid fa-pen" style="font-size:11px"></i></button>';
-  h+='<button type="button" class="icon-btn" style="width:29px;height:29px;color:var(--rd);border-color:rgba(222,111,111,.32)" data-delcap="'+c.id+'" title="حذف"><i class="fa-solid fa-trash-can" style="font-size:11px"></i></button></div></div>';
+  h+='<div><div class="xs b">'+esc(c.name)+'</div>';
+  h+='<div class="row" style="justify-content:flex-start;gap:5px;margin-top:3px"><span class="xxs sky" dir="ltr">'+esc(c.phone||'-')+'</span>'+carrierBadge(c.phone)+'</div>';
+  h+='<div class="xxs muted mt4"><i class="fa-solid '+vIc+'" style="margin-left:4px"></i>'+esc(c.veh)+' • '+fTime(c.at)+'</div></div>';
+  h+='<div class="row" style="gap:5px"><div style="text-align:left"><div class="xs b '+(c.signup?'em':'amb')+'">'+fmt(capVal(c))+'</div><span class="pill '+(c.signup?'pill-ok':'pill-warn')+'">'+(c.signup?'مفعّل ✓':'غير مفعّل')+'</span></div>';
+  h+='<button type="button" class="icon-btn" style="width:28px;height:28px" data-editcap="'+c.id+'"><i class="fa-solid fa-pen" style="font-size:10px"></i></button>';
+  h+='<button type="button" class="icon-btn" style="width:28px;height:28px;color:var(--rd);border-color:rgba(248,113,113,.32)" data-delcap="'+c.id+'"><i class="fa-solid fa-trash-can" style="font-size:10px"></i></button></div></div>';
+
   if(c.signup){
-    h+='<div class="su-bar su-bar-ok"><span><i class="fa-solid fa-circle-check" style="margin-left:5px"></i>ساين آب: تم فتح التطبيق ✓ (10,000 د.ع)</span><button type="button" class="btn btn-dark btn-sm" data-togsu="'+c.id+'">إلغاء</button></div>';
+    h+='<div class="su-bar su-bar-ok"><span><i class="fa-solid fa-circle-check" style="margin-left:5px"></i>تم تفعيل التطبيق للكابتن ✓ (10,000 د.ع)</span><button type="button" class="btn btn-dark btn-sm" data-togsu="'+c.id+'">إلغاء</button></div>';
   }else{
-    h+='<div class="su-bar su-bar-warn"><span style="line-height:1.45"><i class="fa-solid fa-triangle-exclamation" style="margin-left:4px"></i>بدون ساين آب يُحسب <b>5,000</b> بدل 10,000 د.ع!</span><button type="button" class="btn btn-ok btn-sm" style="white-space:nowrap" data-togsu="'+c.id+'"><i class="fa-solid fa-check"></i>تأكيد</button></div>';
+    h+='<div class="su-bar su-bar-warn"><span><i class="fa-solid fa-triangle-exclamation" style="margin-left:4px"></i>لم يتم التفعيل — يُحسب <b>5,000</b> بدل 10,000</span><button type="button" class="btn btn-ok btn-sm" data-togsu="'+c.id+'">تأكيد</button></div>';
+  }
+
+  // خيارات النقد والرصيد تحت كل كابتن
+  h+='<div class="pay-mini">';
+  h+='<button type="button" class="pm-btn pm-cash" data-pay="'+c.id+'|نقداً"><i class="fa-solid fa-money-bill"></i> نقداً</button>';
+  h+='<button type="button" class="pm-btn pm-asia" data-pay="'+c.id+'|رصيد آسيا">آسيا</button>';
+  h+='<button type="button" class="pm-btn pm-zain" data-pay="'+c.id+'|رصيد أثير">أثير</button>';
+  h+='<button type="button" class="pm-btn pm-korek" data-pay="'+c.id+'|رصيد كورك">كورك</button>';
+  h+='</div>';
+
+  if(c.pay){
+    var isDebt=(c.pay.src==='me');
+    h+='<div class="debt-badge '+(isDebt?'debt-neg':'debt-co')+'">';
+    h+='<span><i class="fa-solid '+(isDebt?'fa-minus-circle':'fa-building')+'" style="margin-left:4px"></i>'+esc(c.pay.type)+' • '+(isDebt?('دين على الشركة: -'+fmt(c.pay.amt)):'من الشركة: '+fmt(c.pay.amt))+'</span>';
+    h+='<button type="button" class="btn btn-dark btn-sm" style="padding:2px 6px;font-size:9px" data-clpay="'+c.id+'">حذف</button></div>';
   }
   return h+'</div>';
 }
 
-function drawChart(wc){
-  var cv=$('weekly-chart');if(!cv||!cv.getContext)return;
-  var ctx=cv.getContext('2d'),w=cv.width,h=cv.height,cn=[],i,j,mx=4,cw=(w-24)/7;
-  ctx.clearRect(0,0,w,h);
-  for(i=0;i<7;i++){var c=0;for(j=0;j<wc.length;j++){if(wc[j].di===WEEK_ORDER[i])c++;}cn.push(c);if(c>mx)mx=c;}
-  for(i=0;i<7;i++){
-    var d=WEEK_ORDER[i],v=cn[i],bh=Math.max(6,Math.round((v/mx)*(h-44))),x=12+i*cw+colW(cw),bw=cw*0.64,y=h-24-bh;
-    ctx.fillStyle=d===2?'#49a889':(v>0?'#497bb2':'#1b2e48');ctx.fillRect(x,y,bw,bh);
-    ctx.fillStyle='#eef4fb';ctx.font='bold 11px Cairo,Arial';ctx.textAlign='center';ctx.fillText(String(v),x+bw/2,y-5);
-    ctx.fillStyle=d===2?'#49a889':'#8ea3bc';ctx.font='bold 10px Cairo,Arial';ctx.fillText(DAY_SHORT[d],x+bw/2,h-8);
-  }
-}
-function colW(cw){return cw*0.18;}
-
-function fileText(wkKey,namesOnly){
-  var list=DB.caps.filter(function(c){return c.wk===wkKey;});
-  if(namesOnly)return list.map(function(c,i){return(i+1)+'. '+c.name+' ('+c.veh+')';}).join('\n');
-  var su=0,no=0,sum=0;list.forEach(function(c){if(c.signup)su++;else no++;sum+=capVal(c);});
-  var ls=['📁 ملف هيروز بَلي ('+wkKey+')','👤 المروج: '+(DB.promoter||'مروج هيروز بَلي'),'📊 العدد: '+list.length+' | ساين آب ✓: '+su+' | بدون: '+no,'💰 المستحق: '+fmt(sum),'──────────'];
-  list.forEach(function(c,i){ls.push((i+1)+'. '+c.name+' ['+c.veh+'] — '+(c.signup?'ساين آب ✓ (10 آلاف)':'بدون ساين ⚠️ (5 آلاف)')+' • '+fTime(c.at));});
+function fileText(wkKey){
+  var list=DB.caps.filter(function(c){return c.wk===wkKey;}),su=0,no=0,sum=0,debt=0;
+  list.forEach(function(c){if(c.signup)su++;else no++;sum+=capVal(c);if(c.pay&&c.pay.src==='me')debt+=Number(c.pay.amt||0);});
+  var ls=['📁 ملف هيروز بَلي ('+wkKey+')','👤 المروج: '+(DB.promoter||'مروج هيروز بَلي'),'📊 العدد: '+list.length+' | مفعّل: '+su+' | غير مفعّل: '+no,'💰 المستحق: '+fmt(sum)];
+  if(debt)ls.push('🔴 ديونك على الشركة (سالب): -'+fmt(debt));
+  ls.push('──────────');
+  list.forEach(function(c,i){ls.push((i+1)+'. '+c.name+' | '+c.phone+' ['+c.veh+'] — '+(c.signup?'مفعّل (10 آلاف)':'غير مفعّل (5 آلاف)')+(c.pay?' • '+c.pay.type+(c.pay.src==='me'?' (-'+c.pay.amt+')':' (من الشركة)'):''));});
   return ls.join('\n');
 }
 
 function exportCSV(wkKey){
   var rows=wkKey?DB.caps.filter(function(c){return c.wk===wkKey;}):DB.caps;
-  var ls=['\uFEFFاسم الكابتن,الهاتف,المركبة,حالة الساين آب,المستحق,ملف الأسبوع,التاريخ,الملاحظة'];
-  rows.forEach(function(c){ls.push([c.name,c.phone||'-',c.veh,c.signup?'تم الساين آب':'بدون ساين آب',capVal(c),c.wk,fTime(c.at),c.note||'-'].map(function(v){return'"'+String(v).replace(/"/g,'""')+'"';}).join(','));});
+  var ls=['\uFEFFاسم الكابتن,الهاتف,الشركة,المركبة,التفعيل,المستحق,الدفعة,المصدر,الدين (سالب),الأسبوع,التاريخ'];
+  rows.forEach(function(c){
+    var cr=getCarrier(c.phone);
+    var dAmt=(c.pay&&c.pay.src==='me')?('-'+c.pay.amt):'0';
+    ls.push([c.name,c.phone,cr?cr.name:'-',c.veh,c.signup?'مفعّل':'غير مفعّل',capVal(c),c.pay?c.pay.type:'-',c.pay?(c.pay.src==='me'?'من المروج':'من الشركة'):'-',dAmt,c.wk,fTime(c.at)].map(function(v){return'"'+String(v).replace(/"/g,'""')+'"';}).join(','));
+  });
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ls.join('\n')],{type:'text/csv;charset=utf-8'}));a.download='heroes_baly_'+(wkKey||dStr(nowBG()))+'.csv';a.click();
   notify('تم تنزيل ملف Excel (CSV)');
 }
@@ -472,11 +522,11 @@ function renderFiles(cw){
   txt('ui-files-count',keys.length);
   for(i=0;i<keys.length;i++){
     var k=keys[i],isC=(k===cw.key);if(fFlt==='current'&&!isC)continue;if(fFlt==='past'&&isC)continue;
-    var g=grp[k],flt=[],su=0,no=0,sum=0;
-    for(j=0;j<g.caps.length;j++){var x=g.caps[j];if(x.signup)su++;else no++;sum+=capVal(x);if(!q||(x.name+' '+(x.phone||'')+' '+x.veh+' '+(x.note||'')).toLowerCase().indexOf(q)>=0)flt.push(x);}
+    var g=grp[k],flt=[],su=0,no=0,sum=0,debt=0;
+    for(j=0;j<g.caps.length;j++){var x=g.caps[j];if(x.signup)su++;else no++;sum+=capVal(x);if(x.pay&&x.pay.src==='me')debt+=Number(x.pay.amt||0);if(!q||(x.name+' '+x.phone+' '+x.veh).toLowerCase().indexOf(q)>=0)flt.push(x);}
     if(q&&!flt.length)continue;
     var dh='';for(j=0;j<7;j++){var d=WEEK_ORDER[j],dc=0;for(m=0;m<g.caps.length;m++){if(g.caps[m].di===d)dc++;}dh+='<div class="day-chip '+(dc?'has':'')+' '+(d===2?'tue':'')+' '+(isC&&d===td?'today':'')+'">'+DAY_SHORT[d]+'<div class="xxs">'+(dc||'-')+'</div></div>';}
-    out+='<div class="file-card '+(isC?'file-active':'')+'"><div class="row"><div><div class="xs b '+(isC?'em':'sky')+'"><i class="fa-solid fa-folder-open" style="margin-left:5px"></i>'+(isC?'ملف الأسبوع الحالي':'ملف أسبوع مؤرشف')+'</div><div class="xxs muted" dir="ltr" style="text-align:right">'+g.info.label+' (السبت ← الجمعة)</div></div><span class="pill '+(isC?'pill-ok':'pill-bl')+'">'+(isC?'مفتوح':'مؤرشف')+'</span></div><div class="days-strip">'+dh+'</div><div class="grid3 tc"><div class="stat-bl"><div class="xxs muted">الكباتن</div><div class="xs b sky">'+g.caps.length+'</div></div><div class="stat-em"><div class="xxs muted">المستحق</div><div class="xxs b em">'+fmt(sum)+'</div></div><div class="'+(no?'stat-am':'stat-em')+'"><div class="xxs muted">بدون ساين</div><div class="xs b '+(no?'amb':'em')+'">'+no+'</div></div></div>'+(no?'<div class="su-warn-inline">يوجد <b>'+no+' كابتن</b> بدون ساين آب في هذا الملف (فرق <b>'+fmt(no*5000)+'</b>).</div>':'')+'<div class="stack" style="gap:7px">'+(flt.map(renderCapCard).join('')||'<div class="tc xxs muted p10">الملف فارغ حالياً — أضف أول كابتن!</div>')+'</div><div class="grid4"><button type="button" class="btn btn-dark btn-sm" data-copywk="'+k+'">نسخ</button><button type="button" class="btn btn-dark btn-sm" data-nameswk="'+k+'">الأسماء</button><button type="button" class="btn btn-ok btn-sm" data-wawk="'+k+'">واتساب</button><button type="button" class="btn btn-primary btn-sm" data-csvwk="'+k+'">Excel</button></div></div>';
+    out+='<div class="file-card '+(isC?'file-active':'')+'"><div class="row"><div><div class="xs b '+(isC?'em':'sky')+'">'+(isC?'ملف الأسبوع الحالي':'ملف أسبوع مؤرشف')+'</div><div class="xxs muted" dir="ltr" style="text-align:right">'+g.info.label+' (السبت ← الجمعة)</div></div><span class="pill '+(isC?'pill-ok':'pill-bl')+'">'+(isC?'مفتوح':'مؤرشف')+'</span></div><div class="days-strip">'+dh+'</div><div class="grid3 tc"><div class="stat-bl"><div class="xxs muted">الكباتن</div><div class="xs b sky">'+g.caps.length+'</div></div><div class="stat-em"><div class="xxs muted">المستحق</div><div class="xxs b em">'+fmt(sum)+'</div></div><div class="'+(debt?'stat-rd':'stat-bl')+'"><div class="xxs muted">ديونك (سالب)</div><div class="xxs b '+(debt?'red':'sky')+'">'+(debt?'-'+fmt(debt):'0 د.ع')+'</div></div></div><div class="stack" style="gap:7px">'+(flt.map(renderCapCard).join('')||'<div class="tc xxs muted p10">الملف فارغ حالياً</div>')+'</div><div class="grid3"><button type="button" class="btn btn-dark btn-sm" data-copywk="'+k+'">نسخ</button><button type="button" class="btn btn-ok btn-sm" data-wawk="'+k+'">واتساب</button><button type="button" class="btn btn-primary btn-sm" data-csvwk="'+k+'">Excel</button></div></div>';
   }
   $('files-list').innerHTML=out||'<div class="glass p12 tc xs muted">لا توجد ملفات مطابقة</div>';
 }
@@ -484,8 +534,10 @@ function renderFiles(cw){
 function renderHistory(){
   var q=String($('hist-search').value||'').trim().toLowerCase();
   var list=DB.caps.filter(function(c){
-    if(hFlt==='nosu'&&c.signup)return false;if(hFlt==='su'&&!c.signup)return false;if(hFlt==='tuk'&&c.veh!=='تكتك')return false;
-    return !q||(c.name+' '+(c.phone||'')+' '+(c.note||'')+' '+c.veh).toLowerCase().indexOf(q)>=0;
+    if(hFlt==='nosu'&&c.signup)return false;
+    if(hFlt==='debt'&&!(c.pay&&c.pay.src==='me'))return false;
+    if(hFlt==='tuk'&&c.veh!=='توك توك')return false;
+    return !q||(c.name+' '+c.phone+' '+c.veh).toLowerCase().indexOf(q)>=0;
   });
   txt('hist-count',list.length+' كابتن');
   $('history-list').innerHTML=list.map(renderCapCard).join('')||'<div class="glass p12 tc xs muted">لا توجد سجلات مطابقة</div>';
@@ -493,20 +545,23 @@ function renderHistory(){
 
 function renderAll(){
   var cw=wkInfo(nowBG()),wkCaps=DB.caps.filter(function(c){return c.wk===cw.key;});
-  var wkSu=0,wkNo=0,wkSum=0,allSu=0,allNo=0,allSum=0,motos=0,tuks=0;
-  wkCaps.forEach(function(c){if(c.signup)wkSu++;else wkNo++;wkSum+=capVal(c);});
-  DB.caps.forEach(function(c){if(c.signup)allSu++;else allNo++;allSum+=capVal(c);if(c.veh==='تكتك')tuks++;else motos++;});
+  var wkSu=0,wkNo=0,wkSum=0,wkDebt=0,allSu=0,allNo=0,allSum=0,allDebt=0;
+  wkCaps.forEach(function(c){if(c.signup)wkSu++;else wkNo++;wkSum+=capVal(c);if(c.pay&&c.pay.src==='me')wkDebt+=Number(c.pay.amt||0);});
+  DB.caps.forEach(function(c){if(c.signup)allSu++;else allNo++;allSum+=capVal(c);if(c.pay&&c.pay.src==='me')allDebt+=Number(c.pay.amt||0);});
   txt('home-user-name',DB.promoter||'مروج هيروز بَلي');txt('tl-name-disp',DB.promoter||'مروج هيروز بَلي');
   if(!$('tl-my-name').value&&DB.promoter!=='مروج هيروز بَلي')$('tl-my-name').value=DB.promoter;
-  txt('home-week-lbl',cw.label);txt('ui-week-total',hideB?'••••••':fmt(wkSum));
-  txt('ui-week-split','ساين آب (10 آلاف): '+wkSu+' • بدون (5 آلاف): '+wkNo);
+  txt('home-week-lbl',cw.label);
+  txt('ui-week-total',hideB?'••••••':fmt(wkSum));
+  txt('ui-week-split','مفعّل (10 آلاف): '+wkSu+' • غير مفعّل (5 آلاف): '+wkNo);
+  var dbEl=$('ui-week-debt');dbEl.classList.toggle('hidden',!wkDebt);dbEl.textContent='ديونك: -'+fmt(wkDebt);
   txt('ui-st-wk',wkCaps.length);txt('ui-st-ok',wkSu);txt('ui-st-no',wkNo);
+  txt('ui-st-dt',wkDebt?'-'+wkDebt.toLocaleString('en-US'):'0');
   txt('warn-badge',allNo);$('warn-badge').classList.toggle('hidden',!allNo);
   $('smart-warn-card').classList.toggle('hidden',!wkNo);
-  if(wkNo){txt('sw-loss-pill','-'+fmt(wkNo*5000));$('sw-text').innerHTML='لديك <b>'+wkNo+' كابتن</b> بدون تأكيد ساين آب هذا الأسبوع — سيُحسب لكل واحد <b>5,000 د.ع بدل 10,000 د.ع</b>!';}
+  if(wkNo){txt('sw-loss-pill','-'+fmt(wkNo*5000));$('sw-text').innerHTML='لديك <b>'+wkNo+' كابتن</b> لم يتم تأكيد تفعيل التطبيق لهم بعد التسجيل!';}
   txt('tl-all-caps',DB.caps.length+' كابتن');txt('tl-su-caps',allSu+' كابتن');txt('tl-nosu-caps',allNo+' كابتن');
-  txt('tl-veh-split',motos+' دراجة • '+tuks+' تكتك');txt('tl-grand-sum',fmt(allSum));txt('tl-lost-sum',fmt(allNo*5000));
-  drawChart(wkCaps);renderFiles(cw);renderHistory();
+  txt('tl-grand-sum',fmt(allSum));txt('tl-debt-sum',allDebt?'-'+fmt(allDebt):'0 د.ع');
+  renderFiles(cw);renderHistory();
 }
 
 function openTab(t){
@@ -514,55 +569,116 @@ function openTab(t){
   ['home','files','history','tools'].forEach(function(k){var s=$('tab-'+k),n=$('nav-'+k);if(s)s.classList.toggle('hidden',k!==t);if(n)n.classList.toggle('active',k===t);});
   renderAll();
 }
-function setHistoryFilter(f){hFlt=f;document.querySelectorAll('.h-flt').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hf')===f);});renderHistory();}
-function updateSuUI(p){var c=$(p+'-su-check').checked;$(p+'-su-wrap').classList.toggle('off',!c);$(p+'-su-warn').classList.toggle('hidden',c);var s=$(p+'-su-sub');s.className='xxs mt4 '+(c?'em':'amb');s.textContent=c?'مؤكد ✓ يُحسب لك 10,000 د.ع':'غير مؤكد ⚠️ يُحسب 5,000 د.ع فقط!';}
-function openAlerts(){
-  var nosu=DB.caps.filter(function(c){return !c.signup;});
-  $('alerts-modal-body').innerHTML=!nosu.length?'<div class="glass p12 tc stack"><i class="fa-solid fa-circle-check em" style="font-size:28px"></i><div class="xs b em">ممتاز! جميع كباتنك مؤكدين بالساين آب</div></div>':('<div class="su-warn-inline"><b>لديك '+nosu.length+' كابتن بدون ساين آب:</b> الفرق <b>'+fmt(nosu.length*5000)+'</b>.</div>'+nosu.slice(0,20).map(renderCapCard).join(''));
-  $('alerts-modal').classList.remove('hidden');
+function updateSuUI(){
+  var c=$('q-su-check').checked;
+  $('q-su-wrap').classList.toggle('off',!c);$('q-su-warn').classList.toggle('hidden',c);
+  var s=$('q-su-sub');s.className='xxs mt4 '+(c?'em':'amb');
+  s.textContent=c?'مفعّل ✓ يُحسب لك 10,000 د.ع':'غير مفعّل ⚠️ يُحسب 5,000 د.ع فقط!';
 }
-function calcBox(){var a=parseInt(nd($('calc-su').value),10)||0,b=parseInt(nd($('calc-no').value),10)||0;$('calc-res').innerHTML='الإجمالي المتوقع: <b>'+fmt((a*RATE_SU)+(b*RATE_NO))+'</b>'+(b?' <div class="xxs amb mt4">فرق ناقص '+fmt(b*5000)+'!</div>':'');}
-function tickTimer(){var n=nowBG(),d=n.getDay(),dt=(2-d+7)%7,nt=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(dt===0?7:dt),0,0,0),df=Math.max(0,nt-n);txt('tuesday-timer',Math.floor(df/86400000)+'ي '+pad(Math.floor((df%86400000)/3600000))+':'+pad(Math.floor((df%3600000)/60000))+':'+pad(Math.floor((df%60000)/1000)));var fr=(5-d+7)%7;txt('ui-friday-left',fr===0?'اليوم الجمعة — إغلاق الملف 12 ليلاً':'متبقي '+fr+' يوم لإغلاق ملف الأسبوع (الجمعة)');}
+function tickTimer(){
+  var n=nowBG(),d=n.getDay(),dt=(2-d+7)%7;
+  var nt=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(dt===0?7:dt),0,0,0);
+  var df=Math.max(0,nt-n);
+  var days=Math.floor(df/86400000);
+  var hrs=pad(Math.floor((df%86400000)/3600000));
+  var mins=pad(Math.floor((df%3600000)/60000));
+  var secs=pad(Math.floor((df%60000)/1000));
+  txt('tm-days',days===1?'يوم واحد':(days===2?'يومان':days+' أيام'));
+  txt('tm-hms',hrs+':'+mins+':'+secs);
+  var fr=(5-d+7)%7;txt('ui-friday-left',fr===0?'اليوم الجمعة — إغلاق الملف 12 ليلاً':'متبقي '+fr+' يوم لإغلاق ملف الأسبوع (الجمعة)');
+}
 
+function openPayModal(cid,type){
+  var c=DB.caps.find(function(x){return x.id===cid;});if(!c)return;
+  payCtx={cid:cid,type:type,src:'me'};
+  txt('pm-title','تأكيد: '+type);
+  txt('pm-cap-lbl','الكابتن: '+c.name+' ('+c.phone+')');
+  $('pm-amt').value=5000;
+  var isCash=(type==='نقداً');
+  $('pm-source-wrap').classList.toggle('hidden',isCash);
+  updatePayNote();
+  $('pay-modal').classList.remove('hidden');
+}
+function updatePayNote(){
+  var amt=parseInt(nd($('pm-amt').value),10)||0;
+  $('pm-src-me').className='btn btn-sm '+(payCtx.src==='me'?'btn-red':'btn-dark');
+  $('pm-src-co').className='btn btn-sm '+(payCtx.src==='co'?'btn-primary':'btn-dark');
+  if(payCtx.type==='نقداً'||payCtx.src==='me'){
+    $('pm-note').innerHTML='<b class="red">سالب (-'+fmt(amt)+'):</b> يُسجّل كدين تطلب به الشركة (من حسابك كمروج).';
+  }else{
+    $('pm-note').innerHTML='<b class="sky">من الشركة ('+fmt(amt)+'):</b> لا يُحسب سالباً ولا يُضاف كدين على الشركة.';
+  }
+}
+
+on('q-phone','input',function(){
+  var v=nd(this.value).replace(/\D/g,'').slice(0,11);this.value=v;
+  var row=$('q-carrier-row');row.classList.toggle('hidden',!v.length);
+  txt('q-ph-len',v.length+' / 11 رقم');
+  $('q-carrier-badge').innerHTML=carrierBadge(v)||'<span class="xxs muted">أدخل 077 / 078 / 075</span>';
+});
 on('btn-eye','click',function(){hideB=!hideB;var i=$('btn-eye').querySelector('i');if(i)i.className=hideB?'fa-regular fa-eye-slash':'fa-regular fa-eye';renderAll();});
-on('btn-smart-bell','click',openAlerts);
-on('btn-fix-nosu','click',function(){openTab('history');setHistoryFilter('nosu');});
-on('btn-confirm-all-su','click',function(){var cw=wkInfo(nowBG()),cnt=0;DB.caps.forEach(function(c){if(c.wk===cw.key&&!c.signup){c.signup=true;cnt++;}});if(cnt){saveDB();renderAll();notify('تم تأكيد ساين آب لـ '+cnt+' كابتن ✓');}});
-on('qa-nosu','click',function(){openTab('history');setHistoryFilter('nosu');});
-on('qa-wa','click',function(){window.open('https://wa.me/?text='+encodeURIComponent(fileText(wkInfo(nowBG()).key,false)),'_blank');});
-on('q-su-check','change',function(){updateSuUI('q');});on('m-su-check','change',function(){updateSuUI('m');});
+on('btn-smart-bell','click',function(){
+  var nosu=DB.caps.filter(function(c){return !c.signup;});
+  $('alerts-modal-body').innerHTML=!nosu.length?'<div class="glass p12 tc stack"><i class="fa-solid fa-circle-check em" style="font-size:28px"></i><div class="xs b em">جميع كباتنك تم تفعيل التطبيق لهم ✓</div></div>':('<div class="su-warn-inline">يوجد <b>'+nosu.length+' كابتن</b> غير مفعّل (فرق '+fmt(nosu.length*5000)+').</div>'+nosu.slice(0,20).map(renderCapCard).join(''));
+  $('alerts-modal').classList.remove('hidden');
+});
+on('btn-fix-nosu','click',function(){hFlt='nosu';openTab('history');});
+on('qa-nosu','click',function(){hFlt='nosu';openTab('history');});
+on('btn-confirm-all-su','click',function(){var cw=wkInfo(nowBG()),cnt=0;DB.caps.forEach(function(c){if(c.wk===cw.key&&!c.signup){c.signup=true;cnt++;}});if(cnt){saveDB();renderAll();notify('تم تأكيد تفعيل '+cnt+' كابتن ✓');}});
+on('qa-wa','click',function(){window.open('https://wa.me/?text='+encodeURIComponent(fileText(wkInfo(nowBG()).key)),'_blank');});
+on('q-su-check','change',updateSuUI);
+on('btn-voice','click',function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return notify('الإملاء الصوتي غير مدعوم هنا','warn');var r=new SR();r.lang='ar-IQ';r.onresult=function(e){if(e.results&&e.results[0])$('q-name').value=e.results[0][0].transcript;};r.start();});
 
-on('btn-voice','click',function(){
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return notify('الإملاء الصوتي غير مدعوم في هذا المتصفح','warn');
-  var r=new SR();r.lang='ar-IQ';r.interimResults=false;
-  notify('تحدث باسم الكابتن الآن...','warn');
-  r.onresult=function(e){if(e.results&&e.results[0]&&e.results[0][0]){$('q-name').value=e.results[0][0].transcript;notify('تم التقاط الاسم ✓');}};
-  r.onerror=function(){notify('تعذر التقاط الصوت','err');};
-  r.start();
+function doQuickSave(){
+  var su=$('q-su-check').checked;
+  var r=addCaptain($('q-name').value,$('q-phone').value,qVeh,su);
+  if(!r.ok)return notify(r.msg,'err');
+  $('q-name').value='';$('q-phone').value='';$('q-carrier-row').classList.add('hidden');
+  renderAll();
+  notify(su?'تم حفظ "'+r.rec.name+'" (مفعّل • 10,000 د.ع)':'تم حفظ "'+r.rec.name+'" (غير مفعّل • 5,000 د.ع)',su?'ok':'warn');
+}
+on('btn-quick-save','click',doQuickSave);
+on('btn-open-modal-add','click',function(){$('add-modal').classList.remove('hidden');});
+on('btn-files-add','click',function(){$('add-modal').classList.remove('hidden');});
+on('qa-bulk','click',function(){$('add-modal').classList.remove('hidden');});
+
+on('btn-m-bulk','click',function(){
+  var ls=String($('m-bulk-txt').value||'').split(/\r?\n/),v=$('m-bulk-veh').value,su=$('m-bulk-su').value==='1',a=0,bad=0,i;
+  for(i=0;i<ls.length;i++){
+    var line=ls[i].trim();if(!line)continue;
+    var m=line.match(/(0[7٧][0-9٠-٩]{9})/);
+    if(!m){bad++;continue;}
+    var ph=nd(m[1]),nm=line.replace(m[1],'').replace(/[-:|،]/g,' ').trim();
+    if(addCaptain(nm,ph,v,su).ok)a++;else bad++;
+  }
+  if(!a)return notify('تأكد أن كل سطر فيه الاسم + رقم هاتف 11 رقماً','err');
+  $('m-bulk-txt').value='';$('add-modal').classList.add('hidden');renderAll();
+  notify('تم حفظ '+a+' كابتن'+(bad?' (تجاهل '+bad+' سطر ناقص/مكرر)':''),bad?'warn':'ok');
 });
 
-function doQuickSave(){var su=$('q-su-check').checked,r=addCaptain($('q-name').value,'',qVeh,'',su);if(!r.ok)return notify(r.msg,'err');$('q-name').value='';renderAll();notify(su?'تم حفظ "'+r.rec.name+'" (10,000 د.ع)':'تم حفظ "'+r.rec.name+'" بدون ساين آب (5,000 د.ع)!',su?'ok':'warn');}
-on('btn-quick-save','click',doQuickSave);on('q-name','keydown',function(e){if(e.key==='Enter')doQuickSave();});
-
-function openAdd(bulk){$('m-tab-one').classList.toggle('active',!bulk);$('m-tab-bulk').classList.toggle('active',!!bulk);$('m-one-box').classList.toggle('hidden',!!bulk);$('m-bulk-box').classList.toggle('hidden',!bulk);$('add-modal').classList.remove('hidden');(bulk?$('m-bulk-txt'):$('m-name')).focus();}
-on('btn-open-modal-add','click',function(){openAdd(false);});on('btn-files-add','click',function(){openAdd(false);});
-on('qa-bulk','click',function(){openAdd(true);});on('m-tab-one','click',function(){openAdd(false);});on('m-tab-bulk','click',function(){openAdd(true);});
-
-on('btn-m-save','click',function(){var su=$('m-su-check').checked,r=addCaptain($('m-name').value,$('m-phone').value,mVeh,$('m-note').value,su);if(!r.ok)return notify(r.msg,'err');$('m-name').value='';$('m-phone').value='';$('m-note').value='';$('add-modal').classList.add('hidden');renderAll();notify('تم حفظ "'+r.rec.name+'" بنجاح',su?'ok':'warn');});
-on('btn-m-bulk','click',function(){var ls=String($('m-bulk-txt').value||'').split(/\r?\n/),v=$('m-bulk-veh').value,su=$('m-bulk-su').value==='1',a=0,sk=0,i;for(i=0;i<ls.length;i++){var nm=ls[i].trim();if(!nm)continue;if(addCaptain(nm,'',v,'دفعة',su).ok)a++;else sk++;}if(!a&&!sk)return notify('اكتب اسماً واحداً على الأقل','err');$('m-bulk-txt').value='';$('add-modal').classList.add('hidden');renderAll();notify('تم حفظ '+a+' كابتن'+(sk?' (تجاهل '+sk+' مكرر)':''),su?'ok':'warn');});
+on('pm-amt','input',updatePayNote);
+on('pm-src-me','click',function(){payCtx.src='me';updatePayNote();});
+on('pm-src-co','click',function(){payCtx.src='co';updatePayNote();});
+on('pm-confirm','click',function(){
+  var amt=parseInt(nd($('pm-amt').value),10)||0;if(amt<=0)return notify('أدخل مبلغاً صحيحاً','err');
+  for(var i=0;i<DB.caps.length;i++){if(DB.caps[i].id===payCtx.cid){DB.caps[i].pay={type:payCtx.type,amt:amt,src:(payCtx.type==='نقداً'?'me':payCtx.src)};break;}}
+  saveDB();$('pay-modal').classList.add('hidden');renderAll();
+  notify(payCtx.src==='me'?'تم تسجيل دين سالب (-'+fmt(amt)+')':'تم تسجيل الدفعة من الشركة');
+});
 
 on('btn-e-save','click',function(){
-  for(var i=0;i<DB.caps.length;i++){if(DB.caps[i].id===editId){DB.caps[i].name=String($('e-name').value||'').trim()||DB.caps[i].name;DB.caps[i].phone=nd($('e-phone').value).trim();DB.caps[i].veh=$('e-veh').value;DB.caps[i].note=String($('e-note').value||'').trim();DB.caps[i].signup=$('e-su').checked;break;}}
+  var ph=nd($('e-phone').value).replace(/\D/g,'');
+  if(ph.length!==11||ph.indexOf('07')!==0)return notify('رقم الهاتف يجب أن يكون 11 رقماً','err');
+  for(var i=0;i<DB.caps.length;i++){if(DB.caps[i].id===editId){DB.caps[i].name=String($('e-name').value||'').trim()||DB.caps[i].name;DB.caps[i].phone=ph;DB.caps[i].veh=$('e-veh').value;DB.caps[i].signup=$('e-su').checked;break;}}
   saveDB();$('edit-modal').classList.add('hidden');renderAll();notify('تم حفظ التعديلات ✓');
 });
 
-on('files-search','input',renderAll);on('hist-search','input',renderHistory);on('calc-su','input',calcBox);on('calc-no','input',calcBox);
-on('btn-save-name','click',function(){DB.promoter=String($('tl-my-name').value||'').trim()||'مروج هيروز بَلي';saveDB();renderAll();notify('تم حفظ اسمك في التقارير');});
+on('files-search','input',renderAll);on('hist-search','input',renderHistory);
+on('btn-save-name','click',function(){DB.promoter=String($('tl-my-name').value||'').trim()||'مروج هيروز بَلي';saveDB();renderAll();notify('تم حفظ الاسم');});
 on('btn-exp-csv','click',function(){exportCSV('');});
-on('btn-exp-json','click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));a.download='heroes_baly_backup_'+dStr(nowBG())+'.json';a.click();notify('تم حفظ النسخة الاحتياطية');});
+on('btn-exp-json','click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));a.download='heroes_baly_'+dStr(nowBG())+'.json';a.click();notify('تم حفظ النسخة');});
 on('btn-imp-json','click',function(){$('imp-file').click();});
-on('imp-file','change',function(){var f=this.files&&this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(e){try{var d=JSON.parse(e.target.result);if(!d||!Array.isArray(d.caps))throw 1;DB=d;saveDB();renderAll();notify('تمت الاستعادة بنجاح');}catch(er){notify('ملف غير صالح','err');}};fr.readAsText(f);this.value='';});
+on('imp-file','change',function(){var f=this.files&&this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(e){try{var d=JSON.parse(e.target.result);if(!d||!Array.isArray(d.caps))throw 1;DB=d;saveDB();renderAll();notify('تمت الاستعادة');}catch(er){notify('ملف غير صالح','err');}};fr.readAsText(f);this.value='';});
 on('btn-open-clear','click',function(){$('clear-modal').classList.remove('hidden');});
 on('btn-confirm-clear','click',function(){DB={promoter:DB.promoter||'مروج هيروز بَلي',caps:[]};saveDB();$('clear-modal').classList.add('hidden');renderAll();notify('تم تصفير المفكرة','warn');});
 
@@ -570,21 +686,7 @@ document.addEventListener('click',function(e){
   if(e.target&&e.target.classList&&e.target.classList.contains('modal')){e.target.classList.add('hidden');return;}
   var el=findUp(e.target,'data-tab');if(el){openTab(el.getAttribute('data-tab'));return;}
   el=findUp(e.target,'data-close');if(el){$(el.getAttribute('data-close')).classList.add('hidden');return;}
-  el=findUp(e.target,'data-qveh');if(el){qVeh=el.getAttribute('data-qveh');$('qv-moto').classList.toggle('active',qVeh==='دراجة');$('qv-tuk').classList.toggle('active',qVeh==='تكتك');return;}
-  el=findUp(e.target,'data-mveh');if(el){mVeh=el.getAttribute('data-mveh');$('mv-moto').classList.toggle('active',mVeh==='دراجة');$('mv-tuk').classList.toggle('active',mVeh==='تكتك');return;}
+  el=findUp(e.target,'data-qveh');if(el){qVeh=el.getAttribute('data-qveh');document.querySelectorAll('[data-qveh]').forEach(function(b){b.classList.toggle('active',b===el);});return;}
   el=findUp(e.target,'data-ff');if(el){fFlt=el.getAttribute('data-ff');document.querySelectorAll('.f-flt').forEach(function(b){b.classList.toggle('active',b===el);});renderAll();return;}
-  el=findUp(e.target,'data-hf');if(el){setHistoryFilter(el.getAttribute('data-hf'));return;}
-  el=findUp(e.target,'data-editcap');if(el){var eid=el.getAttribute('data-editcap');for(var j=0;j<DB.caps.length;j++){if(DB.caps[j].id===eid){editId=eid;$('e-name').value=DB.caps[j].name;$('e-phone').value=DB.caps[j].phone||'';$('e-veh').value=DB.caps[j].veh;$('e-note').value=DB.caps[j].note||'';$('e-su').checked=!!DB.caps[j].signup;$('edit-modal').classList.remove('hidden');break;}}return;}
-  el=findUp(e.target,'data-togsu');if(el){var id=el.getAttribute('data-togsu');for(var i=0;i<DB.caps.length;i++){if(DB.caps[i].id===id){DB.caps[i].signup=!DB.caps[i].signup;var s=DB.caps[i].signup;saveDB();renderAll();if(!$('alerts-modal').classList.contains('hidden'))openAlerts();notify(s?'تم تأكيد ساين آب (10,000 د.ع)':'تم إلغاء ساين آب (5,000 د.ع)',s?'ok':'warn');break;}}return;}
-  el=findUp(e.target,'data-delcap');if(el){var did=el.getAttribute('data-delcap');DB.caps=DB.caps.filter(function(c){return c.id!==did;});saveDB();renderAll();if(!$('alerts-modal').classList.contains('hidden'))openAlerts();notify('تم حذف الكابتن','err');return;}
-  el=findUp(e.target,'data-copywk');if(el){copyText(fileText(el.getAttribute('data-copywk'),false),'تم نسخ تقرير الملف');return;}
-  el=findUp(e.target,'data-nameswk');if(el){copyText(fileText(el.getAttribute('data-nameswk'),true),'تم نسخ قائمة الأسماء فقط');return;}
-  el=findUp(e.target,'data-wawk');if(el){window.open('https://wa.me/?text='+encodeURIComponent(fileText(el.getAttribute('data-wawk'),false)),'_blank');return;}
-  el=findUp(e.target,'data-csvwk');if(el){exportCSV(el.getAttribute('data-csvwk'));return;}
-});
-
-loadDB();updateSuUI('q');updateSuUI('m');openTab('home');tickTimer();setInterval(tickTimer,1000);
-})();
-</script>
-</body>
-</html>
+  el=findUp(e.target,'data-hf');if(el){hFlt=el.getAttribute('data-hf');document.querySelectorAll('.h-flt').forEach(function(b){b.classList.toggle('active',b===el);});renderHistory();return;}
+  el=findUp(e.target,
