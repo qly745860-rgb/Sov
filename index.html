@@ -9,21 +9,19 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <style>
 :root{
-  --bg-out:#0b1320;--bg-top:#132034;--bg-bot:#0c1524;
-  --card1:rgba(24,38,60,.94);--card2:rgba(16,27,45,.96);
-  --bd:rgba(116,158,204,.26);--bds:rgba(116,158,204,.14);
-  --bl:#335d8c;--blh:#497bb2;--sky:#9ec0e6;--tx:#eef4fb;--mu:#8ea3bc;
-  --em:#49a889;--emb:rgba(41,107,85,.28);--am:#deb05d;--amb:rgba(153,110,41,.28);
-  --rd:#de6f6f;--rdb:rgba(148,54,54,.30);--pu:#a18fd9;--pub:rgba(82,68,128,.30);
+  --bg-top:#132034;--bg-bot:#0c1524;--card1:rgba(24,38,60,.94);--card2:rgba(16,27,45,.96);
+  --bd:rgba(116,158,204,.26);--bds:rgba(116,158,204,.14);--bl:#335d8c;--blh:#497bb2;
+  --sky:#9ec0e6;--tx:#eef4fb;--mu:#8ea3bc;--em:#49a889;--emb:rgba(41,107,85,.28);
+  --am:#deb05d;--amb:rgba(153,110,41,.28);--rd:#de6f6f;--rdb:rgba(148,54,54,.30);
 }
-*{font-family:'Cairo',system-ui,sans-serif;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{font-family:'Cairo',Tahoma,Arial,sans-serif;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{touch-action:manipulation;font-family:inherit}
 html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;background:radial-gradient(circle at top,#1a2c47,#0d1626 65%,#080f1a);color:var(--tx)}
 .shell{width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .frame{width:100%;max-width:430px;height:100dvh;max-height:860px;background:linear-gradient(180deg,var(--bg-top),var(--bg-bot));border:1px solid var(--bd);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 @media(max-width:640px){.frame{max-width:100%;max-height:none;border-radius:0;border:none}}
 .hidden{display:none!important}
-.bar{flex-shrink:0;text-align:center;font-size:12px;font-weight:700;padding:9px 12px;color:#fff;z-index:50;transition:opacity .2s}
+.bar{flex-shrink:0;text-align:center;font-size:12px;font-weight:700;padding:9px 12px;color:#fff;z-index:60}
 .bar-err{background:#a33e3e}.bar-ok{background:#2a7a60}.bar-warn{background:#a3762c;color:#0b1320}
 .screen{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;padding:12px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
@@ -43,15 +41,14 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .btn-red{background:linear-gradient(135deg,#8f3838,#b34848)}
 .btn-amb{background:linear-gradient(135deg,#9f7631,#c99a49);color:#0b1320}
 .btn-sm{padding:6px 10px;font-size:11px;border-radius:10px}
-.full{width:100%}.tc{text-align:center}.muted{color:var(--mu)}.sky{color:var(--sky)}.em{color:var(--em)}.amb{color:var(--am)}.red{color:var(--rd)}.pur{color:var(--pu)}
+.full{width:100%}.tc{text-align:center}.muted{color:var(--mu)}.sky{color:var(--sky)}.em{color:var(--em)}.amb{color:var(--am)}.red{color:var(--rd)}
 .xs{font-size:11px}.xxs{font-size:10px}.sm{font-size:13px}.xl{font-size:24px}.b{font-weight:800}.p10{padding:10px}.p12{padding:12px}.mt4{margin-top:4px}
 
-.top-banner{position:relative;width:100%;height:112px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#19314f,#26466d 55%,#13243c);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
-.top-banner::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,21,36,.22),rgba(12,21,36,0) 35%,rgba(12,21,36,.72))}
+.top-banner{position:relative;width:100%;height:110px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,#19314f,#26466d 55%,#13243c);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
 .ban-brand{display:flex;align-items:center;gap:11px;position:relative;z-index:2}
-.ban-logo{width:52px;height:52px;border-radius:15px;overflow:hidden;border:1.5px solid rgba(158,192,230,.42);background:#1e3f6e;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.ban-logo{width:52px;height:52px;border-radius:15px;overflow:hidden;border:1.5px solid rgba(158,192,230,.42);background:#1e3f6e;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:20px}
 .ban-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.96)}
-.ban-hero{height:102px;width:auto;object-fit:contain;position:relative;z-index:2;opacity:.92;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.ban-hero{height:100px;width:auto;object-fit:contain;position:relative;z-index:2;opacity:.92}
 
 .balance-card{background:linear-gradient(135deg,#213e63,#2e5685 55%,#1b3352);border:1px solid rgba(158,192,230,.34);border-radius:18px;padding:15px 16px}
 .midnight-card{background:linear-gradient(135deg,rgba(39,107,84,.36),rgba(18,30,49,.95) 58%,rgba(40,78,120,.38));border:1px solid rgba(73,168,137,.44);border-radius:16px;padding:11px 12px}
@@ -60,15 +57,15 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .stat-em{background:var(--emb);border:1px solid rgba(73,168,137,.34);border-radius:13px;padding:9px 6px}
 .stat-bl{background:rgba(40,78,120,.34);border:1px solid rgba(116,158,204,.34);border-radius:13px;padding:9px 6px}
 .stat-am{background:var(--amb);border:1px solid rgba(222,176,93,.38);border-radius:13px;padding:9px 6px}
-.qa-btn{background:linear-gradient(180deg,rgba(33,55,88,.82),rgba(18,30,49,.96));border:1px solid var(--bd);border-radius:14px;padding:10px 4px;color:#dfecf9;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:800;transition:transform .12s}
+.qa-btn{background:linear-gradient(180deg,rgba(33,55,88,.82),rgba(18,30,49,.96));border:1px solid var(--bd);border-radius:14px;padding:10px 4px;color:#dfecf9;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:800}
 .qa-btn:active{transform:scale(.96)}
 .live-dot{width:8px;height:8px;border-radius:999px;background:var(--em);box-shadow:0 0 8px rgba(73,168,137,.85);flex-shrink:0}
 .chart-card{background:rgba(14,24,40,.96);border:1px solid var(--bd);border-radius:16px;padding:11px}
 .chart-canvas{width:100%;height:118px;display:block;border-radius:10px;background:#0b1320;border:1px solid var(--bds)}
 
-.veh-btn{border:1px solid var(--bd);background:rgba(14,24,40,.92);color:var(--mu);border-radius:12px;padding:9px 8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.veh-btn{border:1px solid var(--bd);background:rgba(14,24,40,.92);color:var(--mu);border-radius:12px;padding:9px 8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .veh-btn.active{background:linear-gradient(135deg,rgba(51,93,140,.45),rgba(28,47,75,.95));border-color:var(--blh);color:#fff;box-shadow:0 0 0 1px var(--blh)}
-.su-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;cursor:pointer;user-select:none;border:1px solid rgba(73,168,137,.42);background:rgba(41,107,85,.18);transition:all .15s}
+.su-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;cursor:pointer;user-select:none;border:1px solid rgba(73,168,137,.42);background:rgba(41,107,85,.18)}
 .su-toggle.off{border-color:rgba(222,176,93,.55);background:rgba(153,110,41,.20)}
 .su-toggle input{width:18px;height:18px;accent-color:var(--em);cursor:pointer}
 .su-warn-inline{background:rgba(153,110,41,.22);border:1px solid rgba(222,176,93,.48);border-radius:11px;padding:8px 10px;font-size:11px;line-height:1.6;color:#f5d595}
@@ -88,19 +85,19 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 .su-bar-warn{background:rgba(153,110,41,.24);border:1px solid rgba(222,176,93,.50);color:#f3cf85}
 
 .seg{background:#0d1727;border:1px solid var(--bds);border-radius:13px;padding:4px;display:grid;gap:4px}
-.seg button{border:none;border-radius:10px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:var(--mu);transition:all .15s}
+.seg button{border:none;border-radius:10px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:var(--mu)}
 .seg button.active{background:linear-gradient(90deg,#284e78,#3d6ea3);color:#fff}
 .nav{flex-shrink:0;background:rgba(10,17,30,.98);border-top:1px solid var(--bd);padding:8px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.nav button{background:none;border:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;cursor:pointer;padding:5px 2px;border-radius:11px;transition:all .15s}
+.nav button{background:none;border:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;cursor:pointer;padding:5px 2px;border-radius:11px}
 .nav button i{font-size:15px}.nav button.active{color:var(--sky);background:rgba(51,93,140,.24)}
-.icon-btn{width:36px;height:36px;border-radius:12px;background:rgba(22,36,58,.94);border:1px solid var(--bd);color:var(--sky);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .12s}
+.icon-btn{width:36px;height:36px;border-radius:12px;background:rgba(22,36,58,.94);border:1px solid var(--bd);color:var(--sky);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
 .icon-btn:active{transform:scale(.94)}
 .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--am);color:#0b1320;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.link-row{width:100%;text-decoration:none;color:var(--tx);background:linear-gradient(135deg,rgba(24,38,60,.94),rgba(30,49,77,.8));border:1px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;cursor:pointer}
+.link-row{width:100%;color:var(--tx);background:linear-gradient(135deg,rgba(24,38,60,.94),rgba(30,49,77,.8));border:1px solid var(--bd);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;cursor:pointer}
 .info-kv{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bds);font-size:11px}
 .info-kv:last-child{border-bottom:none;padding-bottom:0}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800}
-.pill-ok{background:var(--emb);color:var(--em)}.pill-warn{background:var(--amb);color:var(--am)}.pill-err{background:var(--rdb);color:var(--rd)}.pill-bl{background:rgba(51,93,140,.36);color:var(--sky)}
+.pill-ok{background:var(--emb);color:var(--em)}.pill-warn{background:var(--amb);color:var(--am)}.pill-bl{background:rgba(51,93,140,.36);color:var(--sky)}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(4,9,17,.84);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal-box{width:100%;max-width:360px;background:#122035;border:1px solid rgba(116,158,204,.45);border-radius:22px;overflow:hidden}
 .modal-head{padding:12px 14px;background:rgba(51,93,140,.22);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
@@ -110,7 +107,6 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 <body translate="no">
 <div class="shell"><main class="frame">
 <div id="status-bar" class="bar hidden"></div>
-<script>setTimeout(function(){if(!window.__HB_OK){var b=document.getElementById('status-bar');if(b){b.textContent='توقف الكود: تأكد من نسخ الملف كاملاً حتى </html> بدون ترجمة المتصفح';b.className='bar bar-err';}}},1500);</script>
 
 <div id="home-top-banner" class="top-banner">
   <div class="ban-brand">
@@ -118,14 +114,13 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
       <img src="https://play-lh.googleusercontent.com/Myh1Av0ezFNZr5sNwImTZiCQjaZ4ug-6l4-AaD93PnqP37jU0gHw4GxTXyeyEIobKN3zo81AaI29rGI3SJUp" alt="هيروز بَلي" onerror="this.style.display='none'"/>
     </div>
     <div>
-      <div class="b" style="font-size:19px;letter-spacing:.3px">هيروز بَلي</div>
+      <div class="b" style="font-size:19px">هيروز بَلي</div>
       <div class="xxs sky">مفكرة المروج الذكية • دراجة وتكتك</div>
     </div>
   </div>
   <img class="ban-hero" src="https://baly.iq/wp-content/uploads/2025/07/heros.png" alt="هيروز بَلي" onerror="this.style.display='none'"/>
 </div>
 
-<!-- 1. الرئيسية -->
 <section id="tab-home" class="screen">
   <div class="row">
     <div class="row">
@@ -150,17 +145,18 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     <button type="button" id="btn-eye" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.15);border:none;color:#fff"><i class="fa-regular fa-eye"></i></button>
   </div>
 
-  <!-- التحذير الذكي للساين آب -->
   <div id="smart-warn-card" class="smart-alert stack hidden" style="gap:7px">
     <div class="row">
       <span class="xs b amb"><i class="fa-solid fa-triangle-exclamation" style="margin-left:5px"></i>تحذير ذكي — تحقق من الساين آب!</span>
       <span id="sw-loss-pill" class="pill pill-warn">-0 د.ع</span>
     </div>
     <div id="sw-text" class="xs" style="line-height:1.65;color:#f5dfb0"></div>
-    <button type="button" id="btn-fix-nosu" class="btn btn-amb btn-sm full"><i class="fa-solid fa-magnifying-glass"></i>عرض الكباتن بدون ساين آب وتأكيدهم</button>
+    <div class="grid2">
+      <button type="button" id="btn-fix-nosu" class="btn btn-amb btn-sm"><i class="fa-solid fa-magnifying-glass"></i>عرض الناقصين</button>
+      <button type="button" id="btn-confirm-all-su" class="btn btn-ok btn-sm"><i class="fa-solid fa-check-double"></i>تأكيد الكل</button>
+    </div>
   </div>
 
-  <!-- عداد تصفية الثلاثاء وإغلاق الجمعة -->
   <div class="midnight-card stack" style="gap:6px">
     <div class="row">
       <span class="xs b em"><i class="fa-solid fa-calendar-check" style="margin-left:4px"></i>نزول الأرباح كل يوم ثلاثاء</span>
@@ -175,13 +171,15 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </div>
   </div>
 
-  <!-- بطاقة التسجيل السريع للكابتن -->
   <div class="glass p12 stack" style="border-color:rgba(73,168,137,.42)">
     <div class="row">
       <span class="xs b sky"><i class="fa-solid fa-bolt amb" style="margin-left:4px"></i>تقييد كابتن جديد في ملف الأسبوع</span>
       <button type="button" id="btn-open-modal-add" class="btn btn-dark btn-sm"><i class="fa-solid fa-layer-group"></i>تفاصيل / دفعة</button>
     </div>
-    <input id="q-name" type="text" class="inp" placeholder="اكتب اسم الكابتن (مثال: علي حسين)"/>
+    <div class="row">
+      <input id="q-name" type="text" class="inp" placeholder="اكتب اسم الكابتن (مثال: علي حسين)"/>
+      <button type="button" id="btn-voice" class="icon-btn" title="تسجيل بالصوت"><i class="fa-solid fa-microphone"></i></button>
+    </div>
     <div class="grid2">
       <button type="button" id="qv-moto" class="veh-btn active" data-qveh="دراجة"><i class="fa-solid fa-motorcycle sky"></i>دراجة</button>
       <button type="button" id="qv-tuk" class="veh-btn" data-qveh="تكتك"><i class="fa-solid fa-car-side amb"></i>تكتك</button>
@@ -195,7 +193,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </label>
     <div id="q-su-warn" class="su-warn-inline hidden">
       <i class="fa-solid fa-triangle-exclamation amb" style="margin-left:4px"></i>
-      <b>تحذير ذكي:</b> الكابتن بدون ساين آب (لم يفتح التطبيق أثناء التسجيل) سيُحسب لك <b>5,000 د.ع فقط بدلاً من 10,000 د.ع</b> — تأكد من فتح تطبيقه قبل الحفظ أو حدّثه لاحقاً من الملف!
+      <b>تحذير ذكي:</b> الكابتن بدون ساين آب سيُحسب لك <b>5,000 د.ع فقط بدلاً من 10,000 د.ع</b> — تأكد من فتح تطبيقه!
     </div>
     <button type="button" id="btn-quick-save" class="btn btn-ok full"><i class="fa-solid fa-floppy-disk"></i>حفظ الكابتن في ملف الأسبوع</button>
   </div>
@@ -220,34 +218,25 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
     </div>
     <canvas id="weekly-chart" class="chart-canvas" width="360" height="118"></canvas>
   </div>
-
-  <div class="glass p12 stack xs" style="gap:5px;line-height:1.65">
-    <div class="row" style="border-bottom:1px solid var(--bds);padding-bottom:6px"><span class="b sky"><i class="fa-solid fa-circle-info" style="margin-left:5px"></i>قاعدة هيروز بَلي الذكية</span><span class="b em">السبت ← الجمعة</span></div>
-    <div>• كابتن دراجة أو تكتك <b>مع ساين آب</b> (فتح التطبيق): يُحسب <b class="em">10,000 د.ع</b>.</div>
-    <div>• كابتن <b>بدون ساين آب</b>: يُحسب <b class="amb">5,000 د.ع فقط</b> — راقب التحذير الذكي دائماً!</div>
-    <div>• كل أسبوع يُحفظ تلقائياً في <b>ملف مستقل بالتاريخ</b> من السبت حتى الجمعة.</div>
-  </div>
 </section>
 
-<!-- 2. ملفات الأسابيع -->
 <section id="tab-files" class="screen hidden">
   <div class="row">
-    <div><div class="sm b"><i class="fa-solid fa-folder-tree sky" style="margin-left:6px"></i>ملفات الأسابيع (السبت ← الجمعة)</div><div class="xxs muted">كل أسبوع ملف مستقل محفوظ بالتاريخ وحالة الساين آب</div></div>
+    <div><div class="sm b"><i class="fa-solid fa-folder-tree sky" style="margin-left:6px"></i>ملفات الأسابيع (السبت ← الجمعة)</div><div class="xxs muted">كل أسبوع ملف مستقل محفوظ بالتاريخ</div></div>
     <button type="button" id="btn-files-add" class="btn btn-ok btn-sm"><i class="fa-solid fa-plus"></i>كابتن</button>
   </div>
   <input id="files-search" type="text" class="inp" placeholder="ابحث باسم الكابتن أو رقمه داخل الملفات..."/>
   <div class="seg grid3">
     <button type="button" class="f-flt active" data-ff="all">كل الملفات</button>
-    <button type="button" class="f-flt" data-ff="current">ملف الأسبوع الحالي</button>
-    <button type="button" class="f-flt" data-ff="past">الملفات السابقة</button>
+    <button type="button" class="f-flt" data-ff="current">الأسبوع الحالي</button>
+    <button type="button" class="f-flt" data-ff="past">السابقة</button>
   </div>
   <div id="files-list" class="stack"></div>
 </section>
 
-<!-- 3. السجل والبحث الذكي -->
 <section id="tab-history" class="screen hidden">
   <div class="row">
-    <div><div class="sm b"><i class="fa-solid fa-list-check sky" style="margin-left:6px"></i>سجل الكباتن الكامل</div><div class="xxs muted">تعديل حالة الساين آب، البحث، والتدقيق الفوري</div></div>
+    <div><div class="sm b"><i class="fa-solid fa-list-check sky" style="margin-left:6px"></i>سجل الكباتن الكامل</div><div class="xxs muted">تعديل البيانات وحالة الساين آب والتدقيق</div></div>
     <span id="hist-count" class="pill pill-bl">0 كابتن</span>
   </div>
   <input id="hist-search" type="text" class="inp" placeholder="ابحث بالاسم أو الهاتف أو الملاحظة..."/>
@@ -260,7 +249,6 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
   <div id="history-list" class="stack"></div>
 </section>
 
-<!-- 4. أدوات المفكرة والنسخ الاحتياطي -->
 <section id="tab-tools" class="screen hidden">
   <div class="glass p12 row">
     <div class="row">
@@ -270,32 +258,32 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
         <div class="xxs muted mt4">مفكرة عمل ميدانية مستقلة • حفظ تلقائي على جهازك</div>
       </div>
     </div>
-    <span class="pill pill-ok">جاهز للعمل</span>
+    <span class="pill pill-ok">نشط</span>
   </div>
 
   <div class="glass p12 stack">
-    <div class="xs b sky"><i class="fa-solid fa-user-pen" style="margin-left:5px"></i>اسمك في التقارير (يظهر عند النسخ للواتساب)</div>
+    <div class="xs b sky"><i class="fa-solid fa-user-pen" style="margin-left:5px"></i>اسمك في التقارير</div>
     <div class="row">
-      <input id="tl-my-name" type="text" class="inp" placeholder="اكتب اسمك كمروج (اختياري)"/>
+      <input id="tl-my-name" type="text" class="inp" placeholder="اكتب اسمك كمروج"/>
       <button type="button" id="btn-save-name" class="btn btn-primary btn-sm" style="white-space:nowrap">حفظ</button>
     </div>
   </div>
 
   <div class="glass p12">
     <div class="xs b sky" style="margin-bottom:6px"><i class="fa-solid fa-chart-pie" style="margin-left:5px"></i>ملخص مفكرتك الكامل</div>
-    <div class="info-kv"><span class="muted">إجمالي الكباتن المسجلين</span><b id="tl-all-caps" class="sky">0 كابتن</b></div>
-    <div class="info-kv"><span class="muted">مكتمل ساين آب (10,000 د.ع)</span><b id="tl-su-caps" class="em">0 كابتن</b></div>
+    <div class="info-kv"><span class="muted">إجمالي الكباتن</span><b id="tl-all-caps" class="sky">0 كابتن</b></div>
+    <div class="info-kv"><span class="muted">ساين آب (10,000 د.ع)</span><b id="tl-su-caps" class="em">0 كابتن</b></div>
     <div class="info-kv"><span class="muted">بدون ساين آب (5,000 د.ع)</span><b id="tl-nosu-caps" class="amb">0 كابتن</b></div>
     <div class="info-kv"><span class="muted">دراجات / تكتك</span><b id="tl-veh-split">0 دراجة • 0 تكتك</b></div>
-    <div class="info-kv"><span class="muted">مجموع المستحقات الكلي</span><b id="tl-grand-sum" class="em">0 د.ع</b></div>
-    <div class="info-kv"><span class="muted">مبالغ مهدورة بسبب عدم الساين آب</span><b id="tl-lost-sum" class="red">0 د.ع</b></div>
+    <div class="info-kv"><span class="muted">مجموع المستحقات</span><b id="tl-grand-sum" class="em">0 د.ع</b></div>
+    <div class="info-kv"><span class="muted">مبالغ ناقصة بسبب الساين آب</span><b id="tl-lost-sum" class="red">0 د.ع</b></div>
   </div>
 
   <div class="glass p12 stack">
     <div class="xs b sky"><i class="fa-solid fa-calculator" style="margin-left:5px"></i>حاسبة الثلاثاء الذكية</div>
     <div class="grid2">
-      <div><div class="xxs muted">عدد ساين آب (10 آلاف)</div><input id="calc-su" type="number" class="inp mt4" placeholder="مثلاً 6"/></div>
-      <div><div class="xxs muted">بدون ساين آب (5 آلاف)</div><input id="calc-no" type="number" class="inp mt4" placeholder="مثلاً 2"/></div>
+      <div><div class="xxs muted">ساين آب (10 آلاف)</div><input id="calc-su" type="number" class="inp mt4" placeholder="مثلاً 6"/></div>
+      <div><div class="xxs muted">بدون ساين (5 آلاف)</div><input id="calc-no" type="number" class="inp mt4" placeholder="مثلاً 2"/></div>
     </div>
     <div id="calc-res" class="glass p10 xs tc b em">الإجمالي المتوقع: 0 د.ع</div>
   </div>
@@ -309,7 +297,6 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
   </div>
 </section>
 
-<!-- الشريط السفلي (4 أزرار عملية بدون أدمن وبدون زر أرباح) -->
 <nav class="nav">
   <button type="button" id="nav-home" class="active" data-tab="home"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
   <button type="button" id="nav-files" data-tab="files"><i class="fa-solid fa-folder-open"></i><span>الملفات</span></button>
@@ -318,7 +305,7 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 </nav>
 </main>
 
-<!-- نافذة إضافة كابتن متقدمة أو دفعة أسماء -->
+<!-- نافذة إضافة / دفعة -->
 <div id="add-modal" class="modal hidden">
   <div class="modal-box">
     <div class="modal-head"><span class="xs b sky"><i class="fa-solid fa-user-plus" style="margin-left:5px"></i>إضافة إلى ملف الأسبوع</span><button type="button" data-close="add-modal" class="btn btn-dark btn-sm">✕</button></div>
@@ -334,23 +321,17 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
           <button type="button" id="mv-moto" class="veh-btn active" data-mveh="دراجة"><i class="fa-solid fa-motorcycle sky"></i>دراجة</button>
           <button type="button" id="mv-tuk" class="veh-btn" data-mveh="تكتك"><i class="fa-solid fa-car-side amb"></i>تكتك</button>
         </div>
-        <input id="m-note" type="text" class="inp" placeholder="ملاحظة (مثال: منطقة العشار / مسائي)"/>
+        <input id="m-note" type="text" class="inp" placeholder="ملاحظة (اختياري)"/>
         <label id="m-su-wrap" class="su-toggle">
-          <div>
-            <div class="xs b">تم فتح التطبيق (ساين آب)</div>
-            <div id="m-su-sub" class="xxs em mt4">مؤكد ✓ يُحسب 10,000 د.ع</div>
-          </div>
+          <div><div class="xs b">تم فتح التطبيق (ساين آب)</div><div id="m-su-sub" class="xxs em mt4">مؤكد ✓ يُحسب 10,000 د.ع</div></div>
           <input id="m-su-check" type="checkbox" checked/>
         </label>
-        <div id="m-su-warn" class="su-warn-inline hidden">
-          <i class="fa-solid fa-triangle-exclamation amb" style="margin-left:4px"></i>
-          بدون ساين آب سيُحسب <b>5,000 د.ع فقط</b> بدل 10,000 د.ع — تأكد من فتح تطبيق الكابتن!
-        </div>
-        <button type="button" id="btn-m-save" class="btn btn-ok full"><i class="fa-solid fa-check"></i>حفظ الكابتن في الملف</button>
+        <div id="m-su-warn" class="su-warn-inline hidden">بدون ساين آب سيُحسب <b>5,000 د.ع فقط</b> بدل 10,000 د.ع!</div>
+        <button type="button" id="btn-m-save" class="btn btn-ok full"><i class="fa-solid fa-check"></i>حفظ الكابتن</button>
       </div>
       <div id="m-bulk-box" class="stack hidden">
-        <div class="xxs muted">اكتب اسم كل كابتن في سطر مستقل (تُحفظ بتاريخ اليوم):</div>
-        <textarea id="m-bulk-txt" rows="5" class="inp" placeholder="مثال:&#10;علي حسن&#10;حسين كريم&#10;مصطفى جاسم"></textarea>
+        <div class="xxs muted">اكتب اسم كل كابتن في سطر مستقل:</div>
+        <textarea id="m-bulk-txt" rows="5" class="inp" placeholder="علي حسن&#10;حسين كريم&#10;مصطفى جاسم"></textarea>
         <div class="grid2">
           <select id="m-bulk-veh" class="inp"><option value="دراجة">الكل: دراجة</option><option value="تكتك">الكل: تكتك</option></select>
           <select id="m-bulk-su" class="inp"><option value="1">ساين آب ✓ (10 آلاف)</option><option value="0">بدون ساين (5 آلاف)</option></select>
@@ -361,7 +342,22 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
   </div>
 </div>
 
-<!-- نافذة مركز التنبيهات الذكية -->
+<!-- نافذة تعديل كابتن -->
+<div id="edit-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-head"><span class="xs b sky"><i class="fa-solid fa-pen" style="margin-left:5px"></i>تعديل بيانات الكابتن</span><button type="button" data-close="edit-modal" class="btn btn-dark btn-sm">✕</button></div>
+    <div class="modal-body stack">
+      <input id="e-name" type="text" class="inp" placeholder="اسم الكابتن"/>
+      <input id="e-phone" type="tel" class="inp" placeholder="رقم الهاتف (اختياري)"/>
+      <select id="e-veh" class="inp"><option value="دراجة">دراجة</option><option value="تكتك">تكتك</option></select>
+      <input id="e-note" type="text" class="inp" placeholder="ملاحظة"/>
+      <label class="su-toggle"><span class="xs b">تم فتح التطبيق (ساين آب)</span><input id="e-su" type="checkbox"/></label>
+      <button type="button" id="btn-e-save" class="btn btn-primary full"><i class="fa-solid fa-floppy-disk"></i>حفظ التعديلات</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة التنبيهات -->
 <div id="alerts-modal" class="modal hidden">
   <div class="modal-box">
     <div class="modal-head"><span class="xs b amb"><i class="fa-solid fa-bell" style="margin-left:5px"></i>تنبيهات هيروز بَلي الذكية</span><button type="button" data-close="alerts-modal" class="btn btn-dark btn-sm">✕</button></div>
@@ -372,9 +368,9 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 <!-- نافذة تأكيد المسح -->
 <div id="clear-modal" class="modal hidden">
   <div class="modal-box">
-    <div class="modal-head"><span class="xs b red"><i class="fa-solid fa-triangle-exclamation" style="margin-left:5px"></i>تأكيد تصفير المفكرة</span><button type="button" data-close="clear-modal" class="btn btn-dark btn-sm">✕</button></div>
+    <div class="modal-head"><span class="xs b red">تأكيد تصفير المفكرة</span><button type="button" data-close="clear-modal" class="btn btn-dark btn-sm">✕</button></div>
     <div class="modal-body stack">
-      <div class="xs" style="line-height:1.7">هل أنت متأكد من مسح جميع الملفات والكباتن المحفوظة على هذا الجهاز؟ يُنصح بأخذ نسخة احتياطية JSON أولاً.</div>
+      <div class="xs" style="line-height:1.7">هل أنت متأكد من مسح جميع الملفات والكباتن المحفوظة على هذا الجهاز؟</div>
       <div class="grid2">
         <button type="button" id="btn-confirm-clear" class="btn btn-red">نعم، امسح الكل</button>
         <button type="button" data-close="clear-modal" class="btn btn-dark">إلغاء</button>
@@ -386,198 +382,101 @@ html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;backgroun
 
 <script>
 (function(){
-var STORE_KEY='heroes_baly_v1',MEM={};
-var RATE_SU=10000,RATE_NO=5000;
+var STORE_KEY='heroes_baly_v2',MEM={},RATE_SU=10000,RATE_NO=5000;
 var DAYS_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var WEEK_ORDER=[6,0,1,2,3,4,5];
 var DAY_SHORT={6:'سبت',0:'أحد',1:'اثنين',2:'ثلاثاء',3:'أربعاء',4:'خميس',5:'جمعة'};
-var DB=null,hideB=false,qVeh='دراجة',mVeh='دراجة',fFlt='all',hFlt='all';
+var DB={promoter:'مروج هيروز بَلي',caps:[]},hideB=false,qVeh='دراجة',mVeh='دراجة',fFlt='all',hFlt='all',editId=null;
 
-var $=function(id){return document.getElementById(id);};
-var txt=function(id,v){var e=$(id);if(e)e.textContent=v;};
-var on=function(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);};
-var pad=function(n){return n<10?'0'+n:''+n;};
-var fmt=function(n){return Number(n||0).toLocaleString('en-US')+' د.ع';};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+function $(id){return document.getElementById(id);}
+function txt(id,v){var e=$(id);if(e)e.textContent=v;}
+function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);}
+function pad(n){return n<10?'0'+n:''+n;}
+function fmt(n){return Number(n||0).toLocaleString('en-US')+' د.ع';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function findUp(el,attr){var c=el;while(c&&c.nodeType===1){if(c.hasAttribute&&c.hasAttribute(attr))return c;c=c.parentElement||c.parentNode;}return null;}
 function nd(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
 function gS(k){try{return window.localStorage.getItem(k);}catch(e){return MEM[k]||null;}}
 function sS(k,v){MEM[k]=v;try{window.localStorage.setItem(k,v);}catch(e){}}
-
-function notify(m,type){
-  var b=$('status-bar');if(!b)return;
-  b.textContent=m;
-  b.className='bar '+(type==='err'?'bar-err':(type==='warn'?'bar-warn':'bar-ok'));
-  clearTimeout(b._t);b._t=setTimeout(function(){b.classList.add('hidden');},4200);
-}
+function notify(m,t){var b=$('status-bar');if(!b)return;b.textContent=m;b.className='bar '+(t==='err'?'bar-err':(t==='warn'?'bar-warn':'bar-ok'));clearTimeout(b._t);b._t=setTimeout(function(){b.classList.add('hidden');},4000);}
 function nowBG(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()*60000)+10800000);}
 function dStr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function sAr(d){return pad(d.getDate())+'/'+pad(d.getMonth()+1);}
 function fTime(iso){var d=new Date(iso);return DAYS_AR[d.getDay()]+' '+sAr(d)+' • '+pad(d.getHours())+':'+pad(d.getMinutes());}
-function wkInfo(dt){
-  var d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
-  var off=(d.getDay()+1)%7;
-  var sat=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off);
-  var tue=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+3);
-  var fri=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+6);
-  return {key:dStr(sat),sat:sat,tue:tue,fri:fri,label:sAr(sat)+' ← '+sAr(fri)};
-}
+function wkInfo(dt){var d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()),off=(d.getDay()+1)%7,sat=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off),tue=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+3),fri=new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+6);return{key:dStr(sat),sat:sat,tue:tue,fri:fri,label:sAr(sat)+' ← '+sAr(fri)};}
 function capVal(c){return c.signup?RATE_SU:RATE_NO;}
-
-function loadDB(){
-  try{
-    var r=gS(STORE_KEY);
-    DB=r?JSON.parse(r):{promoter:'مروج هيروز بَلي',caps:[]};
-    if(!DB||!Array.isArray(DB.caps))DB={promoter:'مروج هيروز بَلي',caps:[]};
-  }catch(e){DB={promoter:'مروج هيروز بَلي',caps:[]};}
-  saveDB();
-}
+function loadDB(){try{var r=gS(STORE_KEY)||gS('heroes_baly_v1');if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.caps))DB=p;}}catch(e){}saveDB();}
 function saveDB(){sS(STORE_KEY,JSON.stringify(DB));}
-
-function copyText(str,okMsg){
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(str);}
-    else{var t=document.createElement('textarea');t.value=str;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}
-    notify(okMsg);
-  }catch(e){notify(okMsg);}
-}
+function copyText(s,ok){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s);else{var t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}notify(ok);}catch(e){notify(ok);}}
 
 function addCaptain(name,phone,veh,note,signup){
-  var clean=String(name||'').trim();
-  if(clean.length<2)return {ok:false,msg:'اكتب اسم الكابتن أولاً'};
+  var clean=String(name||'').trim();if(clean.length<2)return{ok:false,msg:'اكتب اسم الكابتن أولاً'};
   var now=nowBG(),wk=wkInfo(now),i;
-  for(i=0;i<DB.caps.length;i++){
-    if(DB.caps[i].wk===wk.key&&DB.caps[i].name.trim().toLowerCase()===clean.toLowerCase()){
-      return {ok:false,msg:'الكابتن "'+clean+'" مسجل بالفعل في ملف هذا الأسبوع!'};
-    }
-  }
-  var rec={
-    id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999),
-    name:clean,phone:nd(phone).trim(),veh:veh||'دراجة',note:String(note||'').trim(),
-    signup:!!signup,wk:wk.key,di:now.getDay(),at:now.toISOString()
-  };
-  DB.caps.unshift(rec);saveDB();
-  return {ok:true,rec:rec,wk:wk};
+  for(i=0;i<DB.caps.length;i++){if(DB.caps[i].wk===wk.key&&DB.caps[i].name.trim().toLowerCase()===clean.toLowerCase())return{ok:false,msg:'الكابتن "'+clean+'" مسجل بالفعل في ملف هذا الأسبوع!'};}
+  var rec={id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999),name:clean,phone:nd(phone).trim(),veh:veh||'دراجة',note:String(note||'').trim(),signup:!!signup,wk:wk.key,di:now.getDay(),at:now.toISOString()};
+  DB.caps.unshift(rec);saveDB();return{ok:true,rec:rec,wk:wk};
 }
 
 function renderCapCard(c){
-  var vIcon=c.veh==='تكتك'?'fa-car-side amb':'fa-motorcycle sky';
-  var amt=capVal(c);
-  var h='<div class="cap-card '+(c.signup?'':'no-su')+'">';
-  h+='<div class="row">';
+  var vIc=c.veh==='تكتك'?'fa-car-side amb':'fa-motorcycle sky';
+  var h='<div class="cap-card '+(c.signup?'':'no-su')+'"><div class="row">';
   h+='<div><div class="xs b">'+esc(c.name)+(c.phone?' <span class="xxs sky" dir="ltr">('+esc(c.phone)+')</span>':'')+'</div>';
-  h+='<div class="xxs muted mt4"><i class="fa-solid '+vIcon+'" style="margin-left:4px"></i>'+esc(c.veh)+' • '+fTime(c.at)+(c.note?' • '+esc(c.note):'')+'</div></div>';
-  h+='<div class="row" style="gap:6px"><div style="text-align:left"><div class="xs b '+(c.signup?'em':'amb')+'">'+fmt(amt)+'</div><span class="pill '+(c.signup?'pill-ok':'pill-warn')+'">'+(c.signup?'ساين آب ✓':'ناقص ساين')+'</span></div>';
-  h+='<button type="button" class="icon-btn" style="width:30px;height:30px;color:var(--rd);border-color:rgba(222,111,111,.32)" data-delcap="'+c.id+'" title="حذف"><i class="fa-solid fa-trash-can" style="font-size:12px"></i></button></div></div>';
+  h+='<div class="xxs muted mt4"><i class="fa-solid '+vIc+'" style="margin-left:4px"></i>'+esc(c.veh)+' • '+fTime(c.at)+(c.note?' • '+esc(c.note):'')+'</div></div>';
+  h+='<div class="row" style="gap:5px"><div style="text-align:left"><div class="xs b '+(c.signup?'em':'amb')+'">'+fmt(capVal(c))+'</div><span class="pill '+(c.signup?'pill-ok':'pill-warn')+'">'+(c.signup?'ساين آب ✓':'ناقص ساين')+'</span></div>';
+  h+='<button type="button" class="icon-btn" style="width:29px;height:29px" data-editcap="'+c.id+'" title="تعديل"><i class="fa-solid fa-pen" style="font-size:11px"></i></button>';
+  h+='<button type="button" class="icon-btn" style="width:29px;height:29px;color:var(--rd);border-color:rgba(222,111,111,.32)" data-delcap="'+c.id+'" title="حذف"><i class="fa-solid fa-trash-can" style="font-size:11px"></i></button></div></div>';
   if(c.signup){
-    h+='<div class="su-bar su-bar-ok"><span><i class="fa-solid fa-circle-check" style="margin-left:5px"></i>ساين آب: تم فتح التطبيق ✓ (10,000 د.ع)</span>';
-    h+='<button type="button" class="btn btn-dark btn-sm" data-togsu="'+c.id+'">إلغاء</button></div>';
+    h+='<div class="su-bar su-bar-ok"><span><i class="fa-solid fa-circle-check" style="margin-left:5px"></i>ساين آب: تم فتح التطبيق ✓ (10,000 د.ع)</span><button type="button" class="btn btn-dark btn-sm" data-togsu="'+c.id+'">إلغاء</button></div>';
   }else{
-    h+='<div class="su-bar su-bar-warn"><span style="line-height:1.45"><i class="fa-solid fa-triangle-exclamation" style="margin-left:4px"></i>تحذير: بدون ساين آب يُحسب <b>5,000</b> بدل 10,000 د.ع!</span>';
-    h+='<button type="button" class="btn btn-ok btn-sm" style="white-space:nowrap" data-togsu="'+c.id+'"><i class="fa-solid fa-check"></i>تأكيد ساين آب</button></div>';
+    h+='<div class="su-bar su-bar-warn"><span style="line-height:1.45"><i class="fa-solid fa-triangle-exclamation" style="margin-left:4px"></i>بدون ساين آب يُحسب <b>5,000</b> بدل 10,000 د.ع!</span><button type="button" class="btn btn-ok btn-sm" style="white-space:nowrap" data-togsu="'+c.id+'"><i class="fa-solid fa-check"></i>تأكيد</button></div>';
   }
-  h+='</div>';
-  return h;
+  return h+'</div>';
 }
 
-function drawChart(weekCaps){
+function drawChart(wc){
   var cv=$('weekly-chart');if(!cv||!cv.getContext)return;
-  var ctx=cv.getContext('2d'),w=cv.width,h=cv.height,counts=[],i,j,maxV=4,colW=(w-24)/7;
+  var ctx=cv.getContext('2d'),w=cv.width,h=cv.height,cn=[],i,j,mx=4,cw=(w-24)/7;
   ctx.clearRect(0,0,w,h);
+  for(i=0;i<7;i++){var c=0;for(j=0;j<wc.length;j++){if(wc[j].di===WEEK_ORDER[i])c++;}cn.push(c);if(c>mx)mx=c;}
   for(i=0;i<7;i++){
-    var cnt=0;for(j=0;j<weekCaps.length;j++){if(weekCaps[j].di===WEEK_ORDER[i])cnt++;}
-    counts.push(cnt);if(cnt>maxV)maxV=cnt;
-  }
-  for(i=0;i<7;i++){
-    var dIdx=WEEK_ORDER[i],val=counts[i],barH=Math.max(6,Math.round((val/maxV)*(h-44)));
-    var x=12+i*colW+colW*0.18,bw=colW*0.64,y=h-24-barH;
-    ctx.fillStyle=dIdx===2?'#49a889':(val>0?'#497bb2':'#1b2e48');
-    ctx.fillRect(x,y,bw,barH);
-    ctx.fillStyle='#eef4fb';ctx.font='bold 11px Cairo,Arial';ctx.textAlign='center';
-    ctx.fillText(String(val),x+bw/2,y-5);
-    ctx.fillStyle=dIdx===2?'#49a889':'#8ea3bc';ctx.font='bold 10px Cairo,Arial';
-    ctx.fillText(DAY_SHORT[dIdx],x+bw/2,h-8);
+    var d=WEEK_ORDER[i],v=cn[i],bh=Math.max(6,Math.round((v/mx)*(h-44))),x=12+i*cw+colW(cw),bw=cw*0.64,y=h-24-bh;
+    ctx.fillStyle=d===2?'#49a889':(v>0?'#497bb2':'#1b2e48');ctx.fillRect(x,y,bw,bh);
+    ctx.fillStyle='#eef4fb';ctx.font='bold 11px Cairo,Arial';ctx.textAlign='center';ctx.fillText(String(v),x+bw/2,y-5);
+    ctx.fillStyle=d===2?'#49a889':'#8ea3bc';ctx.font='bold 10px Cairo,Arial';ctx.fillText(DAY_SHORT[d],x+bw/2,h-8);
   }
 }
+function colW(cw){return cw*0.18;}
 
-function fileText(wkKey){
+function fileText(wkKey,namesOnly){
   var list=DB.caps.filter(function(c){return c.wk===wkKey;});
-  var su=0,no=0,sum=0;
-  list.forEach(function(c){if(c.signup)su++;else no++;sum+=capVal(c);});
-  var ls=[
-    '📁 ملف أسبوع هيروز بَلي ('+wkKey+')',
-    '👤 المروج: '+(DB.promoter||'مروج هيروز بَلي'),
-    '📊 الإجمالي: '+list.length+' كابتن | ساين آب ✓: '+su+' | بدون ساين: '+no,
-    '💰 المستحق المتوقع (الثلاثاء): '+fmt(sum),
-    '──────────────'
-  ];
-  list.forEach(function(c,i){
-    ls.push((i+1)+'. '+c.name+' ['+c.veh+'] — '+(c.signup?'ساين آب ✓ (10 آلاف)':'بدون ساين ⚠️ (5 آلاف)')+' • '+fTime(c.at));
-  });
+  if(namesOnly)return list.map(function(c,i){return(i+1)+'. '+c.name+' ('+c.veh+')';}).join('\n');
+  var su=0,no=0,sum=0;list.forEach(function(c){if(c.signup)su++;else no++;sum+=capVal(c);});
+  var ls=['📁 ملف هيروز بَلي ('+wkKey+')','👤 المروج: '+(DB.promoter||'مروج هيروز بَلي'),'📊 العدد: '+list.length+' | ساين آب ✓: '+su+' | بدون: '+no,'💰 المستحق: '+fmt(sum),'──────────'];
+  list.forEach(function(c,i){ls.push((i+1)+'. '+c.name+' ['+c.veh+'] — '+(c.signup?'ساين آب ✓ (10 آلاف)':'بدون ساين ⚠️ (5 آلاف)')+' • '+fTime(c.at));});
   return ls.join('\n');
 }
 
 function exportCSV(wkKey){
   var rows=wkKey?DB.caps.filter(function(c){return c.wk===wkKey;}):DB.caps;
-  var ls=['\uFEFFاسم الكابتن,الهاتف,المركبة,حالة الساين آب,المستحق (د.ع),ملف الأسبوع,التاريخ والوقت,الملاحظة'];
-  rows.forEach(function(c){
-    ls.push([c.name,c.phone||'-',c.veh,c.signup?'تم الساين آب':'بدون ساين آب',capVal(c),c.wk,fTime(c.at),c.note||'-'].map(function(v){
-      return '"'+String(v).replace(/"/g,'""')+'"';
-    }).join(','));
-  });
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([ls.join('\n')],{type:'text/csv;charset=utf-8'}));
-  a.download='heroes_baly_'+(wkKey||dStr(nowBG()))+'.csv';
-  a.click();
-  notify('تم تنزيل ملف Excel (CSV) بنجاح');
+  var ls=['\uFEFFاسم الكابتن,الهاتف,المركبة,حالة الساين آب,المستحق,ملف الأسبوع,التاريخ,الملاحظة'];
+  rows.forEach(function(c){ls.push([c.name,c.phone||'-',c.veh,c.signup?'تم الساين آب':'بدون ساين آب',capVal(c),c.wk,fTime(c.at),c.note||'-'].map(function(v){return'"'+String(v).replace(/"/g,'""')+'"';}).join(','));});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ls.join('\n')],{type:'text/csv;charset=utf-8'}));a.download='heroes_baly_'+(wkKey||dStr(nowBG()))+'.csv';a.click();
+  notify('تم تنزيل ملف Excel (CSV)');
 }
 
 function renderFiles(cw){
   var q=String($('files-search').value||'').trim().toLowerCase(),grp={},i,j,m;
   grp[cw.key]={info:cw,caps:[]};
-  for(i=0;i<DB.caps.length;i++){
-    var c=DB.caps[i];
-    if(!grp[c.wk]){var p=c.wk.split('-');grp[c.wk]={info:wkInfo(new Date(+p[0],+p[1]-1,+p[2])),caps:[]};}
-    grp[c.wk].caps.push(c);
-  }
-  var keys=Object.keys(grp).sort().reverse(),todayIdx=nowBG().getDay(),out='';
+  for(i=0;i<DB.caps.length;i++){var c=DB.caps[i];if(!grp[c.wk]){var p=c.wk.split('-');grp[c.wk]={info:wkInfo(new Date(+p[0],+p[1]-1,+p[2])),caps:[]};}grp[c.wk].caps.push(c);}
+  var keys=Object.keys(grp).sort().reverse(),td=nowBG().getDay(),out='';
   txt('ui-files-count',keys.length);
   for(i=0;i<keys.length;i++){
-    var k=keys[i],isC=(k===cw.key);
-    if(fFlt==='current'&&!isC)continue;
-    if(fFlt==='past'&&isC)continue;
+    var k=keys[i],isC=(k===cw.key);if(fFlt==='current'&&!isC)continue;if(fFlt==='past'&&isC)continue;
     var g=grp[k],flt=[],su=0,no=0,sum=0;
-    for(j=0;j<g.caps.length;j++){
-      var x=g.caps[j];
-      if(x.signup)su++;else no++;
-      sum+=capVal(x);
-      if(!q||(x.name+' '+(x.phone||'')+' '+x.veh+' '+(x.note||'')).toLowerCase().indexOf(q)>=0)flt.push(x);
-    }
+    for(j=0;j<g.caps.length;j++){var x=g.caps[j];if(x.signup)su++;else no++;sum+=capVal(x);if(!q||(x.name+' '+(x.phone||'')+' '+x.veh+' '+(x.note||'')).toLowerCase().indexOf(q)>=0)flt.push(x);}
     if(q&&!flt.length)continue;
-    var dh='';
-    for(j=0;j<7;j++){
-      var d=WEEK_ORDER[j],dc=0;
-      for(m=0;m<g.caps.length;m++){if(g.caps[m].di===d)dc++;}
-      dh+='<div class="day-chip '+(dc?'has':'')+' '+(d===2?'tue':'')+' '+(isC&&d===todayIdx?'today':'')+'">'+DAY_SHORT[d]+'<div class="xxs">'+(dc||'-')+'</div></div>';
-    }
-    var ch=flt.map(renderCapCard).join('')||'<div class="tc xxs muted p10">الملف فارغ حالياً — أضف أول كابتن دراجة أو تكتك!</div>';
-    out+='<div class="file-card '+(isC?'file-active':'')+'">';
-    out+='<div class="row"><div><div class="xs b '+(isC?'em':'sky')+'"><i class="fa-solid fa-folder-open" style="margin-left:5px"></i>'+(isC?'ملف الأسبوع الحالي':'ملف أسبوع مؤرشف')+'</div>';
-    out+='<div class="xxs muted" dir="ltr" style="text-align:right">'+g.info.label+' (السبت ← الجمعة)</div></div>';
-    out+='<span class="pill '+(isC?'pill-ok':'pill-bl')+'">'+(isC?'ملف مفتوح':'مؤرشف')+'</span></div>';
-    out+='<div class="days-strip">'+dh+'</div>';
-    out+='<div class="grid3 tc"><div class="stat-bl"><div class="xxs muted">الكباتن</div><div class="xs b sky">'+g.caps.length+'</div></div>';
-    out+='<div class="stat-em"><div class="xxs muted">المستحق</div><div class="xxs b em">'+fmt(sum)+'</div></div>';
-    out+='<div class="'+(no?'stat-am':'stat-em')+'"><div class="xxs muted">بدون ساين</div><div class="xs b '+(no?'amb':'em')+'">'+no+'</div></div></div>';
-    if(no){
-      out+='<div class="su-warn-inline"><i class="fa-solid fa-triangle-exclamation amb" style="margin-left:4px"></i>يوجد <b>'+no+' كابتن</b> بدون ساين آب في هذا الملف (خسارة محتملة <b>'+fmt(no*5000)+'</b>).</div>';
-    }
-    out+='<div class="stack" style="gap:7px">'+ch+'</div>';
-    out+='<div class="grid3">';
-    out+='<button type="button" class="btn btn-dark btn-sm" data-copywk="'+k+'"><i class="fa-solid fa-copy"></i>نسخ</button>';
-    out+='<button type="button" class="btn btn-ok btn-sm" data-wawk="'+k+'"><i class="fa-brands fa-whatsapp"></i>واتساب</button>';
-    out+='<button type="button" class="btn btn-primary btn-sm" data-csvwk="'+k+'"><i class="fa-solid fa-file-excel"></i>Excel</button>';
-    out+='</div></div>';
+    var dh='';for(j=0;j<7;j++){var d=WEEK_ORDER[j],dc=0;for(m=0;m<g.caps.length;m++){if(g.caps[m].di===d)dc++;}dh+='<div class="day-chip '+(dc?'has':'')+' '+(d===2?'tue':'')+' '+(isC&&d===td?'today':'')+'">'+DAY_SHORT[d]+'<div class="xxs">'+(dc||'-')+'</div></div>';}
+    out+='<div class="file-card '+(isC?'file-active':'')+'"><div class="row"><div><div class="xs b '+(isC?'em':'sky')+'"><i class="fa-solid fa-folder-open" style="margin-left:5px"></i>'+(isC?'ملف الأسبوع الحالي':'ملف أسبوع مؤرشف')+'</div><div class="xxs muted" dir="ltr" style="text-align:right">'+g.info.label+' (السبت ← الجمعة)</div></div><span class="pill '+(isC?'pill-ok':'pill-bl')+'">'+(isC?'مفتوح':'مؤرشف')+'</span></div><div class="days-strip">'+dh+'</div><div class="grid3 tc"><div class="stat-bl"><div class="xxs muted">الكباتن</div><div class="xs b sky">'+g.caps.length+'</div></div><div class="stat-em"><div class="xxs muted">المستحق</div><div class="xxs b em">'+fmt(sum)+'</div></div><div class="'+(no?'stat-am':'stat-em')+'"><div class="xxs muted">بدون ساين</div><div class="xs b '+(no?'amb':'em')+'">'+no+'</div></div></div>'+(no?'<div class="su-warn-inline">يوجد <b>'+no+' كابتن</b> بدون ساين آب في هذا الملف (فرق <b>'+fmt(no*5000)+'</b>).</div>':'')+'<div class="stack" style="gap:7px">'+(flt.map(renderCapCard).join('')||'<div class="tc xxs muted p10">الملف فارغ حالياً — أضف أول كابتن!</div>')+'</div><div class="grid4"><button type="button" class="btn btn-dark btn-sm" data-copywk="'+k+'">نسخ</button><button type="button" class="btn btn-dark btn-sm" data-nameswk="'+k+'">الأسماء</button><button type="button" class="btn btn-ok btn-sm" data-wawk="'+k+'">واتساب</button><button type="button" class="btn btn-primary btn-sm" data-csvwk="'+k+'">Excel</button></div></div>';
   }
   $('files-list').innerHTML=out||'<div class="glass p12 tc xs muted">لا توجد ملفات مطابقة</div>';
 }
@@ -585,9 +484,7 @@ function renderFiles(cw){
 function renderHistory(){
   var q=String($('hist-search').value||'').trim().toLowerCase();
   var list=DB.caps.filter(function(c){
-    if(hFlt==='nosu'&&c.signup)return false;
-    if(hFlt==='su'&&!c.signup)return false;
-    if(hFlt==='tuk'&&c.veh!=='تكتك')return false;
+    if(hFlt==='nosu'&&c.signup)return false;if(hFlt==='su'&&!c.signup)return false;if(hFlt==='tuk'&&c.veh!=='تكتك')return false;
     return !q||(c.name+' '+(c.phone||'')+' '+(c.note||'')+' '+c.veh).toLowerCase().indexOf(q)>=0;
   });
   txt('hist-count',list.length+' كابتن');
@@ -595,218 +492,99 @@ function renderHistory(){
 }
 
 function renderAll(){
-  var cw=wkInfo(nowBG());
-  var wkCaps=DB.caps.filter(function(c){return c.wk===cw.key;});
+  var cw=wkInfo(nowBG()),wkCaps=DB.caps.filter(function(c){return c.wk===cw.key;});
   var wkSu=0,wkNo=0,wkSum=0,allSu=0,allNo=0,allSum=0,motos=0,tuks=0;
   wkCaps.forEach(function(c){if(c.signup)wkSu++;else wkNo++;wkSum+=capVal(c);});
   DB.caps.forEach(function(c){if(c.signup)allSu++;else allNo++;allSum+=capVal(c);if(c.veh==='تكتك')tuks++;else motos++;});
-
-  txt('home-user-name',DB.promoter||'مروج هيروز بَلي');
-  txt('tl-name-disp',DB.promoter||'مروج هيروز بَلي');
+  txt('home-user-name',DB.promoter||'مروج هيروز بَلي');txt('tl-name-disp',DB.promoter||'مروج هيروز بَلي');
   if(!$('tl-my-name').value&&DB.promoter!=='مروج هيروز بَلي')$('tl-my-name').value=DB.promoter;
-  txt('home-week-lbl',cw.label);
-  txt('ui-week-total',hideB?'••••••':fmt(wkSum));
+  txt('home-week-lbl',cw.label);txt('ui-week-total',hideB?'••••••':fmt(wkSum));
   txt('ui-week-split','ساين آب (10 آلاف): '+wkSu+' • بدون (5 آلاف): '+wkNo);
   txt('ui-st-wk',wkCaps.length);txt('ui-st-ok',wkSu);txt('ui-st-no',wkNo);
-
-  var badge=$('warn-badge'),swCard=$('smart-warn-card');
-  txt('warn-badge',allNo);
-  badge.classList.toggle('hidden',!allNo);
-  swCard.classList.toggle('hidden',!wkNo);
-  if(wkNo){
-    txt('sw-loss-pill','-'+fmt(wkNo*5000));
-    $('sw-text').innerHTML='لديك <b>'+wkNo+' كابتن</b> في ملف هذا الأسبوع لم يتم تأكيد فتح التطبيق (ساين آب) لهم! سيُحسب لكل واحد <b>5,000 د.ع بدل 10,000 د.ع</b> يوم الثلاثاء ما لم تتأكد من فتح التطبيق الآن.';
-  }
-
-  txt('tl-all-caps',DB.caps.length+' كابتن');
-  txt('tl-su-caps',allSu+' كابتن');
-  txt('tl-nosu-caps',allNo+' كابتن');
-  txt('tl-veh-split',motos+' دراجة • '+tuks+' تكتك');
-  txt('tl-grand-sum',fmt(allSum));
-  txt('tl-lost-sum',fmt(allNo*5000));
-
-  drawChart(wkCaps);
-  renderFiles(cw);
-  renderHistory();
+  txt('warn-badge',allNo);$('warn-badge').classList.toggle('hidden',!allNo);
+  $('smart-warn-card').classList.toggle('hidden',!wkNo);
+  if(wkNo){txt('sw-loss-pill','-'+fmt(wkNo*5000));$('sw-text').innerHTML='لديك <b>'+wkNo+' كابتن</b> بدون تأكيد ساين آب هذا الأسبوع — سيُحسب لكل واحد <b>5,000 د.ع بدل 10,000 د.ع</b>!';}
+  txt('tl-all-caps',DB.caps.length+' كابتن');txt('tl-su-caps',allSu+' كابتن');txt('tl-nosu-caps',allNo+' كابتن');
+  txt('tl-veh-split',motos+' دراجة • '+tuks+' تكتك');txt('tl-grand-sum',fmt(allSum));txt('tl-lost-sum',fmt(allNo*5000));
+  drawChart(wkCaps);renderFiles(cw);renderHistory();
 }
 
 function openTab(t){
   $('home-top-banner').classList.toggle('hidden',t!=='home');
-  ['home','files','history','tools'].forEach(function(k){
-    var s=$('tab-'+k),n=$('nav-'+k);
-    if(s)s.classList.toggle('hidden',k!==t);
-    if(n)n.classList.toggle('active',k===t);
-  });
+  ['home','files','history','tools'].forEach(function(k){var s=$('tab-'+k),n=$('nav-'+k);if(s)s.classList.toggle('hidden',k!==t);if(n)n.classList.toggle('active',k===t);});
   renderAll();
 }
-
-function setHistoryFilter(f){
-  hFlt=f;
-  document.querySelectorAll('.h-flt').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hf')===f);});
-  renderHistory();
-}
-
-function updateSuUI(prefix){
-  var chk=$(prefix+'-su-check').checked;
-  $(prefix+'-su-wrap').classList.toggle('off',!chk);
-  $(prefix+'-su-warn').classList.toggle('hidden',chk);
-  var sub=$(prefix+'-su-sub');
-  sub.className='xxs mt4 '+(chk?'em':'amb');
-  sub.textContent=chk?'مؤكد ✓ يُحسب لك 10,000 د.ع':'غير مؤكد ⚠️ يُحسب 5,000 د.ع فقط!';
-}
-
+function setHistoryFilter(f){hFlt=f;document.querySelectorAll('.h-flt').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-hf')===f);});renderHistory();}
+function updateSuUI(p){var c=$(p+'-su-check').checked;$(p+'-su-wrap').classList.toggle('off',!c);$(p+'-su-warn').classList.toggle('hidden',c);var s=$(p+'-su-sub');s.className='xxs mt4 '+(c?'em':'amb');s.textContent=c?'مؤكد ✓ يُحسب لك 10,000 د.ع':'غير مؤكد ⚠️ يُحسب 5,000 د.ع فقط!';}
 function openAlerts(){
   var nosu=DB.caps.filter(function(c){return !c.signup;});
-  var html='';
-  if(!nosu.length){
-    html='<div class="glass p12 tc stack"><i class="fa-solid fa-circle-check em" style="font-size:28px"></i><div class="xs b em">ممتاز! جميع كباتنك مؤكدين بالساين آب</div><div class="xxs muted">كل كابتن مسجل لديك محسوب بـ 10,000 د.ع كاملة.</div></div>';
-  }else{
-    html+='<div class="su-warn-inline"><b>لديك '+nosu.length+' كابتن بدون ساين آب:</b> تأكد من فتح تطبيق بَلي لهم لرفع ربح كل كابتن من 5,000 إلى 10,000 د.ع (إجمالي فرق <b>'+fmt(nosu.length*5000)+'</b>).</div>';
-    html+=nosu.slice(0,20).map(renderCapCard).join('');
-  }
-  $('alerts-modal-body').innerHTML=html;
+  $('alerts-modal-body').innerHTML=!nosu.length?'<div class="glass p12 tc stack"><i class="fa-solid fa-circle-check em" style="font-size:28px"></i><div class="xs b em">ممتاز! جميع كباتنك مؤكدين بالساين آب</div></div>':('<div class="su-warn-inline"><b>لديك '+nosu.length+' كابتن بدون ساين آب:</b> الفرق <b>'+fmt(nosu.length*5000)+'</b>.</div>'+nosu.slice(0,20).map(renderCapCard).join(''));
   $('alerts-modal').classList.remove('hidden');
 }
+function calcBox(){var a=parseInt(nd($('calc-su').value),10)||0,b=parseInt(nd($('calc-no').value),10)||0;$('calc-res').innerHTML='الإجمالي المتوقع: <b>'+fmt((a*RATE_SU)+(b*RATE_NO))+'</b>'+(b?' <div class="xxs amb mt4">فرق ناقص '+fmt(b*5000)+'!</div>':'');}
+function tickTimer(){var n=nowBG(),d=n.getDay(),dt=(2-d+7)%7,nt=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(dt===0?7:dt),0,0,0),df=Math.max(0,nt-n);txt('tuesday-timer',Math.floor(df/86400000)+'ي '+pad(Math.floor((df%86400000)/3600000))+':'+pad(Math.floor((df%3600000)/60000))+':'+pad(Math.floor((df%60000)/1000)));var fr=(5-d+7)%7;txt('ui-friday-left',fr===0?'اليوم الجمعة — إغلاق الملف 12 ليلاً':'متبقي '+fr+' يوم لإغلاق ملف الأسبوع (الجمعة)');}
 
-function calcBox(){
-  var a=parseInt(nd($('calc-su').value),10)||0;
-  var b=parseInt(nd($('calc-no').value),10)||0;
-  var tot=(a*RATE_SU)+(b*RATE_NO);
-  $('calc-res').innerHTML='الإجمالي المتوقع: <b>'+fmt(tot)+'</b>'+(b?' <div class="xxs amb mt4">تخسر '+fmt(b*5000)+' بسبب '+b+' كابتن بدون ساين آب!</div>':'');
-}
-
-function tickTimer(){
-  var now=nowBG(),d=now.getDay(),dt=(2-d+7)%7;
-  var nt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(dt===0?7:dt),0,0,0);
-  var df=Math.max(0,nt-now);
-  txt('tuesday-timer',Math.floor(df/86400000)+'ي '+pad(Math.floor((df%86400000)/3600000))+':'+pad(Math.floor((df%3600000)/60000))+':'+pad(Math.floor((df%60000)/1000)));
-  var dfri=(5-d+7)%7;
-  txt('ui-friday-left',dfri===0?'اليوم الجمعة — إغلاق الملف 12 ليلاً وملف جديد غداً السبت':'متبقي '+dfri+' يوم لإغلاق ملف الأسبوع (الجمعة)');
-}
-
-on('btn-eye','click',function(){hideB=!hideB;var ic=$('btn-eye').querySelector('i');if(ic)ic.className=hideB?'fa-regular fa-eye-slash':'fa-regular fa-eye';renderAll();});
+on('btn-eye','click',function(){hideB=!hideB;var i=$('btn-eye').querySelector('i');if(i)i.className=hideB?'fa-regular fa-eye-slash':'fa-regular fa-eye';renderAll();});
 on('btn-smart-bell','click',openAlerts);
 on('btn-fix-nosu','click',function(){openTab('history');setHistoryFilter('nosu');});
+on('btn-confirm-all-su','click',function(){var cw=wkInfo(nowBG()),cnt=0;DB.caps.forEach(function(c){if(c.wk===cw.key&&!c.signup){c.signup=true;cnt++;}});if(cnt){saveDB();renderAll();notify('تم تأكيد ساين آب لـ '+cnt+' كابتن ✓');}});
 on('qa-nosu','click',function(){openTab('history');setHistoryFilter('nosu');});
-on('qa-wa','click',function(){var cw=wkInfo(nowBG());window.open('https://wa.me/?text='+encodeURIComponent(fileText(cw.key)),'_blank');});
-on('q-su-check','change',function(){updateSuUI('q');});
-on('m-su-check','change',function(){updateSuUI('m');});
+on('qa-wa','click',function(){window.open('https://wa.me/?text='+encodeURIComponent(fileText(wkInfo(nowBG()).key,false)),'_blank');});
+on('q-su-check','change',function(){updateSuUI('q');});on('m-su-check','change',function(){updateSuUI('m');});
 
-function doQuickSave(){
-  var su=$('q-su-check').checked;
-  var res=addCaptain($('q-name').value,'',qVeh,'',su);
-  if(!res.ok)return notify(res.msg,'err');
-  $('q-name').value='';
-  renderAll();
-  notify(su?'تم حفظ "'+res.rec.name+'" (ساين آب ✓ • 10,000 د.ع)':'تم حفظ "'+res.rec.name+'" — تنبيه: بدون ساين آب يُحسب 5,000 فقط!',su?'ok':'warn');
-}
-on('btn-quick-save','click',doQuickSave);
-on('q-name','keydown',function(e){if(e.key==='Enter')doQuickSave();});
-
-function openAddModal(bulk){
-  $('m-tab-one').classList.toggle('active',!bulk);
-  $('m-tab-bulk').classList.toggle('active',!!bulk);
-  $('m-one-box').classList.toggle('hidden',!!bulk);
-  $('m-bulk-box').classList.toggle('hidden',!bulk);
-  $('add-modal').classList.remove('hidden');
-  (bulk?$('m-bulk-txt'):$('m-name')).focus();
-}
-on('btn-open-modal-add','click',function(){openAddModal(false);});
-on('btn-files-add','click',function(){openAddModal(false);});
-on('qa-bulk','click',function(){openAddModal(true);});
-on('m-tab-one','click',function(){openAddModal(false);});
-on('m-tab-bulk','click',function(){openAddModal(true);});
-
-on('btn-m-save','click',function(){
-  var su=$('m-su-check').checked;
-  var res=addCaptain($('m-name').value,$('m-phone').value,mVeh,$('m-note').value,su);
-  if(!res.ok)return notify(res.msg,'err');
-  $('m-name').value='';$('m-phone').value='';$('m-note').value='';
-  $('add-modal').classList.add('hidden');
-  renderAll();
-  notify(su?'تم حفظ "'+res.rec.name+'" في الملف (10,000 د.ع)':'تم حفظ "'+res.rec.name+'" بدون ساين آب (5,000 د.ع)',su?'ok':'warn');
+on('btn-voice','click',function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return notify('الإملاء الصوتي غير مدعوم في هذا المتصفح','warn');
+  var r=new SR();r.lang='ar-IQ';r.interimResults=false;
+  notify('تحدث باسم الكابتن الآن...','warn');
+  r.onresult=function(e){if(e.results&&e.results[0]&&e.results[0][0]){$('q-name').value=e.results[0][0].transcript;notify('تم التقاط الاسم ✓');}};
+  r.onerror=function(){notify('تعذر التقاط الصوت','err');};
+  r.start();
 });
 
-on('btn-m-bulk','click',function(){
-  var lines=String($('m-bulk-txt').value||'').split(/\r?\n/),v=$('m-bulk-veh').value,su=$('m-bulk-su').value==='1',a=0,sk=0,i;
-  for(i=0;i<lines.length;i++){
-    var nm=lines[i].trim();if(!nm)continue;
-    if(addCaptain(nm,'',v,'دفعة',su).ok)a++;else sk++;
-  }
-  if(!a&&!sk)return notify('اكتب اسماً واحداً على الأقل','err');
-  $('m-bulk-txt').value='';$('add-modal').classList.add('hidden');renderAll();
-  notify('تم حفظ '+a+' كابتن'+(sk?' (تجاهل '+sk+' مكرر)':''),su?'ok':'warn');
+function doQuickSave(){var su=$('q-su-check').checked,r=addCaptain($('q-name').value,'',qVeh,'',su);if(!r.ok)return notify(r.msg,'err');$('q-name').value='';renderAll();notify(su?'تم حفظ "'+r.rec.name+'" (10,000 د.ع)':'تم حفظ "'+r.rec.name+'" بدون ساين آب (5,000 د.ع)!',su?'ok':'warn');}
+on('btn-quick-save','click',doQuickSave);on('q-name','keydown',function(e){if(e.key==='Enter')doQuickSave();});
+
+function openAdd(bulk){$('m-tab-one').classList.toggle('active',!bulk);$('m-tab-bulk').classList.toggle('active',!!bulk);$('m-one-box').classList.toggle('hidden',!!bulk);$('m-bulk-box').classList.toggle('hidden',!bulk);$('add-modal').classList.remove('hidden');(bulk?$('m-bulk-txt'):$('m-name')).focus();}
+on('btn-open-modal-add','click',function(){openAdd(false);});on('btn-files-add','click',function(){openAdd(false);});
+on('qa-bulk','click',function(){openAdd(true);});on('m-tab-one','click',function(){openAdd(false);});on('m-tab-bulk','click',function(){openAdd(true);});
+
+on('btn-m-save','click',function(){var su=$('m-su-check').checked,r=addCaptain($('m-name').value,$('m-phone').value,mVeh,$('m-note').value,su);if(!r.ok)return notify(r.msg,'err');$('m-name').value='';$('m-phone').value='';$('m-note').value='';$('add-modal').classList.add('hidden');renderAll();notify('تم حفظ "'+r.rec.name+'" بنجاح',su?'ok':'warn');});
+on('btn-m-bulk','click',function(){var ls=String($('m-bulk-txt').value||'').split(/\r?\n/),v=$('m-bulk-veh').value,su=$('m-bulk-su').value==='1',a=0,sk=0,i;for(i=0;i<ls.length;i++){var nm=ls[i].trim();if(!nm)continue;if(addCaptain(nm,'',v,'دفعة',su).ok)a++;else sk++;}if(!a&&!sk)return notify('اكتب اسماً واحداً على الأقل','err');$('m-bulk-txt').value='';$('add-modal').classList.add('hidden');renderAll();notify('تم حفظ '+a+' كابتن'+(sk?' (تجاهل '+sk+' مكرر)':''),su?'ok':'warn');});
+
+on('btn-e-save','click',function(){
+  for(var i=0;i<DB.caps.length;i++){if(DB.caps[i].id===editId){DB.caps[i].name=String($('e-name').value||'').trim()||DB.caps[i].name;DB.caps[i].phone=nd($('e-phone').value).trim();DB.caps[i].veh=$('e-veh').value;DB.caps[i].note=String($('e-note').value||'').trim();DB.caps[i].signup=$('e-su').checked;break;}}
+  saveDB();$('edit-modal').classList.add('hidden');renderAll();notify('تم حفظ التعديلات ✓');
 });
 
-on('files-search','input',renderAll);
-on('hist-search','input',renderHistory);
-on('calc-su','input',calcBox);on('calc-no','input',calcBox);
-on('btn-save-name','click',function(){
-  var nm=String($('tl-my-name').value||'').trim()||'مروج هيروز بَلي';
-  DB.promoter=nm;saveDB();renderAll();notify('تم حفظ اسمك في التقارير');
-});
+on('files-search','input',renderAll);on('hist-search','input',renderHistory);on('calc-su','input',calcBox);on('calc-no','input',calcBox);
+on('btn-save-name','click',function(){DB.promoter=String($('tl-my-name').value||'').trim()||'مروج هيروز بَلي';saveDB();renderAll();notify('تم حفظ اسمك في التقارير');});
 on('btn-exp-csv','click',function(){exportCSV('');});
-on('btn-exp-json','click',function(){
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));
-  a.download='heroes_baly_backup_'+dStr(nowBG())+'.json';a.click();
-  notify('تم حفظ النسخة الاحتياطية بنجاح');
-});
+on('btn-exp-json','click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));a.download='heroes_baly_backup_'+dStr(nowBG())+'.json';a.click();notify('تم حفظ النسخة الاحتياطية');});
 on('btn-imp-json','click',function(){$('imp-file').click();});
-on('imp-file','change',function(){
-  var f=this.files&&this.files[0];if(!f)return;
-  var fr=new FileReader();
-  fr.onload=function(ev){
-    try{
-      var d=JSON.parse(ev.target.result);
-      if(!d||!Array.isArray(d.caps))throw 1;
-      DB=d;saveDB();renderAll();notify('تمت استعادة ملفاتك بنجاح');
-    }catch(er){notify('ملف النسخة الاحتياطية غير صالح','err');}
-  };
-  fr.readAsText(f);this.value='';
-});
+on('imp-file','change',function(){var f=this.files&&this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(e){try{var d=JSON.parse(e.target.result);if(!d||!Array.isArray(d.caps))throw 1;DB=d;saveDB();renderAll();notify('تمت الاستعادة بنجاح');}catch(er){notify('ملف غير صالح','err');}};fr.readAsText(f);this.value='';});
 on('btn-open-clear','click',function(){$('clear-modal').classList.remove('hidden');});
-on('btn-confirm-clear','click',function(){
-  DB={promoter:DB.promoter||'مروج هيروز بَلي',caps:[]};saveDB();
-  $('clear-modal').classList.add('hidden');renderAll();notify('تم تصفير المفكرة بنجاح','warn');
-});
+on('btn-confirm-clear','click',function(){DB={promoter:DB.promoter||'مروج هيروز بَلي',caps:[]};saveDB();$('clear-modal').classList.add('hidden');renderAll();notify('تم تصفير المفكرة','warn');});
 
 document.addEventListener('click',function(e){
   if(e.target&&e.target.classList&&e.target.classList.contains('modal')){e.target.classList.add('hidden');return;}
   var el=findUp(e.target,'data-tab');if(el){openTab(el.getAttribute('data-tab'));return;}
   el=findUp(e.target,'data-close');if(el){$(el.getAttribute('data-close')).classList.add('hidden');return;}
-  el=findUp(e.target,'data-qveh');if(el){
-    qVeh=el.getAttribute('data-qveh');
-    $('qv-moto').classList.toggle('active',qVeh==='دراجة');
-    $('qv-tuk').classList.toggle('active',qVeh==='تكتك');return;
-  }
-  el=findUp(e.target,'data-mveh');if(el){
-    mVeh=el.getAttribute('data-mveh');
-    $('mv-moto').classList.toggle('active',mVeh==='دراجة');
-    $('mv-tuk').classList.toggle('active',mVeh==='تكتك');return;
-  }
-  el=findUp(e.target,'data-ff');if(el){
-    fFlt=el.getAttribute('data-ff');
-    document.querySelectorAll('.f-flt').forEach(function(b){b.classList.toggle('active',b===el);});
-    renderAll();return;
-  }
+  el=findUp(e.target,'data-qveh');if(el){qVeh=el.getAttribute('data-qveh');$('qv-moto').classList.toggle('active',qVeh==='دراجة');$('qv-tuk').classList.toggle('active',qVeh==='تكتك');return;}
+  el=findUp(e.target,'data-mveh');if(el){mVeh=el.getAttribute('data-mveh');$('mv-moto').classList.toggle('active',mVeh==='دراجة');$('mv-tuk').classList.toggle('active',mVeh==='تكتك');return;}
+  el=findUp(e.target,'data-ff');if(el){fFlt=el.getAttribute('data-ff');document.querySelectorAll('.f-flt').forEach(function(b){b.classList.toggle('active',b===el);});renderAll();return;}
   el=findUp(e.target,'data-hf');if(el){setHistoryFilter(el.getAttribute('data-hf'));return;}
-  el=findUp(e.target,'data-togsu');if(el){
-    var id=el.getAttribute('data-togsu');
-    for(var i=0;i<DB.caps.length;i++){
-      if(DB.caps[i].id===id){
-        DB.caps[i].signup=!DB.caps[i].signup;
-        var s=DB.caps[i].signup;
-        saveDB();renderAll();
-        if(!$('alerts-modal').classList.contains('hidden'))openAlerts();
-        notify(s?'تم تأكيد ساين آب "'+DB.caps[i].name+'" — يُحسب الآن 10,000 د.ع':'تم إلغاء ساين آب "'+DB.caps[i].name+'" — يُحسب 5,000 د.ع فقط!',s?'ok':'warn');
-        break;
-      }
-    }
-    return;
-  }
-  el=findUp(e.target,'data-delcap');if(el){
-    var did=el.getAttribute('data-delcap');
-    DB.caps=DB.caps.filter(function(c){return c.id!==did;});
-    saveDB();renderAll();
-    if(!$('a
+  el=findUp(e.target,'data-editcap');if(el){var eid=el.getAttribute('data-editcap');for(var j=0;j<DB.caps.length;j++){if(DB.caps[j].id===eid){editId=eid;$('e-name').value=DB.caps[j].name;$('e-phone').value=DB.caps[j].phone||'';$('e-veh').value=DB.caps[j].veh;$('e-note').value=DB.caps[j].note||'';$('e-su').checked=!!DB.caps[j].signup;$('edit-modal').classList.remove('hidden');break;}}return;}
+  el=findUp(e.target,'data-togsu');if(el){var id=el.getAttribute('data-togsu');for(var i=0;i<DB.caps.length;i++){if(DB.caps[i].id===id){DB.caps[i].signup=!DB.caps[i].signup;var s=DB.caps[i].signup;saveDB();renderAll();if(!$('alerts-modal').classList.contains('hidden'))openAlerts();notify(s?'تم تأكيد ساين آب (10,000 د.ع)':'تم إلغاء ساين آب (5,000 د.ع)',s?'ok':'warn');break;}}return;}
+  el=findUp(e.target,'data-delcap');if(el){var did=el.getAttribute('data-delcap');DB.caps=DB.caps.filter(function(c){return c.id!==did;});saveDB();renderAll();if(!$('alerts-modal').classList.contains('hidden'))openAlerts();notify('تم حذف الكابتن','err');return;}
+  el=findUp(e.target,'data-copywk');if(el){copyText(fileText(el.getAttribute('data-copywk'),false),'تم نسخ تقرير الملف');return;}
+  el=findUp(e.target,'data-nameswk');if(el){copyText(fileText(el.getAttribute('data-nameswk'),true),'تم نسخ قائمة الأسماء فقط');return;}
+  el=findUp(e.target,'data-wawk');if(el){window.open('https://wa.me/?text='+encodeURIComponent(fileText(el.getAttribute('data-wawk'),false)),'_blank');return;}
+  el=findUp(e.target,'data-csvwk');if(el){exportCSV(el.getAttribute('data-csvwk'));return;}
+});
+
+loadDB();updateSuUI('q');updateSuUI('m');openTab('home');tickTimer();setInterval(tickTimer,1000);
+})();
+</script>
+</body>
+</html>
