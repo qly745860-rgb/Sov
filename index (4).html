@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="google" content="notranslate"/>
+<title>هيروز بَلي | مفكرة المروج الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#040814;--bg2:#091126;--card:rgba(13,22,45,.88);--line:rgba(56,189,248,.18);
+  --sky:#38bdf8;--sky-soft:#7dd3fc;--em:#10b981;--em-soft:#34d399;
+  --amb:#f59e0b;--amb-soft:#fcd34d;--red:#ef4444;--red-soft:#f87171;--muted:#94a3b8;
+}
+*{font-family:'Cairo',system-ui,sans-serif;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100vw;height:100dvh;overflow:hidden;background:radial-gradient(circle at top,#101f44,#050914 60%,#02040a);color:#f8fafc}
+.shell{width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.frame{width:100%;max-width:430px;height:100dvh;max-height:870px;background:linear-gradient(180deg,#081026,#040814);border:1px solid rgba(56,189,248,.22);border-radius:28px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+@media(max-width:640px){.frame{max-width:100%;max-height:none;border-radius:0;border:none;box-shadow:none}}
+.hidden{display:none!important}
+.bar{flex-shrink:0;text-align:center;font-size:12px;font-weight:700;padding:9px 12px;color:#fff;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.bar-err{background:linear-gradient(90deg,#b91c1c,#dc2626)}.bar-ok{background:linear-gradient(90deg,#047857,#059669)}.bar-warn{background:linear-gradient(90deg,#b45309,#d97706)}
+
+.screen{flex:1;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;padding:14px 14px 18px;scrollbar-width:none;scroll-behavior:smooth}
+.screen::-webkit-scrollbar{display:none}
+.glass{background:linear-gradient(165deg,rgba(15,26,52,.92),rgba(8,15,32,.92));border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stack{display:flex;flex-direction:column;gap:9px}
+.inp{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(56,189,248,.22);background:rgba(9,16,34,.95);color:#fff;font-size:13px;outline:none;transition:border-color .18s,box-shadow .18s}
+.inp:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+.btn{border:none;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:800;cursor:pointer;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s,opacity .15s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.65;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#1d4ed8,#2563eb 55%,#38bdf8);box-shadow:0 6px 18px rgba(37,99,235,.32)}
+.btn-dark{background:rgba(20,34,68,.88);border:1px solid rgba(56,189,248,.26);color:#bae6fd}
+.btn-ok{background:linear-gradient(135deg,#047857,#10b981);box-shadow:0 6px 16px rgba(16,185,129,.25)}
+.btn-red{background:linear-gradient(135deg,#991b1b,#ef4444)}
+.btn-amb{background:linear-gradient(135deg,#b45309,#f59e0b);color:#020617}
+.btn-sm{padding:7px 11px;font-size:11px;border-radius:11px}
+.full{width:100%}.tc{text-align:center}.muted{color:var(--muted)}.sky{color:var(--sky-soft)}.em{color:var(--em-soft)}.amb{color:var(--amb-soft)}.red{color:var(--red-soft)}
+.xs{font-size:11.5px}.xxs{font-size:10.5px}.sm{font-size:13px}.xl{font-size:24px}.b{font-weight:800}.p10{padding:11px}.p12{padding:14px}.mt4{margin-top:4px}
+
+.auth-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px;gap:16px;overflow-y:auto}
+.auth-badge{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#1d4ed8,#38bdf8);box-shadow:0 14px 32px rgba(37,99,235,.48);font-size:25px;font-weight:900;color:#fff;margin-bottom:8px;overflow:hidden;position:relative}
+.auth-badge img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.remember-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;cursor:pointer;user-select:none}
+.remember-row input{width:16px;height:16px;accent-color:var(--sky)}
+
+.top-banner{position:relative;width:100%;height:96px;flex-shrink:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(56,189,248,.2),#070d1f 85%);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.ban-brand{display:flex;align-items:center;gap:11px;position:relative;z-index:2}
+.ban-logo{width:46px;height:46px;border-radius:14px;overflow:hidden;border:1.5px solid rgba(56,189,248,.4);background:#1d4ed8;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:17px}
+.ban-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ban-hero{height:86px;width:auto;object-fit:contain;position:relative;z-index:2;opacity:.92}
+
+.adm-notice{background:linear-gradient(135deg,rgba(14,116,144,.38),rgba(15,23,42,.95));border:1px solid rgba(56,189,248,.52);border-radius:16px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 22px rgba(14,165,233,.15)}
+.adm-notice.urgent{background:linear-gradient(135deg,rgba(127,29,29,.52),rgba(15,23,42,.95));border-color:rgba(248,113,113,.58)}
+
+.balance-card{background:linear-gradient(135deg,#1d4ed8,#2563eb 52%,#312e81);border:1px solid rgba(125,211,252,.35);border-radius:20px;padding:16px;box-shadow:0 12px 28px rgba(29,78,216,.28)}
+.midnight-card{background:linear-gradient(135deg,rgba(6,78,59,.55),rgba(15,23,42,.95) 58%,rgba(30,58,138,.45));border:1px solid rgba(52,211,153,.38);border-radius:17px;padding:12px 13px}
+.timer-pill{display:flex;align-items:center;gap:6px;background:#020617;border:1px solid rgba(52,211,153,.4);border-radius:12px;padding:6px 11px;font-size:13.5px;font-weight:800;color:var(--em-soft);white-space:nowrap}
+.smart-alert{background:linear-gradient(135deg,rgba(120,53,15,.48),rgba(15,23,42,.95));border:1px solid rgba(251,191,36,.42);border-radius:17px;padding:12px 13px}
+.stat-card{border-radius:14px;padding:10px 6px;border:1px solid transparent}
+.stat-em{background:rgba(6,78,59,.35);border-color:rgba(52,211,153,.28)}
+.stat-bl{background:rgba(30,58,138,.35);border-color:rgba(56,189,248,.28)}
+.stat-am{background:rgba(120,53,15,.38);border-color:rgba(251,191,36,.32)}
+.stat-rd{background:rgba(127,29,29,.38);border-color:rgba(248,113,113,.34)}
+.qa-btn{background:linear-gradient(180deg,rgba(20,34,68,.78),rgba(11,18,38,.95));border:1px solid var(--line);border-radius:15px;padding:11px 4px;color:#e0f2fe;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:800;transition:transform .12s}
+.qa-btn:active{transform:scale(.95)}
+
+.veh-btn{border:1px solid rgba(56,189,248,.22);background:rgba(9,16,34,.95);color:var(--muted);border-radius:14px;padding:10px 8px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.veh-btn.active{background:linear-gradient(180deg,rgba(37,99,235,.32),rgba(11,20,44,.98));border-color:var(--sky);color:#fff;box-shadow:0 0 0 1px var(--sky)}
+.su-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:13px;cursor:pointer;user-select:none;border:1px solid rgba(52,211,153,.35);background:rgba(6,78,59,.26)}
+.su-toggle.off{border-color:rgba(245,158,11,.5);background:rgba(120,53,15,.28)}
+.su-toggle input{width:18px;height:18px;accent-color:var(--em-soft)}
+.su-warn-inline{background:rgba(120,53,15,.3);border:1px solid rgba(251,191,36,.38);border-radius:12px;padding:9px 11px;font-size:11px;line-height:1.65;color:#fde68a}
+
+.carrier-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.cr-asia{background:rgba(225,29,72,.2);border:1px solid rgba(244,63,94,.48);color:#fda4af}
+.cr-zain{background:rgba(147,51,234,.22);border:1px solid rgba(192,132,252,.48);color:#e9d5ff}
+.cr-korek{background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.48);color:#bfdbfe}
+.cr-oth{background:rgba(217,119,6,.2);border:1px solid rgba(251,191,36,.45);color:#fde68a}
+
+.file-card{background:linear-gradient(165deg,rgba(15,26,52,.95),rgba(9,16,34,.96));border:1px solid var(--line);border-radius:18px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.file-active{border-color:rgba(52,211,153,.45)}
+.days-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day-chip{background:#020617;border:1px solid rgba(56,189,248,.14);border-radius:10px;padding:6px 2px;text-align:center;font-size:10px;font-weight:800;color:var(--muted)}
+.day-chip.has{background:rgba(37,99,235,.3);border-color:rgba(56,189,248,.45);color:#fff}
+.day-chip.tue{border-color:rgba(52,211,153,.55);color:var(--em-soft)}.day-chip.today{box-shadow:0 0 0 1.5px var(--amb)}
+
+.cap-card{background:rgba(7,13,31,.92);border:1px solid rgba(56,189,248,.16);border-radius:15px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.cap-card.no-su{border-color:rgba(245,158,11,.42)}
+.su-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:11px;font-size:11px;font-weight:700}
+.su-bar-ok{background:rgba(6,78,59,.32);border:1px solid rgba(52,211,153,.3);color:var(--em-soft)}
+.su-bar-warn{background:rgba(120,53,15,.34);border:1px solid rgba(251,191,36,.42);color:var(--amb-soft)}
+
+.pay-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.pm-btn{border:1px solid rgba(56,189,248,.22);background:rgba(20,34,68,.75);color:#bae6fd;border-radius:10px;padding:7px 3px;font-size:10.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.pm-cash{border-color:rgba(248,113,113,.4);color:var(--red-soft)}
+.pm-asia{border-color:rgba(244,63,94,.4);color:#fda4af}
+.pm-zain{border-color:rgba(192,132,252,.4);color:#e9d5ff}
+.pm-korek{border-color:rgba(96,165,250,.4);color:#bfdbfe}
+.debt-badge{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:10px;font-size:10.5px;font-weight:800}
+.debt-neg{background:rgba(127,29,29,.38);border:1px solid rgba(248,113,113,.4);color:var(--red-soft)}
+.debt-co{background:rgba(30,58,138,.34);border:1px solid rgba(56,189,248,.32);color:var(--sky-soft)}
+
+.seg{background:#091126;border:1px solid var(--line);border-radius:14px;padding:4px;display:grid;gap:4px}
+.seg button{border:none;border-radius:10px;padding:8px 4px;font-size:11.5px;font-weight:800;cursor:pointer;background:transparent;color:var(--muted);transition:all .15s}
+.seg button.active{background:linear-gradient(90deg,#1d4ed8,#3b82f6);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.nav{flex-shrink:0;background:rgba(4,8,20,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;cursor:pointer;padding:6px 2px;border-radius:12px;transition:all .15s}
+.nav button i{font-size:16px}.nav button.active{color:var(--sky);background:rgba(37,99,235,.16)}
+.icon-btn{width:38px;height:38px;border-radius:12px;background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.28);color:var(--sky-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
+.badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--sky);color:#020617;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.link-row{width:100%;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(15,23,42,.94),rgba(23,37,84,.68));border:1px solid var(--line);border-radius:15px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;cursor:pointer}
+.info-kv{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(56,189,248,.1);font-size:11.5px}
+.info-kv:last-child{border-bottom:none;padding-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800}
+.pill-ok{background:rgba(16,185,129,.18);color:var(--em-soft)}.pill-warn{background:rgba(245,158,11,.18);color:var(--amb-soft)}.pill-err{background:rgba(239,68,68,.18);color:var(--red-soft)}.pill-bl{background:rgba(37,99,235,.22);color:var(--sky-soft)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{width:100%;max-width:360px;background:#08142e;border:1px solid rgba(56,189,248,.42);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.modal-head{padding:13px 15px;background:rgba(56,189,248,.1);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.modal-body{padding:15px;max-height:74vh;overflow-y:auto}
+.sec-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:var(--sky-soft)}
+</style>
+</head>
+<body translate="no">
+<div class="shell"><main class="frame">
+<div id="status-bar" class="bar hidden"></div>
+
+<!-- شاشة الدخول والتسجيل -->
+<section id="view-auth" class="auth-wrap">
+  <div class="tc">
+    <div class="auth-badge">بَلي<img src="https://play-lh.googleusercontent.com/Myh1Av0ezFNZr5sNwImTZiCQjaZ4ug-6l4-AaD93PnqP37jU0gHw4GxTXyeyEIobKN3zo81AaI29rGI3SJUp" alt="بَلي" onerror="this.style.display='none'"/></div>
+    <div class="xl b">هيروز بَلي</div>
+    <div class="xs muted mt4">بوابة المروجين الذكية • توك توك وسيارة</div>
+  </div>
+  <div class="glass p12 stack">
+    <div class="seg grid2">
+      <button type="button" id="auth-tab-login" class="active">تسجيل الدخول</button>
+      <button type="button" id="auth-tab-reg">إنشاء حساب جديد</button>
+    </div>
+    <input id="auth-name" type="text" class="inp hidden" placeholder="الاسم الكامل للمروج"/>
+    <input id="auth-phone" type="tel" maxlength="11" class="inp" placeholder="رقم الهاتف (07xxxxxxxxx)"/>
+    <input id="auth-pass" type="password" class="inp" placeholder="كلمة المرور (6 أحرف فأكثر)"/>
+    <label class="remember-row"><input id="auth-remember" type="checkbox" checked/><span>تذكر حسابي على هذا الجهاز</span></label>
+    <button type="button" id="auth-submit-btn" class="btn btn-primary full">دخول إلى المنصة</button>
+    <div class="tc xxs muted"><i class="fa-solid fa-shield-halved em" style="margin-left:4px"></i>اتصال مشفّر وحماية صلاحيات تلقائية</div>
+  </div>
+</section>
+
+<!-- التطبيق الرئيسي -->
+<div id="view-app" class="hidden" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+<div id="home-top-banner" class="top-banner"><div class="ban-brand"><div class="ban-logo">بَلي<img src="https://play-lh.googleusercontent.com/Myh1Av0ezFNZr5sNwImTZiCQjaZ4ug-6l4-AaD93PnqP37jU0gHw4GxTXyeyEIobKN3zo81AaI29rGI3SJUp" alt="بَلي" onerror="this.style.display='none'"/></div><div><div class="b" style="font-size:18px">هيروز بَلي</div><div class="xxs sky">مفكرة المروج الذكية • توك توك وسيارة</div></div></div><img class="ban-hero" src="https://baly.iq/wp-content/uploads/2025/07/heros.png" alt="هيروز بَلي" onerror="this.style.display='none'"/></div>
+
+<section id="tab-home" class="screen">
+<div class="row"><div class="row"><div class="icon-btn" style="border-radius:999px" data-tab="tools"><i class="fa-solid fa-user"></i></div><div><div class="xxs muted">مرحباً، <span id="home-user-name">مروج</span></div><div class="sm b">ملف الأسبوع <span id="home-week-lbl" class="pill pill-bl" dir="ltr">-</span></div></div></div><div class="row"><button type="button" id="btn-top-admin" class="btn btn-amb btn-sm hidden" data-tab="admin"><i class="fa-solid fa-shield-halved"></i>الأدمن</button><button type="button" id="btn-smart-bell" class="icon-btn" title="الإشعارات والتنبيهات"><i class="fa-solid fa-bell"></i><span id="warn-badge" class="badge hidden">0</span></button></div></div>
+
+<!-- شريط إشعارات الإدارة الحية -->
+<div id="admin-live-notices" class="stack hidden"></div>
+
+<div class="balance-card stack" style="gap:7px"><div class="row"><div><div class="xs" style="color:rgba(219,234,254,.88)">إجمالي كباتن ملف هذا الأسبوع</div><div id="ui-week-total" class="xl b mt4">0 كابتن</div></div><button type="button" id="btn-eye" class="icon-btn" style="border-radius:999px;background:rgba(255,255,255,.16);border:none;color:#fff"><i class="fa-regular fa-eye"></i></button></div><div class="row xxs"><span class="sky" id="ui-week-split">مفعّل: 0 • غير مفعّل: 0</span><span id="ui-week-debt" class="pill pill-err hidden">ديونك: 0 د.ع</span></div></div>
+
+<div id="smart-warn-card" class="smart-alert stack hidden" style="gap:8px"><div class="row"><span class="xs b amb"><i class="fa-solid fa-triangle-exclamation" style="margin-left:4px"></i>ملاحظة — هل أنت متأكد من تفعيل التطبيق للكابتن؟</span><span id="sw-loss-pill" class="pill pill-warn">0 كابتن</span></div><div id="sw-text" class="xs" style="line-height:1.65;color:#fde68a"></div><div class="grid2"><button type="button" id="btn-fix-nosu" class="btn btn-amb btn-sm"><i class="fa-solid fa-magnifying-glass"></i>عرض غير المفعّلين</button><button type="button" id="btn-confirm-all-su" class="btn btn-ok btn-sm"><i class="fa-solid fa-check-double"></i>تفعيل الكل</button></div></div>
+
+<div class="midnight-card stack" style="gap:7px"><div class="row"><span class="xs b em"><i class="fa-solid fa-clock" style="margin-left:4px"></i>موعد تصفية الأسبوع (يوم الثلاثاء)</span><span class="pill pill-ok">السبت ← الجمعة</span></div><div class="row"><div><div class="xxs muted">الوقت المتبقي ليوم الثلاثاء (بغداد):</div><div id="ui-friday-left" class="xxs b sky mt4">السبت ملف جديد • الجمعة إغلاق</div></div><div class="timer-pill"><span id="tm-days" class="xs amb">0 يوم</span><span style="opacity:.4">|</span><span id="tm-hms" dir="ltr">00:00:00</span></div></div></div>
+
+<div class="glass p12 stack">
+  <div class="sec-title"><span><i class="fa-solid fa-bolt amb" style="margin-left:5px"></i>تقييد كابتن جديد</span><button type="button" id="btn-open-modal-add" class="btn btn-dark btn-sm"><i class="fa-solid fa-layer-group"></i>إضافة دفعة</button></div>
+  <div class="row"><input id="q-name" type="text" class="inp" placeholder="اسم الكابتن الكامل (إجباري)"/><button type="button" id="btn-voice" class="icon-btn" title="إملاء بالصوت"><i class="fa-solid fa-microphone"></i></button></div>
+  <div class="stack" style="gap:5px"><input id="q-phone" type="tel" maxlength="11" class="inp" placeholder="رقم الهاتف — 11 رقماً (077 / 078 / 075)"/><div id="q-carrier-row" class="row xxs hidden"><span id="q-carrier-badge"></span><span id="q-ph-len" class="muted">0 / 11 رقم</span></div></div>
+  <div class="grid2"><button type="button" class="veh-btn active" data-qveh="توك توك"><i class="fa-solid fa-shuttle-van amb"></i>توك توك</button><button type="button" class="veh-btn" data-qveh="سيارة"><i class="fa-solid fa-car em"></i>سيارة</button></div>
+  <label id="q-su-wrap" class="su-toggle"><div><div class="xs b"><i class="fa-solid fa-mobile-screen-button em" style="margin-left:4px"></i>هل أنت متأكد من تفعيل التطبيق للكابتن؟</div><div id="q-su-sub" class="xxs em mt4">تم التفعيل ✓</div></div><input id="q-su-check" type="checkbox" checked/></label>
+  <div id="q-su-warn" class="su-warn-inline hidden"><i class="fa-solid fa-circle-info amb" style="margin-left:4px"></i><b>ملاحظة:</b> يرجى التأكد من تفعيل التطبيق للكابتن بعد التسجيل مباشرة.</div>
+  <button type="button" id="btn-quick-save" class="btn btn-ok full"><i class="fa-solid fa-floppy-disk"></i>حفظ الكابتن في ملف الأسبوع</button>
+</div>
+
+<div class="grid4 tc">
+  <div class="stat-card stat-bl"><div class="xxs muted">الأسبوع</div><div id="ui-st-wk" class="sm b sky mt4">0</div></div>
+  <div class="stat-card stat-em"><div class="xxs muted">مفعّل</div><div id="ui-st-ok" class="sm b em mt4">0</div></div>
+  <div class="stat-card stat-am"><div class="xxs muted">غير مفعّل</div><div id="ui-st-no" class="sm b amb mt4">0</div></div>
+  <div class="stat-card stat-rd"><div class="xxs muted">ديونك</div><div id="ui-st-dt" class="xxs b red mt4">0</div></div>
+</div>
+<div class="grid4"><button type="button" id="qa-bulk" class="qa-btn"><i class="fa-solid fa-layer-group sky" style="font-size:17px"></i><span>إضافة دفعة</span></button><button type="button" data-tab="files" class="qa-btn"><i class="fa-solid fa-folder-open em" style="font-size:17px"></i><span>الملفات</span></button><button type="button" id="qa-nosu" class="qa-btn"><i class="fa-solid fa-triangle-exclamation amb" style="font-size:17px"></i><span>غير مفعّل</span></button><button type="button" id="qa-wa" class="qa-btn"><i class="fa-brands fa-whatsapp em" style="font-size:17px"></i><span>واتساب</span></button></div>
+</section>
+
+<section id="tab-files" class="screen hidden"><div class="row"><div><div class="sm b"><i class="fa-solid fa-folder-open sky" style="margin-left:5px"></i>ملفات الأسابيع (السبت ← الجمعة)</div><div class="xxs muted">كل أسبوع ملف مستقل بالتاريخ والديون (<span id="ui-files-count">1</span>)</div></div><button type="button" id="btn-files-add" class="btn btn-ok btn-sm"><i class="fa-solid fa-plus"></i>كابتن</button></div><input id="files-search" type="text" class="inp" placeholder="ابحث باسم الكابتن أو رقمه..."/><div class="seg grid3"><button type="button" class="f-flt active" data-ff="all">كل الملفات</button><button type="button" class="f-flt" data-ff="current">الأسبوع الحالي</button><button type="button" class="f-flt" data-ff="past">السابقة</button></div><div id="files-list" class="stack"></div></section>
+<section id="tab-history" class="screen hidden"><div class="row"><div><div class="sm b"><i class="fa-solid fa-receipt sky" style="margin-left:5px"></i>سجل الكباتن الكامل</div><div class="xxs muted">التعديل، التفعيل، والنقد/الرصيد</div></div><span id="hist-count" class="pill pill-bl">0 كابتن</span></div><input id="hist-search" type="text" class="inp" placeholder="ابحث بالاسم أو الهاتف أو المركبة..."/><div class="seg grid4"><button type="button" class="h-flt active" data-hf="all">الكل</button><button type="button" class="h-flt" data-hf="nosu">غير مفعّل</button><button type="button" class="h-flt" data-hf="debt">عليه دين</button><button type="button" class="h-flt" data-hf="car">سيارة</button></div><div id="history-list" class="stack"></div></section>
+
+<section id="tab-tools" class="screen hidden">
+<div class="glass p12 row"><div class="row"><div class="icon-btn" style="width:46px;height:46px;border-radius:14px;font-size:19px"><i class="fa-solid fa-user-check"></i></div><div><div id="tl-name-disp" class="sm b">مروج</div><div id="tl-phone-disp" class="xxs sky mt4" dir="ltr">-</div></div></div><span class="pill pill-ok">نشط</span></div>
+<div class="glass p12 stack"><div class="xs b sky"><i class="fa-brands fa-whatsapp em" style="margin-left:5px"></i>رقم واتساب المستلم</div><input id="tl-wa-target" type="tel" maxlength="15" class="inp" placeholder="رقم واتساب المستلم (مثال: 07701234567)"/><button type="button" id="btn-save-name" class="btn btn-primary btn-sm full"><i class="fa-solid fa-floppy-disk"></i>حفظ الرقم</button></div>
+<div class="glass p12"><div class="xs b sky" style="margin-bottom:6px">ملخص مفكرتك الكامل</div><div class="info-kv"><span class="muted">إجمالي الكباتن</span><b id="tl-all-caps" class="sky">0 كابتن</b></div><div class="info-kv"><span class="muted">مفعّل</span><b id="tl-su-caps" class="em">0 كابتن</b></div><div class="info-kv"><span class="muted">غير مفعّل</span><b id="tl-nosu-caps" class="amb">0 كابتن</b></div><div class="info-kv"><span class="muted">إجمالي ديونك على الشركة (سالب)</span><b id="tl-debt-sum" class="red">0 د.ع</b></div></div>
+<div class="stack"><button type="button" id="btn-acc-admin" class="link-row hidden" style="border-color:rgba(251,191,36,.55);background:rgba(120,53,15,.36)" data-tab="admin"><span><i class="fa-solid fa-shield-halved amb" style="margin-left:8px"></i>لوحة تحكم الأدمن الكاملة</span><i class="fa-solid fa-chevron-left amb"></i></button><button type="button" id="btn-exp-csv" class="link-row"><span><i class="fa-solid fa-file-excel em" style="margin-left:8px"></i>تصدير جميع الملفات إلى Excel (CSV)</span><i class="fa-solid fa-download em"></i></button><button type="button" id="btn-logout" class="link-row" style="border-color:rgba(239,68,68,.4)"><span class="red"><i class="fa-solid fa-right-from-bracket" style="margin-left:8px"></i>تسجيل الخروج</span><i class="fa-solid fa-chevron-left red"></i></button></div>
+</section>
+
+<!-- لوحة تحكم الأدمن الكاملة -->
+<section id="tab-admin" class="screen hidden">
+<div class="row"><div><div class="sm b amb"><i class="fa-solid fa-crown" style="margin-left:5px"></i>لوحة تحكم الأدمن</div><div class="xxs muted">الإشعارات • حظر/السماح • الكباتن • الديون</div></div><div class="row"><button type="button" id="ad-refresh" class="btn btn-dark btn-sm"><i class="fa-solid fa-rotate"></i></button><button type="button" data-tab="home" class="btn btn-dark btn-sm">رجوع</button></div></div>
+
+<div class="grid3 tc">
+  <div class="stat-card stat-bl"><div class="xxs muted">المروجين</div><div id="ad-total-u" class="sm b sky mt4">0</div></div>
+  <div class="stat-card stat-em"><div class="xxs muted">كل الكباتن</div><div id="ad-total-c" class="sm b em mt4">0</div></div>
+  <div class="stat-card stat-rd"><div class="xxs muted">إجمالي الديون</div><div id="ad-total-d" class="xxs b red mt4">0 د.ع</div></div>
+</div>
+
+<!-- إرسال رسالة إشعارات من الأدمن مع الحذف في أي وقت -->
+<div class="glass p12 stack">
+  <div class="sec-title"><span><i class="fa-solid fa-bullhorn amb" style="margin-left:5px"></i>إرسال إشعار لجميع المروجين</span><span class="pill pill-bl" id="ad-notices-count">0 نشط</span></div>
+  <input id="ad-not-title" type="text" class="inp" placeholder="عنوان الإشعار (مثال: تذكير تصفية الثلاثاء)"/>
+  <textarea id="ad-not-body" rows="2" class="inp" placeholder="نص الرسالة التي ستظهر في شاشة المروجين..."></textarea>
+  <button type="button" id="ad-send-not" class="btn btn-primary btn-sm full"><i class="fa-solid fa-paper-plane"></i>نشر الإشعار الآن</button>
+  <div id="ad-notices-list" class="stack" style="gap:6px"></div>
+</div>
+
+<div class="sec-title"><span><i class="fa-solid fa-users sky" style="margin-left:5px"></i>قائمة المروجين</span></div>
+<input id="ad-search" type="text" class="inp" placeholder="ابحث باسم المروج أو رقمه..."/>
+<div id="ad-users-list" class="stack"></div>
+</section>
+
+<nav class="nav"><button type="button" id="nav-home" class="active" data-tab="home"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button><button type="button" id="nav-files" data-tab="files"><i class="fa-solid fa-folder-open"></i><span>الملفات</span></button><button type="button" id="nav-history" data-tab="history"><i class="fa-solid fa-receipt"></i><span>السجل</span></button><button type="button" id="nav-tools" data-tab="tools"><i class="fa-solid fa-user"></i><span>الأدوات</span></button></nav>
+</div>
+</main>
+
+<div id="add-modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><span class="xs b sky"><i class="fa-solid fa-layer-group" style="margin-left:5px"></i>إضافة دفعة أسماء وأرقام</span><button type="button" data-close="add-modal" class="btn btn-dark btn-sm">✕</button></div><div class="modal-body stack"><div class="xxs muted">كل سطر: <b>الاسم + رقم هاتف 11 رقماً</b> (مثال: علي حسن 07701234567).</div><textarea id="m-bulk-txt" rows="6" class="inp" placeholder="علي حسن 07701234567&#10;حسين كريم 07801234567"></textarea><div class="grid2"><select id="m-bulk-veh" class="inp"><option value="توك توك">الكل: توك توك</option><option value="سيارة">الكل: سيارة</option></select><select id="m-bulk-su" class="inp"><option value="1">مفعّل ✓</option><option value="0">غير مفعّل</option></select></div><button type="button" id="btn-m-bulk" class="btn btn-primary full"><i class="fa-solid fa-check"></i>حفظ الدفعة الآن</button></div></div></div>
+<div id="wa-modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><span class="xs b em"><i class="fa-brands fa-whatsapp" style="margin-left:5px"></i>إرسال التقرير عبر واتساب</span><button type="button" data-close="wa-modal" class="btn btn-dark btn-sm">✕</button></div><div class="modal-body stack"><div class="xxs muted">أدخل رقم واتساب المستلم (سيُحفظ تلقائياً):</div><input id="wm-target" type="tel" class="inp" placeholder="مثال: 07701234567"/><button type="button" id="wm-send" class="btn btn-ok full"><i class="fa-brands fa-whatsapp"></i>إرسال التقرير الآن</button></div></div></div>
+<div id="pay-modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><span id="pm-title" class="xs b sky">تسجيل دفعة</span><button type="button" data-close="pay-modal" class="btn btn-dark btn-sm">✕</button></div><div class="modal-body stack"><div id="pm-cap-lbl" class="xs b"></div><input id="pm-amt" type="number" class="inp" placeholder="أدخل المبلغ (د.ع)"/><input id="pm-note-inp" type="text" class="inp" placeholder="ملاحظة على الدين (اختياري، مثال: بنزين)"/><div id="pm-source-wrap" class="stack hidden"><div class="xxs muted">مصدر الرصيد:</div><div class="grid2"><button type="button" id="pm-src-me" class="btn btn-red btn-sm">من المروج (سالب)</button><button type="button" id="pm-src-co" class="btn btn-dark btn-sm">من الشركة</button></div></div><div id="pm-note" class="su-warn-inline"></div><button type="button" id="pm-confirm" class="btn btn-ok full"><i class="fa-solid fa-check"></i>تأكيد وحفظ</button></div></div></div>
+<div id="edit-modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><span class="xs b sky"><i class="fa-solid fa-pen" style="margin-left:5px"></i>تعديل الكابتن</span><button type="button" data-close="edit-modal" class="btn btn-dark btn-sm">✕</button></div><div class="modal-body stack"><input id="e-name" type="text" class="inp"/><input id="e-phone" type="tel" maxlength="11" class="inp"/><select id="e-veh" class="inp"><option value="توك توك">توك توك</option><option value="سيارة">سيارة</option></select><label class="su-toggle"><span class="xs b">هل أنت متأكد من تفعيل التطبيق للكابتن؟</span><input id="e-su" type="checkbox"/></label><button type="button" id="btn-e-save" class="btn btn-primary full"><i class="fa-solid fa-floppy-disk"></i>حفظ التعديلات</button></div></div></div>
+<div id="alerts-modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><span class="xs b amb"><i class="fa-solid fa-bell" style="margin-left:5px"></i>تنبيهات وإشعارات هيروز بَلي</span><button type="button" data-close="alerts-modal" class="btn btn-dark btn-sm">✕</button></div><div id="alerts-modal-body" class="modal-body stack"></div></div></div>
+</div>
+
+<script>
+(function(){
+var SB_URL='https://kzjevcrhijoyhbrmowls.supabase.co';
+var SB_KEY='sb_publishable__Yo767qTogDtPkvF2CO-Jg_Sl3Z1W8L';
+var sb=null,U=null,P=null,CAPS=[],ADU=[],ADC=[],NOTS=[];
+var mode='login',hideB=false,qV='توك توك',fF='all',hF='all',eId=null,pWa=null,pC={cid:null,type:'',src:'me'};
+var DA=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WO=[6,0,1,2,3,4,5],DS={6:'سبت',0:'أحد',1:'اثنين',2:'ثلاثاء',3:'أربعاء',4:'خميس',5:'جمعة'};
+var WA_KEY='hb_wa_target';
+
+function $(i){return document.getElementById(i);}function tx(i,v){var e=$(i);if(e)e.textContent=v;}function on(i,e,f){var x=$(i);if(x)x.addEventListener(e,f);}function p2(n){return n<10?'0'+n:''+n;}function fm(n){return Number(n||0).toLocaleString('en-US')+' د.ع';}
+function es(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fU(e,a){var c=e;while(c&&c.nodeType===1){if(c.hasAttribute&&c.hasAttribute(a))return c;c=c.parentElement||c.parentNode;}return null;}
+function nd(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
+function nf(m,t){var b=$('status-bar');if(!b)return;b.textContent=m;b.className='bar '+(t==='err'?'bar-err':(t==='warn'?'bar-warn':'bar-ok'));clearTimeout(b._t);b._t=setTimeout(function(){b.classList.add('hidden');},4000);}
+function bg(){var d=new Date();return new Date(d.getTime()+d.getTimezoneOffset()*60000+10800000);}function dS(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}function sA(d){return p2(d.getDate())+'/'+p2(d.getMonth()+1);}function fT(iso){var d=new Date(iso);return DA[d.getDay()]+' '+sA(d)+' • '+p2(d.getHours())+':'+p2(d.getMinutes());}
+function wI(dt){var d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()),o=(d.getDay()+1)%7,s=new Date(d.getFullYear(),d.getMonth(),d.getDate()-o);return{key:dS(s),label:sA(s)+' ← '+sA(new Date(s.getFullYear(),s.getMonth(),s.getDate()+6))};}
+function iIQ(ph){var p=nd(ph).replace(/\D/g,'');return !p?'':p.indexOf('00964')===0?p.slice(2):p.indexOf('964')===0?p:p.indexOf('0')===0?'964'+p.slice(1):p;}
+function gCr(ph){var p=nd(ph).replace(/\D/g,'');return p.indexOf('077')===0?{n:'آسيا سيل',c:'cr-asia',i:'fa-signal'}:(p.indexOf('078')===0||p.indexOf('079')===0)?{n:'زين (أثير)',c:'cr-zain',i:'fa-tower-cell'}:p.indexOf('075')===0?{n:'كورك',c:'cr-korek',i:'fa-wifi'}:p.indexOf('076')===0?{n:'أمنية',c:'cr-oth',i:'fa-sim-card'}:null;}
+function cB(ph){var c=gCr(ph);return c?'<span class="carrier-tag '+c.c+'"><i class="fa-solid '+c.i+'"></i>'+c.n+'</span>':'';}
+function gWa(){try{return localStorage.getItem(WA_KEY)||'';}catch(e){return '';}}
+function sWaVal(v){try{localStorage.setItem(WA_KEY,v);}catch(e){}}
+function cp(s,ok){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s);else{var t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}nf(ok);}catch(e){nf(ok);}}
+
+function initSb(rem){
+  if(!window.supabase||typeof window.supabase.createClient!=='function'){nf('تعذر تحميل Supabase — تحقق من الإنترنت','err');return false;}
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:rem?localStorage:sessionStorage}});
+  return true;
+}
+
+function setMode(m){
+  mode=m;var r=m==='register';
+  $('auth-tab-login').classList.toggle('active',!r);$('auth-tab-reg').classList.toggle('active',r);
+  $('auth-name').classList.toggle('hidden',!r);
+  tx('auth-submit-btn',r?'إنشاء الحساب والدخول':'دخول إلى المنصة');
+}
+
+async function submitAuth(){
+  var ph=nd($('auth-phone').value).replace(/\D/g,''),ps=nd($('auth-pass').value).trim(),nm=String($('auth-name').value||'').trim(),rem=$('auth-remember').checked;
+  if(ph.length!==11||ph.indexOf('07')!==0)return nf('أدخل رقم هاتف صحيح (11 رقماً يبدأ بـ 07)','err');
+  if(ps.length<6)return nf('كلمة المرور 6 أحرف فأكثر','err');
+  if(mode==='register'&&nm.length<2)return nf('أدخل اسمك الكامل','err');
+  try{localStorage.setItem('hb_rem',rem?'1':'0');if(rem)localStorage.setItem('hb_ph',ph);}catch(e){}
+  if(!initSb(rem))return;
+  var em=ph+'@heroesbaly.app',btn=$('auth-submit-btn');btn.disabled=true;btn.textContent='جاري الاتصال...';
+  try{
+    var r=mode==='register'?await sb.auth.signUp({email:em,password:ps,options:{data:{full_name:nm,phone:ph}}}):await sb.auth.signInWithPassword({email:em,password:ps});
+    if(r.error)throw r.error;
+    if(!r.data.session&&mode==='register'){r=await sb.auth.signInWithPassword({email:em,password:ps});if(r.error)throw r.error;}
+    await onSession(r.data.session);
+  }catch(e){
+    var m=(e&&e.message)||'فشل الدخول';
+    if(m.indexOf('Invalid login')>=0)m='رقم الهاتف أو كلمة المرور غير صحيحة';
+    if(m.indexOf('already registered')>=0)m='الرقم مسجل مسبقاً — استخدم تسجيل الدخول';
+    nf(m,'err');
+  }finally{btn.disabled=false;setMode(mode);}
+}
+
+async function onSession(s){
+  if(!s||!s.user)return;U=s.user;
+  var ok=await loadMe();if(!ok)return;
+  $('view-auth').classList.add('hidden');$('view-app').classList.remove('hidden');oT('home');
+}
+
+async function loadNotices(){
+  try{
+    var r=await sb.from('hb_notices').select('*').order('created_at',{ascending:false});
+    if(!r.error&&Array.isArray(r.data))NOTS=r.data;else NOTS=[];
+  }catch(e){NOTS=[];}
+  renderNotices();
+}
+
+function renderNotices(){
+  var box=$('admin-live-notices');
+  if(!NOTS.length){box.classList.add('hidden');box.innerHTML='';}
+  else{
+    box.classList.remove('hidden');
+    box.innerHTML=NOTS.slice(0,3).map(function(n){
+      return '<div class="adm-notice"><div class="row"><span class="xs b sky"><i class="fa-solid fa-bullhorn" style="margin-left:5px"></i>'+es(n.title||'إشعار الإدارة')+'</span><span class="xxs muted">'+fT(n.created_at)+'</span></div><div class="xs" style="line-height:1.65;color:#e2e8f0">'+es(n.body)+'</div></div>';
+    }).join('');
+  }
+  tx('ad-notices-count',NOTS.length+' نشط');
+  var al=$('ad-notices-list');
+  if(al){
+    al.innerHTML=NOTS.length?NOTS.map(function(n){
+      return '<div class="cap-card" style="gap:5px"><div class="row"><span class="xs b sky">'+es(n.title||'إشعار الإدارة')+'</span><button type="button" class="btn btn-red btn-sm" style="padding:3px 8px;font-size:10px" data-dn="'+n.id+'"><i class="fa-solid fa-trash-can"></i>مسح</button></div><div class="xxs muted" style="line-height:1.6">'+es(n.body)+'</div></div>';
+    }).join(''):'<div class="tc xxs muted p10">لا توجد إشعارات منشورة حالياً</div>';
+  }
+}
+
+async function loadMe(){
+  try{
+    var p=await sb.from('hb_users').select('*').eq('id',U.id).maybeSingle();
+    if(p.error)throw p.error;
+    if(!p.data)return nf('ملف الحساب غير موجود — تأكد من تشغيل كود SQL','err'),false;
+    P=p.data;
+    if(P.is_banned){await sb.auth.signOut();$('view-app').classList.add('hidden');$('view-auth').classList.remove('hidden');return nf('هذا الحساب محظور من الإدارة','err'),false;}
+    var cs=await sb.from('hb_captains').select('*').eq('user_id',U.id).order('at',{ascending:false});
+    if(cs.error)throw cs.error;
+    CAPS=cs.data||[];
+    $('btn-top-admin').classList.toggle('hidden',!P.is_admin);
+    $('btn-acc-admin').classList.toggle('hidden',!P.is_admin);
+    await loadNotices();
+    rA();return true;
+  }catch(e){nf('خطأ البيانات: '+((e&&e.message)||''),'err');return false;}
+}
+
+async function loadAdmin(){
+  if(!P||!P.is_admin)return;
+  try{
+    var res=await Promise.all([
+      sb.from('hb_users').select('*').order('created_at',{ascending:false}),
+      sb.from('hb_captains').select('*').order('at',{ascending:false}),
+      loadNotices()
+    ]);
+    if(res[0].error)throw res[0].error;if(res[1].error)throw res[1].error;
+    ADU=res[0].data||[];ADC=res[1].data||[];
+    renderAdmin();
+  }catch(e){nf((e&&e.message)||'تعذر تحميل الأدمن','err');}
+}
+
+function renderAdmin(){
+  var q=String($('ad-search').value||'').trim().toLowerCase();
+  var tDebt=0;ADC.forEach(function(c){if(c.pay_src==='me')tDebt+=Number(c.pay_amt||0);});
+  tx('ad-total-u',ADU.length);tx('ad-total-c',ADC.length);tx('ad-total-d',tDebt?('-'+fm(tDebt)):'0 د.ع');
+  var list=ADU.filter(function(u){return !u.is_admin&&(!q||(u.full_name+' '+u.phone).toLowerCase().indexOf(q)>=0);});
+  $('ad-users-list').innerHTML=list.map(function(u){
+    var uc=ADC.filter(function(c){return c.user_id===u.id;});
+    var su=uc.filter(function(c){return c.signup;}).length;
+    var dt=0;uc.forEach(function(c){if(c.pay_src==='me')dt+=Number(c.pay_amt||0);});
+    var dNotes=uc.filter(function(c){return c.pay_src==='me'&&c.pay_note;}).map(function(c){return c.name+': '+c.pay_note;}).slice(0,3).join(' • ');
+    return '<div class="glass p10 stack" style="gap:7px">'+
+      '<div class="row"><div><div class="xs b">'+es(u.full_name)+'</div><div class="xxs sky" dir="ltr">'+es(u.phone)+'</div></div><span class="pill '+(u.is_banned?'pill-err':'pill-ok')+'">'+(u.is_banned?'محظور':'مسموح')+'</span></div>'+
+      '<div class="grid3 tc xxs"><div class="stat-card stat-bl">الكباتن: <b>'+uc.length+'</b></div><div class="stat-card stat-em">مفعّل: <b>'+su+'</b></div><div class="stat-card '+(dt?'stat-rd':'stat-bl')+'">دين: <b class="'+(dt?'red':'sky')+'">'+(dt?'-'+fm(dt):'0')+'</b></div></div>'+
+      (dNotes?'<div class="xxs amb">📝 ملاحظات: '+es(dNotes)+'</div>':'')+
+      '<button type="button" class="btn '+(u.is_banned?'btn-ok':'btn-red')+' btn-sm full" data-ban="'+u.id+'|'+(!u.is_banned)+'">'+(u.is_banned?'السماح للمروج وفك الحظر':'حظر المروج فوراً')+'</button>'+
+    '</div>';
+  }).join('')||'<div class="glass p12 tc xs muted">لا يوجد مروجون مسجلون بعد</div>';
+}
+
+async function addC(nm,ph,v,su){
+  var cl=String(nm||'').trim(),p=nd(ph).replace(/\D/g,'');
+  if(cl.length<2)return{ok:false,msg:'اكتب اسم الكابتن أولاً'};
+  if(p.length!==11||p.indexOf('07')!==0)return{ok:false,msg:'رقم الهاتف إجباري (11 رقماً يبدأ بـ 07)'};
+  var n=bg(),w=wI(n);
+  if(CAPS.some(function(x){return x.wk===w.key&&x.phone===p;}))return{ok:false,msg:'الرقم مسجل مسبقاً هذا الأسبوع'};
+  var rec={id:'c_'+Date.now()+'_'+Math.floor(Math.random()*999),user_id:U.id,name:cl,phone:p,veh:v==='سيارة'?'سيارة':'توك توك',signup:!!su,wk:w.key,di:n.getDay(),at:n.toISOString(),pay_type:null,pay_amt:0,pay_src:null,pay_note:null};
+  var r=await sb.from('hb_captains').insert(rec);
+  if(r.error)return{ok:false,msg:r.error.message};
+  CAPS.unshift(rec);return{ok:true,rec:rec};
+}
+
+function rC(c){
+  var vIc=c.veh==='سيارة'?'fa-car em':'fa-shuttle-van amb';
+  var h='<div class="cap-card '+(c.signup?'':'no-su')+'"><div class="row"><div><div class="xs b">'+es(c.name)+'</div><div class="row" style="justify-content:flex-start;gap:5px;margin-top:3px"><span class="xxs sky" dir="ltr">'+es(c.phone)+'</span>'+cB(c.phone)+'</div><div class="xxs muted mt4"><i class="fa-solid '+vIc+'" style="margin-left:4px"></i>'+es(c.veh)+' • '+fT(c.at)+'</div></div><div class="row" style="gap:5px"><span class="pill '+(c.signup?'pill-ok':'pill-warn')+'">'+(c.signup?'مفعّل ✓':'غير مفعّل')+'</span><button type="button" class="icon-btn" style="width:28px;height:28px;font-size:11px" data-ed="'+c.id+'"><i class="fa-solid fa-pen"></i></button><button type="button" class="icon-btn" style="width:28px;height:28px;font-size:11px;color:#f87171;border-color:rgba(248,113,113,.32)" data-dl="'+c.id+'"><i class="fa-solid fa-trash-can"></i></button></div></div>'+(c.signup?'<div class="su-bar su-bar-ok"><span><i class="fa-solid fa-circle-check" style="margin-left:4px"></i>تم تفعيل التطبيق للكابتن ✓</span><button type="button" class="btn btn-dark btn-sm" data-ts="'+c.id+'">إلغاء</button></div>':'<div class="su-bar su-bar-warn"><span><i class="fa-solid fa-circle-info" style="margin-left:4px"></i>هل أنت متأكد من تفعيل التطبيق للكابتن؟</span><button type="button" class="btn btn-ok btn-sm" data-ts="'+c.id+'">تفعيل</button></div>')+'<div class="pay-mini"><button type="button" class="pm-btn pm-cash" data-py="'+c.id+'|نقداً"><i class="fa-solid fa-money-bill"></i>نقداً</button><button type="button" class="pm-btn pm-asia" data-py="'+c.id+'|رصيد آسيا">آسيا</button><button type="button" class="pm-btn pm-zain" data-py="'+c.id+'|رصيد أثير">أثير</button><button type="button" class="pm-btn pm-korek" data-py="'+c.id+'|رصيد كورك">كورك</button></div>';
+  if(c.pay_type){
+    var d=c.pay_src==='me';
+    h+='<div class="debt-badge '+(d?'debt-neg':'debt-co')+'"><span><i class="fa-solid '+(d?'fa-circle-minus':'fa-building')+'" style="margin-left:4px"></i>'+es(c.pay_type)+' • '+(d?'دين على الشركة: -'+fm(c.pay_amt):'من الشركة: '+fm(c.pay_amt))+(c.pay_note?' • 📝 '+es(c.pay_note):'')+'</span><button type="button" class="btn btn-dark btn-sm" style="padding:2px 6px;font-size:9px" data-cp="'+c.id+'">حذف</button></div>';
+  }
+  return h+'</div>';
+}
+
+function fTxt(wk){
+  var l=CAPS.filter(function(c){return c.wk===wk;}),su=0,no=0,dt=0,co=0,ca=0,tk=0;
+  l.forEach(function(c){c.signup?su++:no++;c.veh==='سيارة'?ca++:tk++;if(c.pay_type){c.pay_src==='me'?dt+=+c.pay_amt:co+=+c.pay_amt;}});
+  var rs=[
+    '✨ *تقرير هيروز بَلي الأسبوعي* ✨',
+    '──────────────────',
+    '👤 *المروج:* '+(P?P.full_name:'مروج هيروز بَلي'),
+    '📅 *ملف الأسبوع:* '+wk,
+    '📊 *إجمالي الكباتن:* '+l.length+' كابتن',
+    '   • توك توك: '+tk+'  |  سيارة: '+ca,
+    '✅ *مفعّل:* '+su+'   |   ⏳ *غير مفعّل:* '+no
+  ];
+  if(dt>0)rs.push('🔴 *المبالغ المدفوعة من المروج (دين على الشركة):* -'+fm(dt));
+  if(co>0)rs.push('🏢 *المدفوع من الشركة:* '+fm(co));
+  rs.push('──────────────────');
+  rs.push('📝 *قائمة الكباتن:*');
+  if(!l.length){rs.push('لا يوجد كباتن مسجلين حالياً 😊');}
+  l.forEach(function(c,i){
+    var cr=gCr(c.phone),st=c.signup?'مفعّل ✅':'غير مفعّل ⏳',vIcon=c.veh==='سيارة'?'🚗':'🛺';
+    var line=(i+1)+'. *'+c.name+'*\n   📞 '+c.phone+(cr?' ('+cr.n+')':'')+'\n   '+vIcon+' '+c.veh+'  •  '+st;
+    if(c.pay_type){
+      line+='\n   '+(c.pay_src==='me'?'🔴 ':'🏢 ')+c.pay_type+': '+fm(c.pay_amt)+(c.pay_src==='me'?' (من المروج)':' (من الشركة)')+(c.pay_note?' — 📝 '+c.pay_note:'');
+    }
+    rs.push(line);
+  });
+  rs.push('──────────────────');
+  rs.push('🌟 شكراً لجهودك، بالتوفيق الدائم! 🙏');
+  return rs.join('\n');
+}
+
+function sWa(wk){var t=iIQ(gWa());if(!t){pWa=wk;$('wm-target').value=gWa();$('wa-modal').classList.remove('hidden');return;}window.open('https://wa.me/'+t+'?text='+encodeURIComponent(fTxt(wk)),'_blank');}
+function exCSV(wk){var rs=wk?CAPS.filter(function(c){return c.wk===wk;}):CAPS,ls=['\uFEFFالمروج,الاسم,الهاتف,الشركة,المركبة,التفعيل,الدفعة,المصدر,الدين,ملاحظة الدين,الأسبوع,التاريخ'];rs.forEach(function(c){var cr=gCr(c.phone);ls.push([P?P.full_name:'',c.name,c.phone,cr?cr.n:'-',c.veh,c.signup?'مفعّل':'غير مفعّل',c.pay_type||'-',c.pay_type?(c.pay_src==='me'?'من المروج':'من الشركة'):'-',(c.pay_src==='me')?'-'+c.pay_amt:'0',c.pay_note||'-',c.wk,fT(c.at)].map(function(v){return'"'+String(v).replace(/"/g,'""')+'"';}).join(','));});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ls.join('\n')],{type:'text/csv;charset=utf-8'}));a.download='heroes_baly_'+(wk||dS(bg()))+'.csv';a.click();nf('تم تنزيل ملف Excel');}
+
+function rF(cw){var q=String($('files-search').value||'').trim().toLowerCase(),g={};g[cw.key]={i:cw,c:[]};CAPS.forEach(function(c){if(!g[c.wk]){var p=c.wk.split('-');g[c.wk]={i:wI(new Date(+p[0],+p[1]-1,+p[2])),c:[]};}g[c.wk].c.push(c);});var ks=Object.keys(g).sort().reverse(),td=bg().getDay(),out='';tx('ui-files-count',ks.length);ks.forEach(function(k){var isC=k===cw.key;if(fF==='current'&&!isC)return;if(fF==='past'&&isC)return;var x=g[k],fl=[],su=0,no=0,dt=0;x.c.forEach(function(c){c.signup?su++:no++;if(c.pay_src==='me')dt+=+c.pay_amt;if(!q||(c.name+' '+c.phone+' '+c.veh).toLowerCase().indexOf(q)>=0)fl.push(c);});if(q&&!fl.length)return;var dh='';WO.forEach(function(d){var dc=0;x.c.forEach(function(c){if(c.di===d)dc++;});dh+='<div class="day-chip '+(dc?'has':'')+' '+(d===2?'tue':'')+' '+(isC&&d===td?'today':'')+'">'+DS[d]+'<div class="xxs">'+(dc||'-')+'</div></div>';});out+='<div class="file-card '+(isC?'file-active':'')+'"><div class="row"><div><div class="xs b '+(isC?'em':'sky')+'"><i class="fa-solid fa-folder-open" style="margin-left:5px"></i>'+(isC?'ملف الأسبوع الحالي':'ملف مؤرشف')+'</div><div class="xxs muted" dir="ltr" style="text-align:right">'+x.i.label+' (السبت ← الجمعة)</div></div><span class="pill '+(isC?'pill-ok':'pill-bl')+'">'+(isC?'مفتوح':'مؤرشف')+'</span></div><div class="days-strip">'+dh+'</div><div class="grid3 tc"><div class="stat-card stat-bl"><div class="xxs muted">الكباتن</div><div class="xs b sky">'+x.c.length+'</div></div><div class="stat-card stat-em"><div class="xxs muted">مفعّل</div><div class="xs b em">'+su+'</div></div><div class="stat-card '+(dt?'stat-rd':'stat-bl')+'"><div class="xxs muted">ديونك</div><div class="xxs b '+(dt?'red':'sky')+'">'+(dt?'-'+fm(dt):'0 د.ع')+'</div></div></div><div class="stack" style="gap:7px">'+(fl.map(rC).join('')||'<div class="tc xxs muted p10">الملف فارغ</div>')+'</div><div class="grid3"><button type="button" class="btn btn-dark btn-sm" data-cw="'+k+'"><i class="fa-solid fa-copy"></i>نسخ</button><button type="button" class="btn btn-ok btn-sm" data-ww="'+k+'"><i class="fa-brands fa-whatsapp"></i>واتساب</button><button type="button" class="btn btn-primary btn-sm" data-xw="'+k+'"><i class="fa-solid fa-file-excel"></i>Excel</button></div></div>';});$('files-list').innerHTML=out||'<div class="glass p12 tc xs muted">لا توجد ملفات</div>';}
+function rH(){var q=String($('hist-search').value||'').trim().toLowerCase(),l=CAPS.filter(function(c){if(hF==='nosu'&&c.signup)return false;if(hF==='debt'&&c.pay_src!=='me')return false;if(hF==='car'&&c.veh!=='سيارة')return false;return!q||(c.name+' '+c.phone+' '+c.veh).toLowerCase().indexOf(q)>=0;});tx('hist-count',l.length+' كابتن');$('history-list').innerHTML=l.map(rC).join('')||'<div class="glass p12 tc xs muted">لا توجد سجلات</div>';}
+function rA(){if(!P)return;var cw=wI(bg()),wc=CAPS.filter(function(c){return c.wk===cw.key;}),ws=0,wn=0,wd=0,as=0,an=0,ad=0;wc.forEach(function(c){c.signup?ws++:wn++;if(c.pay_src==='me')wd+=+c.pay_amt;});CAPS.forEach(function(c){c.signup?as++:an++;if(c.pay_src==='me')ad+=+c.pay_amt;});tx('home-user-name',P.full_name);tx('tl-name-disp',P.full_name);tx('tl-phone-disp',P.phone);if(!$('tl-wa-target').value&&gWa())$('tl-wa-target').value=gWa();tx('home-week-lbl',cw.label);tx('ui-week-total',hideB?'••••••':(wc.length+' كابتن'));tx('ui-week-split','مفعّل: '+ws+' • غير مفعّل: '+wn);var de=$('ui-week-debt');de.classList.toggle('hidden',!wd);de.textContent='ديونك: -'+fm(wd);tx('ui-st-wk',wc.length);tx('ui-st-ok',ws);tx('ui-st-no',wn);tx('ui-st-dt',wd?'-'+wd.toLocaleString('en-US'):'0');var badgeN=an+NOTS.length;tx('warn-badge',badgeN);$('warn-badge').classList.toggle('hidden',!badgeN);$('smart-warn-card').classList.toggle('hidden',!wn);if(wn){tx('sw-loss-pill',wn+' كابتن');$('sw-text').innerHTML='لديك <b>'+wn+' كابتن</b> لم يتم تأكيد تفعيل التطبيق لهم بعد!';}tx('tl-all-caps',CAPS.length+' كابتن');tx('tl-su-caps',as+' كابتن');tx('tl-nosu-caps',an+' كابتن');tx('tl-debt-sum',ad?'-'+fm(ad):'0 د.ع');rF(cw);rH();}
+function oT(t){$('home-top-banner').classList.toggle('hidden',t!=='home');['home','files','history','tools','admin'].forEach(function(k){var s=$('tab-'+k),n=$('nav-'+k);if(s)s.classList.toggle('hidden',k!==t);if(n)n.classList.toggle('active',k===t);});if(t==='admin')loadAdmin();else rA();}
+function uSU(){var c=$('q-su-check').checked;$('q-su-wrap').classList.toggle('off',!c);$('q-su-warn').classList.toggle('hidden',c);var s=$('q-su-sub');s.className='xxs mt4 '+(c?'em':'amb');s.textContent=c?'تم التفعيل ✓':'غير مفعّل — يرجى التأكد';}
+function tk(){var n=bg(),d=n.getDay(),dt=(2-d+7)%7,df=Math.max(0,new Date(n.getFullYear(),n.getMonth(),n.getDate()+(dt===0?7:dt),0,0,0)-n),dy=Math.floor(df/86400000);tx('tm-days',dy===1?'يوم واحد':dy===2?'يومان':dy+' أيام');tx('tm-hms',p2(Math.floor(df%86400000/3600000))+':'+p2(Math.floor(df%3600000/60000))+':'+p2(Math.floor(df%60000/1000)));var fr=(5-d+7)%7;tx('ui-friday-left',fr===0?'اليوم الجمعة — إغلاق الملف 12 ليلاً':'متبقي '+fr+' يوم لإغلاق الملف (الجمعة)');}
+function uPN(){var a=parseInt(nd($('pm-amt').value),10)||0;$('pm-src-me').className='btn btn-sm '+(pC.src==='me'?'btn-red':'btn-dark');$('pm-src-co').className='btn btn-sm '+(pC.src==='co'?'btn-primary':'btn-dark');$('pm-note').innerHTML=(pC.type==='نقداً'||pC.src==='me')?'<b class="red">سالب (-'+fm(a)+'):</b> دين على الشركة (من المروج).':'<b class="sky">من الشركة ('+fm(a)+'):</b> لا يُخصم ولا يُحسب ديناً.';}
+
+on('auth-tab-login','click',function(){setMode('login');});on('auth-tab-reg','click',function(){setMode('register');});on('auth-submit-btn','click',submitAuth);
+on('btn-logout','click',async function(){if(sb)await sb.auth.signOut();U=null;P=null;CAPS=[];NOTS=[];$('view-app').classList.add('hidden');$('view-auth').classList.remove('hidden');nf('تم تسجيل الخروج','ok');});
+on('q-phone','input',function(){var v=nd(this.value).replace(/\D/g,'').slice(0,11);this.value=v;$('q-carrier-row').classList.toggle('hidden',!v.length);tx('q-ph-len',v.length+' / 11 رقم');$('q-carrier-badge').innerHTML=cB(v)||'<span class="xxs muted">077 / 078 / 075</span>';});
+on('btn-eye','click',function(){hideB=!hideB;var i=$('btn-eye').querySelector('i');if(i)i.className=hideB?'fa-regular fa-eye-slash':'fa-regular fa-eye';rA();});
+on('btn-smart-bell','click',async function(){await loadNotices();var ns=CAPS.filter(function(c){return!c.signup;});var nh=NOTS.map(function(n){return '<div class="adm-notice"><div class="xs b sky"><i class="fa-solid fa-bullhorn" style="margin-left:4px"></i>'+es(n.title||'إشعار الإدارة')+'</div><div class="xs" style="color:#e2e8f0">'+es(n.body)+'</div></div>';}).join('');var ch=!ns.length?'<div class="glass p10 tc em xs"><i class="fa-solid fa-circle-check" style="margin-left:5px"></i>جميع الكباتن مفعّلون</div>':('<div class="su-warn-inline"><b>'+ns.length+' كابتن</b> غير مفعّل.</div>'+ns.slice(0,15).map(rC).join(''));$('alerts-modal-body').innerHTML=nh+ch;$('alerts-modal').classList.remove('hidden');});
+on('btn-fix-nosu','click',function(){hF='nosu';oT('history');});on('qa-nosu','click',function(){hF='nosu';oT('history');});
+on('btn-confirm-all-su','click',async function(){var cw=wI(bg());var r=await sb.from('hb_captains').update({signup:true}).eq('user_id',U.id).eq('wk',cw.key).eq('signup',false);if(!r.error){CAPS.forEach(function(c){if(c.wk===cw.key)c.signup=true;});rA();nf('تم تفعيل الكل ✓');}});
+on('qa-wa','click',function(){sWa(wI(bg()).key);});on('wm-send','click',function(){var p=nd($('wm-target').value).replace(/\D/g,'');if(p.length<10)return nf('أدخل رقم صحيح','err');sWaVal(p);$('wa-modal').classList.add('hidden');sWa(pWa||wI(bg()).key);});
+on('q-su-check','change',uSU);on('btn-voice','click',function(){var S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return nf('غير مدعوم هنا','warn');var r=new S();r.lang='ar-IQ';r.onresult=function(e){if(e.results&&e.results[0])$('q-name').value=e.results[0][0].transcript;};r.start();});
+on('btn-quick-save','click',async function(){var su=$('q-su-check').checked,r=await addC($('q-name').value,$('q-phone').value,qV,su);if(!r.ok)return nf(r.msg,'err');$('q-name').value='';$('q-phone').value='';$('q-carrier-row').classList.add('hidden');rA();nf(su?'تم حفظ الكابتن (مفعّل ✓)':'تم الحفظ (غير مفعّل)',su?'ok':'warn');});
+on('btn-open-modal-add','click',function(){$('add-modal').classList.remove('hidden');});on('btn-files-add','click',function(){$('add-modal').classList.remove('hidden');});on('qa-bulk','click',function(){$('add-modal').classList.remove('hidden');});
+on('btn-m-bulk','click',async function(){var ls=String($('m-bulk-txt').value||'').split(/\r?\n/),v=$('m-bulk-veh').value,su=$('m-bulk-su').value==='1',a=0,bad=0;for(var i=0;i<ls.length;i++){var ln=ls[i].trim();if(!ln)continue;var m=ln.match(/(0[7٧][0-9٠-٩]{9})/);if(!m){bad++;continue;}var ph=nd(m[1]),nm=ln.replace(m[1],'').replace(/[-:|،]/g,' ').trim();(await addC(nm,ph,v,su)).ok?a++:bad++;}if(!a)return nf('كل سطر يجب أن يحتوي الاسم + 11 رقماً','err');$('m-bulk-txt').value='';$('add-modal').classList.add('hidden');rA();nf('تم حفظ '+a+' كابتن'+(bad?' (تجاهل '+bad+')':''),bad?'warn':'ok');});
+on('pm-amt','input',uPN);on('pm-src-me','click',function(){pC.src='me';uPN();});on('pm-src-co','click',function(){pC.src='co';uPN();});
+on('pm-confirm','click',async function(){var a=parseInt(nd($('pm-amt').value),10)||0,nt=String($('pm-note-inp').value||'').trim();if(a<=0)return nf('أدخل مبلغاً صحيحاً','err');var src=(pC.type==='نقداً'?'me':pC.src);var r=await sb.from('hb_captains').update({pay_type:pC.type,pay_amt:a,pay_src:src,pay_note:nt||null}).eq('id',pC.cid);if(r.error)return nf(r.error.message,'err');CAPS.forEach(function(c){if(c.id===pC.cid){c.pay_type=pC.type;c.pay_amt=a;c.pay_src=src;c.pay_note=nt||null;}});$('pay-modal').classList.add('hidden');rA();nf(src==='me'?'تم تسجيل دين سالب':'تم التسجيل من الشركة');});
+on('btn-e-save','click',async function(){var p=nd($('e-phone').value).replace(/\D/g,'');if(p.length!==11||p.indexOf('07')!==0)return nf('الرقم يجب أن يكون 11 رقماً','err');var nm=String($('e-name').value||'').trim(),v=$('e-veh').value,su=$('e-su').checked;var r=await sb.from('hb_captains').update({name:nm,phone:p,veh:v,signup:su}).eq('id',eId);if(r.error)return nf(r.error.message,'err');CAPS.forEach(function(c){if(c.id===eId){c.name=nm||c.name;c.phone=p;c.veh=v;c.signup=su;}});$('edit-modal').classList.add('hidden');rA();nf('تم التعديل ✓');});
+on('ad-send-not','click',async function(){var t=String($('ad-not-title').value||'').trim()||'إشعار الإدارة',b=String($('ad-not-body').value||'').trim();if(!b)return nf('اكتب نص الرسالة أولاً','err');var r=await sb.from('hb_notices').insert({title:t,body:b,created_by:U.id});if(r.error)return nf('تأكد من تشغيل كود SQL الخاص بجدول الإشعارات','err');$('ad-not-title').value='';$('ad-not-body').value='';await loadNotices();rA();nf('تم نشر الإشعار لجميع المروجين ✓');});
+on('files-search','input',rA);on('hist-search','input',rH);on('ad-search','input',renderAdmin);on('ad-refresh','click',loadAdmin);
+on('btn-save-name','click',function(){sWaVal(nd($('tl-wa-target').value).replace(/\D/g,''));nf('تم حفظ رقم واتساب المستلم ✓');});
+on('btn-exp-csv','click',function(){exCSV('');});
+
+document.addEventListener('click',async function(e){
+if(e.target&&e.target.classList&&e.target.classList.contains('modal')){e.target.classList.add('hidden');return;}
+var el=fU(e.target,'data-tab');if(el){oT(el.getAttribute('data-tab'));return;}
+el=fU(e.target,'data-close');if(el){$(el.getAttribute('data-close')).classList.add('hidden');return;}
+el=fU(e.target,'data-qveh');if(el){qV=el.getAttribute('data-qveh');document.querySelectorAll('[data-qveh]').forEach(function(b){b.classList.toggle('active',b===el);});return;}
+el=fU(e.target,'data-ff');if(el){fF=el.getAttribute('data-ff');document.querySelectorAll('.f-flt').forEach(function(b){b.classList.toggle('active',b===el);});rA();return;}
+el=fU(e.target,'data-hf');if(el){hF=el.getAttribute('data-hf');document.querySelectorAll('.h-flt').forEach(function(b){b.classList.toggle('active',b===el);});rH();return;}
+el=fU(e.target,'data-py');if(el){var p=el.getAttribute('data-py').split('|'),c=CAPS.find(function(x){return x.id===p[0];});if(c){pC={cid:p[0],type:p[1],src:'me'};tx('pm-title','تأكيد: '+p[1]);tx('pm-cap-lbl',c.name+' ('+c.phone+')');$('pm-amt').value='';$('pm-note-inp').value='';$('pm-source-wrap').classList.toggle('hidden',p[1]==='نقداً');uPN();$('pay-modal').classList.remove('hidden');}return;}
+el=fU(e.target,'data-cp');if(el){var cid=el.getAttribute('data-cp');await sb.from('hb_captains').update({pay_type:null,pay_amt:0,pay_src:null,pay_note:null}).eq('id',cid);CAPS.forEach(function(c){if(c.id===cid){c.pay_type=null;c.pay_amt=0;c.pay_src=null;c.pay_note=null;}});rA();nf('تم حذف الدفعة','warn');return;}
+el=fU(e.target,'data-ed');if(el){var eid=el.getAttribute('data-ed'),cc=CAPS.find(function(x){return x.id===eid;});if(cc){eId=eid;$('e-name').value=cc.name;$('e-phone').value=cc.phone;$('e-veh').value=cc.veh;$('e-su').checked=!!cc.signup;$('edit-modal').classList.remove('hidden');}return;}
+el=fU(e.target,'data-ts');if(el){var tid=el.getAttribute('data-ts'),tc=CAPS.find(function(x){return x.id===tid;});if(tc){var ns=!tc.signup;await sb.from('hb_captains').update({signup:ns}).eq('id',tid);tc.signup=ns;rA();nf(ns?'تم تأكيد التفعيل ✓':'تم إلغاء التفعيل',ns?'ok':'warn');}return;}
+el=fU(e.target,'data-dl');if(el){var did=el.getAttribute('data-dl');await sb.from('hb_captains').delete().eq('id',did);CAPS=CAPS.filter(function(c){return c.id!==did;});rA();nf('تم الحذف','err');return;}
+el=fU(e.target,'data-dn');if(el){var nid=el.getAttribute('data-dn');var dr=await sb.from('hb_notices').delete().eq('id',nid);if(dr.error)return nf(dr.error.message,'err');NOTS=NOTS.filter(function(n){return n.id!==nid;});renderNotices();rA();nf('تم مسح الإشعار للجميع','warn');return;}
+el=fU(e.target,'data-ban');if(el){var bp=el.getAttribute('data-ban').split('|'),nb=(bp[1]==='true');var r=await sb.from('hb_users').update({is_banned:nb}).eq('id',bp[0]);if(r.error)return nf(r.error.message,'err');nf(nb?'تم حظر المروج':'تم السماح للمروج وفك الحظر');loadAdmin();return;}
+el=fU(e.target,'data-cw');if(el){cp(fTxt(el.getAttribute('data-cw')),'تم نسخ التقرير');return;}
+el=fU(e.target,'data-ww');if(el){sWa(el.getAttribute('data-ww'));return;}
+el=fU(e.target,'data-xw');if(el){exCSV(el.getAttribute('data-xw'));return;}
+});
+
+uSU();tk();setInterval(tk,1000);
+(async function(){
+  var rem=true;try{rem=localStorage.getItem('hb_rem')!=='0';var ph=localStorage.getItem('hb_ph');if(ph)$('auth-phone').value=ph;$('auth-remember').checked=rem;}catch(e){}
+  if(initSb(rem)){try{var s=await sb.auth.getSession();if(s.data&&s.data.session)await onSession(s.data.session);}catch(e){}}
+})();
+})();
+</script>
+</body>
+</html>
